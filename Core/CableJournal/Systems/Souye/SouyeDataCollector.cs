@@ -79,12 +79,16 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// <see cref="SouyeCollectResult.Success"/> с заполненной моделью, или
         /// <see cref="SouyeCollectResult.Failure"/> с описанием ошибки.
         /// </returns>
-        public SouyeCollectResult Collect(Document doc, string commentsValue, Element selected = null)
+        public SouyeCollectResult Collect(Document doc, string commentsValue, Element selected = null) =>
+            Collect(doc, commentsValue, selected, diagnosticEndpoint: null);
+
+        internal SouyeCollectResult Collect(Document doc, string commentsValue, Element selected, Element diagnosticEndpoint)
         {
+            var probe = diagnosticEndpoint == null ? null : _parser.ParseDevice(diagnosticEndpoint);
             bool functionalZones = MarkingSettings.CurrentJournal().SouyeFunctionalZones;
             var candidates = SouyeLineIdentity.Racks(doc, commentsValue)
                 .Where(rack => SameComments(GetCommentsValue(rack), commentsValue)).ToList();
-            var current = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_NurseCallDevices)
+            var current = new FilteredElementCollector(doc).OfCategory(DeviceCategories.NurseCall)
                 .WhereElementIsNotElementType().OfType<FamilyInstance>().Where(element => element.SuperComponent == null).ToList();
             var linkedByDevice = current.ToDictionary(element => element.Id, SouyeLineIdentity.LinkedRack);
             var linkedLines = new HashSet<(string rack, int number, int line)>();
@@ -153,6 +157,10 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 if (link != rackElement.UniqueId && (!sameComments || !string.IsNullOrEmpty(link))) continue;
 
                 var device = _parser.ParseDevice(element);
+                // Остальные старые линии остаются в общем графе КЖ старой маркировки.
+                if (probe != null && !device.UsesLegacyNumber &&
+                    (device.LoopAddressParsed != probe.LoopAddressParsed ||
+                    (probe.RackNumber.HasValue && device.RackNumber != probe.RackNumber))) continue;
                 if (!device.UsesLegacyNumber)
                 {
                     if (link == rackElement.UniqueId && !sameComments)
@@ -280,14 +288,11 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// <summary>
         /// Читает значение параметра <c>ALL_MODEL_INSTANCE_COMMENTS</c> у элемента.
         /// </summary>
-        private static bool SameComments(string a, string b) =>
-            string.Equals(a?.Trim() ?? "", b?.Trim() ?? "", StringComparison.OrdinalIgnoreCase);
+        private static bool SameComments(string a, string b) => PluginForRevit2022.Core.CommentsKey.Same(a, b);
 
         private static string GetCommentsValue(Element element)
         {
-            return element
-                .get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
-                ?.AsString();
+            return PluginForRevit2022.Core.CommentsKey.Of(element);
         }
     }
 }

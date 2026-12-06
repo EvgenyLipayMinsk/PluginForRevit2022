@@ -201,9 +201,17 @@ namespace PluginForRevit2022.Core
                 {
                     try
                     {
-                        if (mode == "reload") type.Reload();
-                        else type.Unload(null);
-                        status = "done";
+                        if (mode == "reload")
+                        {
+                            using (LinkLoadResult result = type.Reload())
+                                status = result.LoadResult == LinkLoadResultType.LinkLoaded
+                                    ? "done" : "failed: " + result.LoadResult;
+                        }
+                        else
+                        {
+                            type.Unload(null);
+                            status = "done";
+                        }
                     }
                     catch (Exception ex)
                     {

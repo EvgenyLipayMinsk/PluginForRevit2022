@@ -1,4 +1,4 @@
-﻿using PluginForRevit2022.Core;
+using PluginForRevit2022.Core;
 using TaskDialog = PluginForRevit2022.Core.CableJournal.JournalDialog;
 using ARBM.CableJournalExporter.Models;
 using ARBM.CableJournalExporter.Revit;
@@ -24,12 +24,11 @@ namespace ARBM.CableJournalExporter.Services
         private readonly List<string> _skipped = new List<string>();
 
         /// <summary>Все параметры прибора заполнены; иначе — в отчёт о пропущенных (в режиме «все системы» — только частично заполненные).</summary>
-        private bool Complete(FamilyInstance d, bool reportIfPartial)
+        private bool Complete(FamilyInstance d)
         {
             var empty = _deviceParams.Where(p => string.IsNullOrWhiteSpace(RevitText.FindParameter(d, p)?.AsString())).ToList();
             if (empty.Count == 0) return true;
-            // «все системы»: в отчёт — только приборы с адресом, БЦО или номером (этаж заполнен у всего подряд)
-            if (!reportIfPartial || empty.Count < _deviceParams.Length - (empty.Contains(_parser.FloorParameter) ? 0 : 1))
+            if (!empty.Contains(DeviceMarkingOperations.ParamAddress) || !empty.Contains(DeviceMarkingOperations.ParamMark))
                 _skipped.Add($"прибор id {d.Id}: не заполнено {string.Join(", ", empty)}");
             return false;
         }
@@ -51,7 +50,7 @@ namespace ARBM.CableJournalExporter.Services
             // Без фильтра по «Комментариям» контроллер СОТС — электрооборудование с «ARK» в имени изделия.
             // Щиты ЭОМ и прочее оборудование без этих параметров журнал не проверяет и не обрывают.
             var allControllers = new FilteredElementCollector(doc)
-                .OfCategory(BuiltInCategory.OST_ElectricalEquipment)
+                .OfCategory(DeviceCategories.Controller)
                 .WhereElementIsNotElementType()
                 .OfType<FamilyInstance>()
                 .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
@@ -121,11 +120,11 @@ namespace ARBM.CableJournalExporter.Services
 
             // 3. Get all data devices (OST_DataDevices)
             var devices = new FilteredElementCollector(doc)
-                .OfCategory(BuiltInCategory.OST_DataDevices)
+                .OfCategory(DeviceCategories.Data)
                 .WhereElementIsNotElementType()
                 .OfType<FamilyInstance>()
                 .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
-                .Where(d => Complete(d, reportIfPartial: true))
+                .Where(d => Complete(d))
                 .ToList();
 
             if (!devices.Any())
@@ -243,14 +242,13 @@ namespace ARBM.CableJournalExporter.Services
 
             // 1. Get all controllers (OST_ElectricalEquipment)
             var allControllers = new FilteredElementCollector(doc)
-                .OfCategory(BuiltInCategory.OST_ElectricalEquipment)
+                .OfCategory(DeviceCategories.Controller)
                 .WhereElementIsNotElementType()
                 .OfType<FamilyInstance>()
                 .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
                 .Where(c =>
                 {
-                    string comments = c.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                    return string.Equals(comments?.Trim(), param?.Trim(), StringComparison.OrdinalIgnoreCase);
+                    return PluginForRevit2022.Core.CommentsKey.Matches(c, param);
                 })
                 .ToList();
 
@@ -317,17 +315,16 @@ namespace ARBM.CableJournalExporter.Services
 
             // 3. Collect devices (OST_DataDevices)
             var devices = new FilteredElementCollector(doc)
-                .OfCategory(BuiltInCategory.OST_DataDevices)
+                .OfCategory(DeviceCategories.Data)
                 .WhereElementIsNotElementType()
                 .OfType<FamilyInstance>()
                 .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
                 .Where(d =>
                 {
-                    string comments = d.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                    if (!string.Equals(comments?.Trim(), param?.Trim(), StringComparison.OrdinalIgnoreCase))
+                    if (!PluginForRevit2022.Core.CommentsKey.Matches(d, param))
                         return false;
 
-                    return Complete(d, reportIfPartial: false);
+                    return Complete(d);
                 })
                 .ToList();
 

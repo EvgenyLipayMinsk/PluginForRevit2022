@@ -14,7 +14,9 @@
 
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import WebSocket from "ws";
+import { prepareArguments } from "./arguments.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -40,6 +42,7 @@ const TOOLS_BY_NAME = new Map(TOOLS.map((tool) => [tool.name, tool]));
 class RevitConnection {
   constructor(port) {
     this.tail = Promise.resolve();
+    this.generation = 0;
     this.port = port;
     this.socket = null;
     this.connecting = null;
@@ -51,7 +54,17 @@ class RevitConnection {
     if (this.connecting) return this.connecting;
 
     this.connecting = new Promise((resolve, reject) => {
-      const socket = new WebSocket(`ws://localhost:${this.port}/`);
+      let token;
+      try {
+        const path = process.env.AERBIM_MCP_TOKEN_FILE ||
+          join(process.env.LOCALAPPDATA || "", "AerBIM", "mcp", `token-${this.port}`);
+        token = readFileSync(path, "utf8").trim();
+        if (!token) throw new Error("empty file");
+      } catch {
+        reject(new Error("Токен MCP недоступен. Включите MCP в Revit или нажмите «Сброс MCP»."));
+        return;
+      }
+      const socket = new WebSocket(`ws://localhost:${this.port}/`, { headers: { "X-AerBIM-Token": token } });
       const timer = setTimeout(() => {
         socket.terminate();
         reject(new Error(this.notReachableMessage()));
@@ -67,9 +80,12 @@ class RevitConnection {
       socket.on("unexpected-response", (_req, res) => {
         clearTimeout(timer);
         socket.terminate();
-        reject(new Error(res.statusCode === 409
-          ? "Revit add-in already has another MCP connection (409). Press 'Сброс MCP' in Revit and try again."
-          : `Revit add-in rejected the connection (HTTP ${res.statusCode}).`));
+        const problem = res.statusCode === 401
+          ? "Неверный токен Revit MCP (401). Перезапустите MCP-сервер или нажмите «Сброс MCP»."
+          : res.statusCode === 409
+            ? "Revit add-in already has another MCP connection (409). Press 'Сброс MCP' in Revit and try again."
+            : `Revit add-in rejected the connection (HTTP ${res.statusCode}).`;
+        reject(new Error(problem));
       });
 
       socket.on("error", (err) => {
@@ -80,7 +96,9 @@ class RevitConnection {
       socket.on("message", (data) => this.onMessage(data));
 
       socket.on("close", () => {
-        if (this.socket === socket) this.socket = null;
+        if (this.socket !== socket) return;
+        this.socket = null;
+        this.generation++;
         for (const [, entry] of this.pending) {
           clearTimeout(entry.timer);
           entry.finish();
@@ -128,7 +146,11 @@ class RevitConnection {
    * Команда, не уложившаяся в таймаут, продолжает выполняться в Revit; следующие ждут её окончания.
    */
   send(commandName, parameters = {}, timeoutMs = COMMAND_TIMEOUT_MS) {
-    const run = this.tail.then(() => this.dispatch(commandName, parameters, timeoutMs));
+    const generation = this.generation;
+    const run = this.tail.then(() => {
+      if (generation !== this.generation) throw new Error("Команда отброшена: подключение к Revit закрыто.");
+      return this.dispatch(commandName, parameters, timeoutMs);
+    });
     this.tail = run.then((r) => r.done, () => {});
     return run.then((r) => r.result);
   }
@@ -153,35 +175,6 @@ class RevitConnection {
     });
     return { result, done };
   }
-}
-
-/** Applies schema defaults and checks required / basic types, so the add-in always gets explicit values. */
-function prepareArguments(tool, args) {
-  const schema = tool.inputSchema || {};
-  const props = schema.properties || {};
-  const result = {};
-  for (const [key, value] of Object.entries(args || {})) {
-    if (value !== undefined && value !== null && key in props) result[key] = value;
-  }
-  for (const [key, prop] of Object.entries(props)) {
-    if (!(key in result) && "default" in prop) result[key] = prop.default;
-  }
-  const errors = [];
-  for (const key of schema.required || []) {
-    if (!(key in result)) errors.push(`'${key}' is required`);
-  }
-  for (const [key, value] of Object.entries(result)) {
-    const prop = props[key];
-    const ok =
-      prop.type === "array" ? Array.isArray(value) && (!prop.minItems || value.length >= prop.minItems)
-      : prop.type === "integer" ? Number.isInteger(value)
-      : prop.type === "boolean" ? typeof value === "boolean"
-      : prop.type === "string" ? typeof value === "string" && (!prop.enum || prop.enum.includes(value))
-      : true;
-    if (!ok) errors.push(`'${key}' must be ${prop.type}${prop.enum ? ` (${prop.enum.join("|")})` : ""}`);
-  }
-  if (errors.length) throw new Error(`Invalid arguments for ${tool.name}: ${errors.join("; ")}`);
-  return result;
 }
 
 const revit = new RevitConnection(PORT);

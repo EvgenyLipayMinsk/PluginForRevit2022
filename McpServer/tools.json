@@ -5,6 +5,7 @@
       "name": "ping",
       "title": "Check Revit connection",
       "description": "Checks that the AerBIM Manager add-in in Revit is reachable. Returns Revit version, the active document, the shared parameter file selected in Revit and the list of available commands.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -17,6 +18,7 @@
       "name": "list_project_parameters",
       "title": "List project parameters",
       "description": "Lists project parameters of the active Revit project (Manage > Project Parameters): id, name, kind (shared/project), GUID, binding (instance/type), properties-palette group and bound categories.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -34,6 +36,7 @@
       "name": "remove_project_parameter",
       "title": "Remove a project parameter",
       "description": "Removes a project parameter from the active Revit project by id or exact name. All values of this parameter in all elements are lost, and dependent elements may be removed. dryRun defaults to true: it only reports what would be deleted. Show the preview to the user and get explicit confirmation before calling again with dryRun=false.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -61,6 +64,7 @@
       "name": "read_shared_parameter_file",
       "title": "Read shared parameter file (ФОП)",
       "description": "Reads a Revit shared parameter file (ФОП): groups and parameters with name, GUID, data type and description. Without filePath reads the file currently selected in Revit. Revit's own setting is restored afterwards.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -86,6 +90,7 @@
       "name": "list_bindable_categories",
       "title": "List bindable categories",
       "description": "Lists categories of the active project that project parameters can be bound to: localized name, BuiltInCategory (OST_*) and category type. Use these names or OST_ ids in add_shared_parameters.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -103,6 +108,7 @@
       "name": "list_parameter_groups",
       "title": "List parameter groups",
       "description": "Lists properties-palette groups (e.g. data, text, identity_data, constraints) with localized labels. Use key, label or typeId as parameterGroup in add_shared_parameters.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -115,6 +121,7 @@
       "name": "add_shared_parameters",
       "title": "Add shared parameters from ФОП",
       "description": "Adds shared parameters from a shared parameter file (ФОП) to the active document. In a project: binds them to the given categories as instance or type parameters; if a parameter is already bound with the same binding, missing categories are added. Changing instance/type of an existing project parameter is refused because it erases values. In the family editor: adds the parameters to the current family (categories are ignored); allowKindChange switches instance/type of parameters already in the family. dryRun defaults to true: report what would change. Show the preview and get the user's confirmation before calling with dryRun=false. Changes are undoable in Revit (Ctrl+Z).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -174,6 +181,7 @@
       "name": "list_sheets",
       "title": "List sheets",
       "description": "Lists sheets of the active project: id, number, name, title block (family : type) and placed views. Optionally returns values of given sheet parameters.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -198,6 +206,7 @@
       "name": "list_title_blocks",
       "title": "List title blocks",
       "description": "Lists title block types (основные надписи) of the active project: id, family, type and the real sheet size in mm, measured by a temporary placement that is rolled back. Also lists format-related parameters (format, multiplicity, width, height) so you can see whether the format is chosen by type or by instance parameters.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -216,6 +225,7 @@
       "name": "create_sheets",
       "title": "Create sheets",
       "description": "Creates sheets in the active project with a title block, number, name and sheet parameters. Numbers already used in the project or repeated in the list are skipped before anything is created; each sheet is created atomically, so a failed sheet leaves nothing behind. dryRun defaults to true: report what would be created. Get the user's confirmation before calling with dryRun=false. Undoable in Revit (Ctrl+Z).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -268,6 +278,7 @@
       "name": "list_views",
       "title": "List views",
       "description": "Lists views of the active project (floor plans by default): id, name, type, level, scale, crop state and size, scope box, view template and the sheet the view is placed on.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -295,6 +306,7 @@
       "name": "crop_view",
       "title": "Crop view (Обрезать вид)",
       "description": "Sets the crop region of a view (Обрезать вид). Modes: 'model' - bounds of model elements visible in the view (and linked models) plus offset; 'grids' - rectangle through intersections of the given grids plus offset; 'rectangle' - explicit model coordinates in mm; 'scopeBox' - assign a scope box; 'off' - disable cropping. A scope box or non-rectangular crop that blocks the change is removed and reported. Returns the crop size in model mm and on the sheet at the view scale - use it before place_view_on_sheet. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -365,6 +377,7 @@
       "name": "place_view_on_sheet",
       "title": "Place view on sheet with fitting format",
       "description": "Places a view (e.g. a floor plan) on a sheet and picks the sheet format to fit it: the viewport size is measured at the view scale, title block types of one family are measured, and the smallest format whose working area (sheet minus frame margins and the stamp band) fits the view is chosen. Places on an existing sheet (its title block type is changed if fitFormat) or creates a new sheet. The view is centred in the working area. If nothing fits, the largest format is used and a scale is suggested. Crop the view first with crop_view. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -462,6 +475,7 @@
       "name": "place_on_sheet",
       "title": "Place legend, drafting view or schedule on a sheet",
       "description": "Places a legend, drafting view, schedule (or any other view) on an existing sheet without changing the sheet format. position=auto finds free space inside the frame working area (right column first, top to bottom), keeping clear of placed views, schedules and the stamp (GOST 2.104 form 3, 185x55 mm at bottom-right). Other positions: top-right, top-left, bottom-right (above the stamp), bottom-left, center, or xy (top-left corner in mm from the sheet's bottom-left corner). Legends and schedules may be on several sheets; a drafting view only on one (use duplicateIfPlaced for a copy). Find items with list_views (viewType Legend, DraftingView, Schedule). dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -556,6 +570,7 @@
       "name": "rename",
       "title": "Rename views and sheets",
       "description": "Renames views (plans, legends, drafting views, schedules...) or sheets (name or number). Either give explicit 'items' with new values, or select elements (ids / viewType / nameContains / numberContains) and apply find/replace, prefix/suffix or a numbering pattern like 'АР-{n:00}' (sheets ordered naturally by current number). All conflicts are checked first: duplicate view names within the same view type, duplicate sheet numbers, forbidden characters; conflicting items are reported and left unchanged. Swaps (A->B, B->A) work. dryRun defaults to true: show the preview and get the user's confirmation before calling with dryRun=false. Undoable (Ctrl+Z).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -678,6 +693,7 @@
       "name": "list_links",
       "title": "List Revit links",
       "description": "Lists Revit link instances of the active project: id, instance name, linked document title and whether it is loaded. Use link names in dimension_elements and tag_rooms.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -690,6 +706,7 @@
       "name": "list_dimension_types",
       "title": "List dimension types",
       "description": "Lists linear dimension types of the active project (names for the dimensionType argument).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -901,6 +918,7 @@
       "name": "list_room_tag_types",
       "title": "List room tag types",
       "description": "Lists room tag types ('Family : Type') of the active project.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -979,6 +997,7 @@
       "name": "list_view_filters",
       "title": "List view filters",
       "description": "Lists parameter filters (Фильтры) of the project with categories and the views/templates that use them.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -991,6 +1010,7 @@
       "name": "list_view_templates",
       "title": "List view templates",
       "description": "Lists view templates: name, view type, scale, applied filters with visibility, whether the template controls filters, and how many views use it.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1003,6 +1023,7 @@
       "name": "list_filterable_parameters",
       "title": "List filterable parameters",
       "description": "Lists parameters usable in a view filter for all given categories (common parameters), with value storage type.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1030,6 +1051,7 @@
       "name": "create_view_filter",
       "title": "Create view filter",
       "description": "Creates (or with overwriteExisting updates) a rule-based view filter for categories. Rules: parameter name, operator (text: equals, not_equals, contains, not_contains, begins_with, ends_with; numbers: equals, not_equals, greater, greater_or_equal, less, less_or_equal - values in display units, e.g. mm; any: has_value, has_no_value), value. logic and/or. Reports how many project elements match. Apply it to a view or template with set_graphics_overrides. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1093,6 +1115,7 @@
       "name": "set_graphics_overrides",
       "title": "Set graphics overrides (filter or category)",
       "description": "Overrides graphics in a view or a view template (pass the template name as view) for a filter (added to the view if missing) or a category: line colour/weight/pattern, surface colour/pattern, cut line and cut pattern, transparency, halftone, visibility. Colours as #RRGGBB or 'R,G,B'; patterns by name or 'solid'. Warns when the view's template controls these settings. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1173,6 +1196,7 @@
       "name": "remove_view_filter",
       "title": "Remove filter from view",
       "description": "Removes a filter from a view or view template (the filter itself stays in the project). dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1201,6 +1225,7 @@
       "name": "apply_view_template",
       "title": "Apply view template",
       "description": "Applies a view template to views (explicit names/ids, or selected by viewType/nameContains), or removes the template with template='none'. Incompatible view types are reported and skipped. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1241,6 +1266,7 @@
       "name": "create_view_template",
       "title": "Create view template from view",
       "description": "Creates a new view template from an existing view's settings (Создать шаблон из текущего вида). dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1269,6 +1295,7 @@
       "name": "get_parameter_values",
       "title": "Read parameter values",
       "description": "Reads parameter values of elements: select by ids or categories (optionally only those visible in a view, or from a linked model with link), filter with where-conditions (equals, not_equals, contains, not_contains, begins_with, empty, not_empty, greater, less). Parameter names or shared parameter GUIDs can be used for parameter lists and conditions. For each requested parameter returns the value as shown in Revit, storage type, whether it is a type parameter and read-only. Without parameters (or with listParameterNames) returns the available instance and type parameter names per category. At most 300 elements are returned in detail; total is always reported.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1339,6 +1366,7 @@
       "name": "set_parameter_values",
       "title": "Write parameter values",
       "description": "Writes parameter values of project elements. Either the same 'values' for all selected elements (selection as in get_parameter_values: ids / categories / view / where / types), or per-element 'items' [{id, values}]. Use exact parameter names or shared parameter GUIDs as keys and in conditions. Values are text as in Revit: numbers may include units ('2400', '2,4 м'), Yes/No as 'да/нет'. Type parameters change every instance of the type and are blocked unless allowTypeParameters=true; the result lists affected types with instance counts. Read-only, formula-driven and missing parameters are reported and skipped. Linked elements cannot be changed. dryRun defaults to true: shows old -> new per element; get the user's confirmation before dryRun=false. Undoable (Ctrl+Z). If Revit rejects the batch (an error on one element rolls back everything), values are written element by element: rejected elements are skipped and listed in rejected with the Revit message; Revit warnings do not stop the write and are returned in revitWarnings. All of it is one Ctrl+Z step.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1427,7 +1455,7 @@
     {
       "name": "export_cable_journal",
       "title": "Export cable journal",
-      "description": "Builds a cable journal for a low-voltage system (security, aps, souye) from the open project: collects controllers and devices, calculates cable lengths along routes and writes an Excel file from a template. Non-interactive version of the ribbon commands: no dialogs, validation messages are returned in messages. dryRun=true (default) only calculates and returns the row count and a sample; dryRun=false needs savePath, writes the file and opens it. form=aerbim (default) also requires templatePath; form=a3 uses the built-in A3 СПС.КЖ form. A3 includes an editable Полный КЖ worksheet with all records; print worksheets reference its cells by formulas. The first A3 page has 44 records and a full title block; continuation pages have 49 records and a compact title block. Both layouts fill the A3 print area. Whole lengths have no trailing decimal separator; fractional edits are preserved. A3 start/end designations have no appended floor label. Installation lengths follow each route segment’s УГО Вид Засечки: В лотке goes to tray; Без засечки, В ПВХ-канале, В гибкой трубе and В жёсткой трубе go to concealed conduit. Correction, rounding and reserve are allocated proportionally so their sum equals design length. Virtual connections, direct fallback and missing parameters default to concealed conduit. Open conduit, riser and actual cable data stay blank. The last populated row on each print page has a thick black bottom border. Can take many minutes on large models and blocks Revit meanwhile; tell the designer before running. Cable reserves come from the current settings profile.",
+      "description": "Builds a cable journal for a low-voltage system (security, aps, souye) from the open project: collects controllers and devices, calculates cable lengths along routes and writes an Excel file from a template. Non-interactive version of the ribbon commands: no dialogs, validation messages are returned in messages. dryRun=true (default) only calculates and returns the row count and a sample; dryRun=false needs savePath and writes the file (it is not opened). form=aerbim (default) also requires templatePath; form=a3 uses the built-in A3 СПС.КЖ form. A3 includes an editable Полный КЖ worksheet with all records; print worksheets reference its cells by formulas. The first A3 page has 44 records and a full title block; continuation pages have 49 records and a compact title block. Both layouts fill the A3 print area. Whole lengths have no trailing decimal separator; fractional edits are preserved. A3 start/end designations have no appended floor label. Installation lengths follow each route segment’s УГО Вид Засечки: В лотке goes to tray; Без засечки, В ПВХ-канале, В гибкой трубе and В жёсткой трубе go to concealed conduit. Correction, rounding and reserve are allocated proportionally so their sum equals design length. Virtual connections, direct fallback and missing parameters default to concealed conduit. Open conduit, riser and actual cable data stay blank. The last populated row on each print page has a thick black bottom border. Can take many minutes on large models and blocks Revit meanwhile; tell the designer before running. Cable reserves come from the current settings profile.",
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1436,24 +1464,24 @@
         "properties": {
           "apsLineKey": {
             "type": "string",
-            "description": "Exact APS line key from list_marked_lines. Selects only that line and supplies its Comments value."
+            "description": "Exact APS line key from list_marked_lines. Selects only that line and supplies its Comments value. Without connectionOrder, the saved mode is used (by address or by confirmed connection order)."
           },
           "previewConnectionOrder": {
             "type": "boolean",
             "default": false,
-            "description": "With apsLineKey and dryRun=true, returns the available devices and proposed connection order without calculating cable lengths or saving."
+            "description": "With apsLineKey and dryRun=true, returns the marking mode, added and removed devices, address changes where known, and a proposed connection order without calculating cable lengths or saving."
           },
           "connectionOrder": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "For apsLineKey, supply all devices by uniqueId in the designer-approved order. dryRun calculates the resulting journal. A successful dryRun=false export also saves the order in the model."
+            "description": "Optional for apsLineKey. Supply all devices by uniqueId in the designer-approved order to confirm a changed line or save a new connection order. dryRun calculates the journal; successful export also saves the order without renumbering devices."
           },
           "acceptFallbackLengths": {
             "type": "boolean",
             "default": false,
-            "description": "For apsLineKey only. Allow exporting after the designer reviews the fallback lengths reported by dryRun."
+            "description": "APS only, with or without apsLineKey. When dryRun reports connectionFallbackLengths above zero, set true after the designer reviews those fallback lengths. Fallback lengths from sequential lines do not require this flag."
           },
           "controllerElementId": {
             "type": "integer",
@@ -1470,7 +1498,7 @@
           },
           "comments": {
             "type": "string",
-            "description": "Value of the Comments parameter selecting the elements, e.g. АПС. Required for aps without apsLineKey and for souye without controllerElementId; for security empty = all controllers."
+            "description": "Value of the Comments parameter selecting the elements, e.g. АПС. For aps without apsLineKey, each line uses its saved mode. Required for aps without apsLineKey and for souye without controllerElementId; for security empty = all controllers."
           },
           "parameterStandard": {
             "type": "string",
@@ -1478,7 +1506,7 @@
               "eom",
               "adsk"
             ],
-            "description": "souye only: parameter naming standard. Ask the designer."
+            "description": "For souye, use adsk. eom requires an approved GUID for ЭОМ_Мощность_Номинальная and returns an error until that GUID is supplied in the product."
           },
           "form": {
             "type": "string",
@@ -1514,7 +1542,7 @@
     {
       "name": "mark_devices",
       "title": "Mark devices for the cable journal",
-      "description": "Writes marking for one line. For SOUYE select the rack with controllerElementId and specify a positive controller number from the comma-separated ARBM_Номер прибора field on the rack and a line from 1 to 20. The profile selects physical buildings or optional functional zones. The first marking can fill an empty rack number. A route tagged ЛРО.2 applies to every line of device 2. A comma-separated list such as ЛРО.1, ЛРО.2 applies to both devices. SOUYE stores rack and line in ARBM_Номер прибора and ARBM_Номер линии. order=route uses only routes with the requested line grouping, building when required and Comments. It stops if the route cannot reach all selected devices. APS and security have their existing route fallback. The floor parameter is chosen in the marking profile. order=manual uses the order of ids; order=snake uses alternating rows. dryRun=true is the default. Marking is transactional.",
+      "description": "Writes marking for one line. APS accepts only line numbers 1 and 2. For SOUYE select the rack with controllerElementId and specify a positive controller number from the comma-separated ARBM_Номер прибора field on the rack and a line from 1 to 20. The profile selects physical buildings or optional functional zones. The first marking can fill an empty rack number. A route tagged ЛРО.2 applies to every line of device 2. A comma-separated list such as ЛРО.1, ЛРО.2 applies to both devices. SOUYE stores rack and line in ARBM_Номер прибора and ARBM_Номер линии. order=route uses only routes with the requested line grouping, building when required and Comments. It stops if the route cannot reach all selected devices. APS and security have their existing route fallback. The floor parameter is chosen in the marking profile. order=manual uses the order of ids; order=snake uses alternating rows. dryRun=true is the default. Marking is transactional.",
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1591,6 +1619,11 @@
             "type": "integer",
             "description": "Controller element id (Electrical Equipment). Required for SOUYE and order=route; recommended always: the tool also writes into the controller what the journal needs (Comments, floor, ARBM_Корпус if empty, ARBM_ПС_Имя изделия: APS building.BCO.number, security ARK.floor.number, SOUYE BCO.number if empty). The controller's number and code come from its own ARBM_SP_ElementMark and ARBM_ПСБ_БЦО (e.g. ARK and 3 → M2.ARK.3); a warning is returned when that number differs from 'controller'. Changes are listed in result.controller.changes."
           },
+          "renumberSuffix": {
+            "type": "boolean",
+            "default": false,
+            "description": "APS: set true only after the designer explicitly approves renumbering the line from the insertion point shown in the preview."
+          },
           "dryRun": {
             "type": "boolean",
             "default": true,
@@ -1608,7 +1641,8 @@
     {
       "name": "check_project_parameters",
       "title": "Check plugin parameters in the project",
-      "description": "Checks that the shared parameters used by the plugin are loaded in the project and bound to the required categories. dryRun=true (default) only reports issues; dryRun=false loads missing parameters from the plugin's shared parameter file and adds missing categories. Parameters with another GUID or a type binding are reported but not changed.",
+      "description": "Checks shared parameter GUIDs and required category bindings, including the integer instance parameter ARBM_SP_AddressCount for APS Data Devices and Fire Alarm Devices. dryRun=true (default) reports issues; dryRun=false adds missing definitions or categories from the bundled shared parameter file. Same-name conflicts and type bindings require manual correction.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1624,6 +1658,7 @@
       "name": "list_detector_families",
       "title": "List detector families",
       "description": "Lists fire alarm device family types in the project that can be placed without a host (for place_detectors).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1708,7 +1743,8 @@
     {
       "name": "get_marking_settings",
       "title": "Read marking settings",
-      "description": "Returns the settings profiles, the current profile, BCO per family and which systems (aps, security, souye) a family takes part in.",
+      "description": "Returns effective local or shared project settings, including scope, project revision, family BCO, and system flags.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1720,11 +1756,21 @@
     {
       "name": "set_marking_settings",
       "title": "Save marking settings",
-      "description": "Saves marking settings for the listed families in the current profile; each listed family is replaced entirely, other families are kept. Only families ticked for a system take part in its lines. Changes a JSON file, not the Revit project.",
+      "description": "Updates only supplied fields of each named family. Defaults to preview without writing any profile. Pass dryRun=false to apply, optionally with expectedRevision.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [],
         "properties": {
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "Preview proposed values without writing."
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "description": "Expected current project revision from get_marking_settings. An outdated revision is rejected before applying."
+          },
           "families": {
             "type": "array",
             "items": {
@@ -1743,18 +1789,19 @@
                 },
                 "aps": {
                   "type": "boolean",
-                  "default": false,
                   "description": "Family takes part in АПС lines."
                 },
                 "security": {
                   "type": "boolean",
-                  "default": false,
                   "description": "Family takes part in СОТС lines."
                 },
                 "souye": {
                   "type": "boolean",
-                  "default": false,
                   "description": "Family takes part in СОУЭ lines."
+                },
+                "zkps": {
+                  "type": ["boolean", "null"],
+                  "description": "Explicit ЗКПС flag. Null resets to the default; omit to keep the current value."
                 }
               }
             }
@@ -1777,7 +1824,11 @@
           },
           "floorParameter": {
             "type": "string",
-            "description": "Floor parameter for marking and cable journals (an instance text parameter with «этаж» in its name)."
+            "description": "Shared instance text parameter for floors in marking and cable journals. Use an explicit GUID or the standard ADSK_Этаж / О_Этаж names, which resolve to the approved standard GUID."
+          },
+          "partialSouyeJournal": {
+            "type": "boolean",
+            "description": "Allow an incomplete SOUYE cable journal in the AerBIM form. The A3 form rejects incomplete results. Defaults to false in new profiles."
           },
           "souyeFunctionalZones": {
             "type": "boolean",
@@ -1790,12 +1841,18 @@
       "name": "export_marking_account",
       "title": "Export settings profile",
       "description": "Saves the current settings profile to a JSON file that can be passed to another user.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
           "path"
         ],
         "properties": {
+          "overwrite": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to replace an existing output file."
+          },
           "path": {
             "type": "string",
             "description": "Path of the JSON file."
@@ -1806,13 +1863,19 @@
     {
       "name": "import_marking_account",
       "title": "Add settings profile from file",
-      "description": "Adds a settings profile from a JSON file and makes it current. Existing profiles are not changed.",
+      "description": "Previews importing a local profile. Pass dryRun=false to add it to the profile list and make it current.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
           "path"
         ],
         "properties": {
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "Preview by default. Set false to save the profile selection."
+          },
           "path": {
             "type": "string",
             "description": "Path of the JSON file."
@@ -1823,13 +1886,19 @@
     {
       "name": "select_marking_profile",
       "title": "Select settings profile",
-      "description": "Makes the named settings profile current.",
+      "description": "Previews selecting the named local profile. Pass dryRun=false to make it current.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
           "name"
         ],
         "properties": {
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "Preview by default. Set false to save the profile selection."
+          },
           "name": {
             "type": "string",
             "description": "Profile name from get_marking_settings."
@@ -1840,7 +1909,8 @@
     {
       "name": "add_device_to_line",
       "title": "Add device to a marked line",
-      "description": "Inserts a device into a marked line: after afterId, or at the start of the line when afterId is omitted and line is given. Connection-ordered APS lines require the Revit line manager. Line parameters are copied; following numbers shift by one. Ask the designer which line first (list_marked_lines). dryRun defaults to true. Building, controller, line and address are copied from the line (empty values too), so a device moved from another system leaves its old line. The new device must already have the line's Comments value, otherwise it is refused.",
+      "description": "Inserts a device into a marked line: after afterId, or at the start of the line when afterId is omitted and line is given. Connection-ordered APS lines require the Revit line manager. APS address collisions require explicit designer approval before renumbering the suffix; other systems retain their existing insertion rules. Ask the designer which line first (list_marked_lines). dryRun defaults to true. Building, controller, line and address are copied from the line (empty values too), so a device moved from another system leaves its old line. The new device must already have the line's Comments value, otherwise it is refused.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1854,6 +1924,11 @@
           "deviceId": {
             "type": "integer",
             "description": "Device to insert."
+          },
+          "renumberSuffix": {
+            "type": "boolean",
+            "default": false,
+            "description": "APS: set true only after the designer explicitly approves renumbering the line from the insertion point shown in the preview."
           },
           "dryRun": {
             "type": "boolean",
@@ -1871,6 +1946,7 @@
       "name": "remove_devices_from_line",
       "title": "Remove devices from a marked line",
       "description": "Clears all marking parameters of the devices including Comments and closes the gaps in numbering. Connection-ordered APS lines require the Revit line manager. Model elements, the floor and ARBM_ЗКПС are not changed. dryRun defaults to true. With line, all devices must belong to that line.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -1900,6 +1976,7 @@
       "name": "list_marked_lines",
       "title": "List marked lines",
       "description": "Lists marked lines in the project: system, building, controller, line number, device count and capacity. Use it to ask the designer which line to work with. An aps line is building + controller + line + Comments (set at marking); devices without Comments are ignored, a different Comments value forms a separate line. Sorted numerically by controller and line.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1978,6 +2055,7 @@
       "name": "get_selected_elements",
       "title": "Get selected elements",
       "description": "Returns the elements currently selected in Revit: id, category, family, type, level and plan position (mm).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1990,6 +2068,7 @@
       "name": "show_elements",
       "title": "Show elements",
       "description": "Shows elements to the designer in the active view: select, zoom (select and zoom to them), isolate or hide temporarily, or reset temporary hiding. Does not change the model.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2018,6 +2097,7 @@
       "name": "color_by_parameter",
       "title": "Color elements by parameter",
       "description": "Colors elements of the given categories in a view by the value of a parameter (one colour per value, grey for empty) using element graphic overrides, and returns the legend. Useful to check marking lines (e.g. ARBM_Номер линии). reset=true clears the overrides. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -2055,6 +2135,7 @@
       "name": "list_schedules",
       "title": "List schedules",
       "description": "Lists schedules in the project with category and field count.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2067,6 +2148,7 @@
       "name": "get_schedule_data",
       "title": "Read schedule",
       "description": "Reads the body of a schedule as rows of cell text (up to 500 rows).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -2087,6 +2169,7 @@
       "name": "export_schedule",
       "title": "Export schedule",
       "description": "Saves a schedule to a CSV file (semicolon separated).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -2094,6 +2177,11 @@
           "folder"
         ],
         "properties": {
+          "overwrite": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to replace an existing output file."
+          },
           "schedule": {
             "type": "string",
             "description": "Schedule id or name (list_schedules)."
@@ -2112,6 +2200,7 @@
       "name": "create_schedule",
       "title": "Create schedule",
       "description": "Creates a schedule of a category with the given fields (field names as in Revit) and optional sorting. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -2195,6 +2284,7 @@
       "name": "find_untagged_elements",
       "title": "Find untagged elements",
       "description": "Finds elements of the given categories in a view that have no tag in that view.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -2222,6 +2312,7 @@
       "name": "find_undimensioned_elements",
       "title": "Find undimensioned elements",
       "description": "Finds elements of the given categories in a view that no dimension in that view references.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "required": [
@@ -2249,6 +2340,7 @@
       "name": "get_warnings",
       "title": "Get model warnings",
       "description": "Returns Revit warnings grouped by text with counts and element ids.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2261,6 +2353,7 @@
       "name": "wipe_empty_tags",
       "title": "Remove empty tags",
       "description": "Finds tags with empty text in a view (or the whole project when view is empty) and deletes them when dryRun=false.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2280,6 +2373,7 @@
       "name": "get_project_info",
       "title": "Project info",
       "description": "Project information: title, file, size, project parameters (name, number, client, status...), levels with elevations, phases, links, active view.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2292,6 +2386,7 @@
       "name": "get_current_view_info",
       "title": "Active view info",
       "description": "Active view: name, type, scale, detail level, level, template, crop, phase and sheets it is placed on.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2304,6 +2399,7 @@
       "name": "get_worksets",
       "title": "Worksets",
       "description": "User worksets with open/editable state, owner, active flag and element counts.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2316,6 +2412,7 @@
       "name": "get_phases",
       "title": "Phases",
       "description": "Project phases and phase filters.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -2354,6 +2451,7 @@
       "name": "manage_links",
       "title": "Manage Revit links",
       "description": "Lists Revit links (loaded state, path, instances) or reloads/unloads links by name part. Reload/unload cannot be undone with Ctrl+Z. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2385,6 +2483,7 @@
       "name": "filter_elements",
       "title": "Filter elements",
       "description": "Finds project elements by categories, family/type name parts, level, view visibility and/or a region (minMm/maxMm). Returns counts and up to 500 elements. For parameter conditions use get_parameter_values.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2433,6 +2532,7 @@
       "name": "get_elements_in_spatial_volume",
       "title": "Elements in a region",
       "description": "Finds elements whose bounding box intersects the region minMm-maxMm (mm), optionally filtered by categories.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2485,6 +2585,7 @@
       "name": "measure_between_elements",
       "title": "Measure between elements",
       "description": "Distance between two elements: between insertion points (or box centres) with dx/dy/dz, and the gap between bounding boxes, in mm.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2560,9 +2661,15 @@
       "name": "export_elements_data",
       "title": "Export elements to CSV",
       "description": "Writes elements (id, category, family, type, level and the requested parameters) to a semicolon-separated UTF-8 CSV file that opens in Excel. Filters as in filter_elements.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
+          "overwrite": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set true to replace an existing output file."
+          },
           "categories": {
             "type": "array",
             "items": {
@@ -2620,6 +2727,7 @@
       "name": "get_materials",
       "title": "List materials",
       "description": "Lists materials, optionally by name part or material class.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2639,6 +2747,7 @@
       "name": "get_material_properties",
       "title": "Material properties",
       "description": "Material class, colour, transparency, shininess, smoothness, appearance/structural/thermal asset names and density (kg/m³) when a structural asset exists.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2711,6 +2820,7 @@
       "name": "delete_elements",
       "title": "Delete elements",
       "description": "Deletes elements by id. Preview reports how many dependent elements Revit would delete as well. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2736,6 +2846,7 @@
       "name": "change_element_type",
       "title": "Change element type",
       "description": "Swaps the type of elements (ids, or all elements of a category with fromType) to toType ('Family : Type'). dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2770,6 +2881,7 @@
       "name": "modify_elements",
       "title": "Move, copy, rotate or mirror",
       "description": "move/copy by dxMm, dyMm, dzMm; rotate by angle (degrees) about a vertical axis through the selection centre; mirror about the x or y axis through the centre. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2861,6 +2973,7 @@
       "name": "match_element_properties",
       "title": "Match properties",
       "description": "Copies parameter values from a source element to targets: the listed parameters, or all user (shared/project) instance parameters. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2896,6 +3009,7 @@
       "name": "set_element_phase",
       "title": "Set element phase",
       "description": "Sets the phase created and/or demolished ('none' clears demolished). dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2927,6 +3041,7 @@
       "name": "sync_nested_comments",
       "title": "Nested family comments from parent",
       "description": "Sets the Comments of nested shared family instances (e.g. a battery inside a power supply, a box inside a detector) to the Comments of their top parent instance. By default only empty Comments are filled (overwrite=true replaces other values); parents without Comments are skipped. dryRun defaults to true: shows counts by family and changes.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2954,6 +3069,7 @@
       "name": "set_element_workset",
       "title": "Set element workset",
       "description": "Moves elements to a user workset. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2983,6 +3099,7 @@
       "name": "load_family",
       "title": "Load family",
       "description": "Loads a family (.rfa) into the project; an already loaded family with the same name is not overwritten. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3004,6 +3121,7 @@
       "name": "override_graphics",
       "title": "Override element graphics",
       "description": "Per-element graphic overrides in a view: colour 'R,G,B' (lines and solid surface), line weight 1-16, transparency 0-100, halftone; reset=true clears them. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3049,6 +3167,7 @@
       "name": "create_text_note",
       "title": "Create text note",
       "description": "Places a text note in a view at xMm, yMm (project coordinates). Default text type unless type is given. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3086,6 +3205,7 @@
       "name": "create_filled_region",
       "title": "Create filled region",
       "description": "Creates a filled region in a view from a closed outline of points [x1, y1, x2, y2, ...] in mm. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3118,6 +3238,7 @@
       "name": "manage_revisions",
       "title": "Manage revisions",
       "description": "list revisions; create a revision (description, date, issuedBy, issuedTo); assign a revision (id, sequence or description) to sheets by number. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3203,6 +3324,7 @@
       "name": "batch_rename",
       "title": "Batch rename",
       "description": "Renames levels, grids, family types (by categories) or rooms: find/replace, prefix, suffix, optionally only names containing a text. Rejects duplicate names. Views and sheets: use rename. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3252,6 +3374,7 @@
       "name": "cad_link_cleanup",
       "title": "CAD imports and links",
       "description": "Lists CAD imports and links (linked or imported, view-specific, pinned) or deletes them: given ids, or scope imports/links/all. dryRun defaults to true.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3325,6 +3448,7 @@
       "name": "get_rooms",
       "title": "Rooms with geometry",
       "description": "Rooms of the project and/or links (with link transform): number, name, department, level, area m², perimeter m, height mm, volume m³ (Revit volume, or area × height when volume calculation is off) and centre. includeBoundary adds outlines in mm.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3434,6 +3558,7 @@
       "name": "get_room_openings",
       "title": "Doors and windows by room",
       "description": "Counts doors and windows of each room (an opening counts for both rooms it connects) with optional details: size, host wall, position, from/to room.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3486,6 +3611,7 @@
       "name": "get_spaces",
       "title": "MEP spaces",
       "description": "MEP spaces: number, name, level, placed state, area, volume, bounded height (volume/area) and a verified point inside the space.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3508,6 +3634,7 @@
       "name": "get_doors_windows",
       "title": "Doors and windows",
       "description": "All doors and/or windows with width and height (mm), mark, level, insertion point (mm, project coordinates), host wall, facing direction and from/to rooms; optionally from links.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3547,6 +3674,7 @@
       "name": "get_wall_info",
       "title": "Wall info",
       "description": "Walls by id (in the project or in a link): type, function, thickness, length, height (mm), base level, structural flag, location line start/end (mm, project coordinates).",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3573,6 +3701,7 @@
       "name": "find_walls_near_point",
       "title": "Walls near a point",
       "description": "Walls (project and links) whose location line is within radiusMm of a plan point, nearest first, with the plan distance.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3707,6 +3836,7 @@
       "name": "get_field_values",
       "title": "Parameter value distribution",
       "description": "How a parameter is filled for a category: distinct values with counts, empty values and elements without the parameter. Works in the project, in a link, or for elements visible in a view.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3739,6 +3869,7 @@
       "name": "get_view_extents",
       "title": "View extents and visibility",
       "description": "View type, scale, detail level, display style, template, scope box, crop and annotation crop (mm), plan view range with cut plane, 3D section box, hidden categories, link visibility, temporary hide/isolate and counts of view-specific annotations. Useful when equipment is not visible.",
+      "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3815,7 +3946,7 @@
               "eom",
               "adsk"
             ],
-            "description": "Required for souye; ask the designer which parameter standard is used."
+            "description": "Required for souye. Use adsk; eom requires an approved GUID for ЭОМ_Мощность_Номинальная."
           },
           "recordNumber": {
             "type": "integer",
@@ -3847,6 +3978,46 @@
         "readOnlyHint": true
       },
       "timeoutSeconds": 1800
+    },
+    {
+      "name": "explain_souye_pair_length",
+      "title": "Explain SOUYE cable length between two Revit elements",
+      "description": "Read-only. Calculates one pair from the same SOUYE rack and loop using the journal graph and device attachments. Other pairs are not routed or validated. Returns endpoint positions in internal Revit mm, direct distance, raw, corrected, rounded and final length, fallback kind, and paginated graph segments with route element IDs. isJournalSegment indicates consecutive devices in export order. If routing fails, ok=false and shaftDiagnostics report the reason, cable and marker IDs of ports reached in each endpoint floor graph within confirmed shaft chains, and candidate counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromElementId": { "type": "integer", "minimum": 1 },
+          "toElementId": { "type": "integer", "minimum": 1 },
+          "controllerElementId": { "type": "integer", "minimum": 1, "description": "Physical SOUYE rack ID." },
+          "parameterStandard": { "type": "string", "enum": ["eom", "adsk"], "description": "Use adsk. eom requires an approved GUID for ЭОМ_Мощность_Номинальная." },
+          "segmentOffset": { "type": "integer", "minimum": 0, "default": 0 },
+          "segmentLimit": { "type": "integer", "minimum": 1, "maximum": 2000, "default": 200 }
+        },
+        "required": ["fromElementId", "toElementId", "controllerElementId", "parameterStandard"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true },
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "diagnose_souye_route_joint",
+      "title": "Diagnose a SOUYE cable joint",
+      "description": "Read-only inspection of two route elements against the journal graph scoped to a marked SOUYE speaker. Returns both native curve endpoints and directed XY/XYZ projections, physical connector references, graph visibility, shared graph nodes, reachability from the speaker and confirmed shaft ports, and the boundary between components if uniquely supported. Graph continuity can differ from native geometry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "firstRouteElementId": { "type": "integer", "minimum": 1 },
+          "secondRouteElementId": { "type": "integer", "minimum": 1 },
+          "deviceElementId": { "type": "integer", "minimum": 1 },
+          "controllerElementId": { "type": "integer", "minimum": 1 },
+          "parameterStandard": { "type": "string", "enum": ["eom", "adsk"], "description": "Use adsk. eom requires an approved GUID for ЭОМ_Мощность_Номинальная." },
+          "markerElementId": { "type": "integer", "minimum": 1 }
+        },
+        "required": ["firstRouteElementId", "secondRouteElementId", "deviceElementId", "controllerElementId", "parameterStandard"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true },
+      "timeoutSeconds": 300
     },
     {
       "name": "manage_clash_report",
@@ -4110,7 +4281,7 @@
               "eom",
               "adsk"
             ],
-            "description": "Required for souye; ask the designer which parameter standard is used."
+            "description": "Required for souye. Use adsk; eom requires an approved GUID for ЭОМ_Мощность_Номинальная."
           },
           "journalPath": {
             "type": "string",

@@ -22,6 +22,7 @@ namespace PluginForRevit2022.Core
 
         public static Dictionary<string, object> Assign(Document doc, double maxDistanceMm)
         {
+            CableWalk.ResetLevels();
             if (maxDistanceMm <= 0) throw new ArgumentException("maxDistanceMm должен быть больше нуля.");
             double maxFeet = maxDistanceMm / 304.8;
             string floorParameter = MarkingSettings.CurrentFloorParameter();
@@ -32,7 +33,7 @@ namespace PluginForRevit2022.Core
             foreach (FamilyInstance cable in new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_MechanicalEquipment)
                          .WhereElementIsNotElementType().OfType<FamilyInstance>())
             {
-                string line = LineOf(cable);
+                string line = LineGrouping.KeyOf(cable);
                 if (line == null || !(cable.Location is LocationCurve curve)) continue;
                 cablesPerLine[line] = cablesPerLine.TryGetValue(line, out int n) ? n + 1 : 1;
                 segments.Add(new Segment { Line = line, Level = LevelOf(cable, floorParameter), A = curve.Curve.GetEndPoint(0), B = curve.Curve.GetEndPoint(1) });
@@ -45,7 +46,7 @@ namespace PluginForRevit2022.Core
             // Приборы: номер из ARBM_SP_ElementMark
             var controllers = new Dictionary<string, FamilyInstance>();
             var duplicateControllers = new List<string>();
-            foreach (FamilyInstance device in new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_ElectricalEquipment)
+            foreach (FamilyInstance device in new FilteredElementCollector(doc).OfCategory(DeviceCategories.Controller)
                          .WhereElementIsNotElementType().OfType<FamilyInstance>())
             {
                 string bco = RevitText.FindParameter(device, DeviceMarkingOperations.ParamBco)?.AsString()?.Trim();
@@ -59,7 +60,7 @@ namespace PluginForRevit2022.Core
             // Устройства АПС с галочкой в настройках маркировки
             MarkingSettings settings = MarkingSettings.Load();
             List<FamilyInstance> devices = new FilteredElementCollector(doc)
-                .WherePasses(new ElementMulticategoryFilter(new List<BuiltInCategory> { BuiltInCategory.OST_DataDevices, BuiltInCategory.OST_FireAlarmDevices }))
+                .WherePasses(new ElementMulticategoryFilter(DeviceCategories.Aps.ToList()))
                 .WhereElementIsNotElementType().OfType<FamilyInstance>()
                 .Where(d => settings.IsInLine(d.Symbol.FamilyName, "aps") && d.Location is LocationPoint)
                 .ToList();
@@ -99,7 +100,7 @@ namespace PluginForRevit2022.Core
             }
 
             var lines = new List<Dictionary<string, object>>();
-            foreach (string line in cablesPerLine.Keys.OrderBy(k => int.Parse(k.Split('.')[0])).ThenBy(k => int.Parse(k.Split('.')[1])))
+            foreach (string line in LineGrouping.Order(cablesPerLine.Keys))
             {
                 string[] parts = line.Split('.');
                 controllers.TryGetValue(parts[0], out FamilyInstance controller);
@@ -113,7 +114,7 @@ namespace PluginForRevit2022.Core
                     ["controller"] = parts[0],
                     ["lineNumber"] = parts[1],
                     ["controllerElementId"] = controller == null ? (object)null : RevitIds.IdOf(controller.Id),
-                    ["controllerMark"] = controller == null ? null : RevitText.FindParameter(controller, "Марка")?.AsString() ?? controller.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.AsString(),
+                    ["controllerMark"] = controller?.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.AsString(),
                     ["controllerBuilding"] = controller == null ? null : Read(controller, DeviceMarkingOperations.ParamBuilding),
                     ["cables"] = cablesPerLine[line],
                     ["devices"] = members.Count,
@@ -147,39 +148,7 @@ namespace PluginForRevit2022.Core
             };
         }
 
-        /// <summary>«СПС_АЛС.1.2» → «1.2»; null, если вида прибор.линия нет.</summary>
-        private static string LineOf(Element element)
-        {
-            string value = DeviceMarkingOperations.ReadGrouping(element);
-            if (string.IsNullOrWhiteSpace(value)) return null;
-            string[] parts = value.Split('.');
-            if (parts.Length < 3) return null;
-            string controller = parts[parts.Length - 2].Trim();
-            string line = parts[parts.Length - 1].Trim();
-            return int.TryParse(controller, out int c) && int.TryParse(line, out int l) ? $"{c}.{l}" : null;
-        }
-
-        private static long LevelOf(FamilyInstance element, string floorParameter)
-        {
-            // Как журнал: этаж из настроенного параметра → уровень с этим номером в имени (кабель под перекрытием Этажа 04
-            // с этажом 3 — это Этаж 03); иначе «Уровень» и основа.
-            if (int.TryParse(RevitText.FindParameter(element, floorParameter)?.AsString()?.Trim(), out int floor))
-            {
-                Level byNumber = new FilteredElementCollector(element.Document).OfClass(typeof(Level)).Cast<Level>()
-                    .FirstOrDefault(l => { var m = System.Text.RegularExpressions.Regex.Match(l.Name ?? "", @"-?\d+"); return m.Success && int.Parse(m.Value) == floor; });
-                if (byNumber != null) return RevitIds.IdOf(byNumber.Id);
-                XYZ point = element.Location is LocationPoint lp ? lp.Point
-                    : element.Location is LocationCurve lc ? (lc.Curve.GetEndPoint(0) + lc.Curve.GetEndPoint(1)) / 2 : null;
-                Level byHeight = point == null ? null : new FilteredElementCollector(element.Document).OfClass(typeof(Level)).Cast<Level>()
-                    .Where(l => l.ProjectElevation <= point.Z + 50 / 304.8).OrderByDescending(l => l.ProjectElevation).FirstOrDefault();
-                if (byHeight != null) return RevitIds.IdOf(byHeight.Id);
-            }
-            if (element.LevelId != ElementId.InvalidElementId) return RevitIds.IdOf(element.LevelId);
-            Element host = element.Host;
-            if (host is Level level) return RevitIds.IdOf(level.Id);
-            if (host != null && host.LevelId != ElementId.InvalidElementId) return RevitIds.IdOf(host.LevelId);
-            return -1;
-        }
+        private static long LevelOf(FamilyInstance element, string floorParameter) => ElementLevels.GraphLevel(element, floorParameter, true);
 
         private static double DistanceXY(XYZ p, XYZ a, XYZ b)
         {

@@ -238,10 +238,10 @@ namespace PluginForRevit2022
             catch (Exception) { /* проверка не удалась — предупредим при самом удалении */ }
 
             // Параметры, на которых держатся маркировка и кабельный журнал
-            string floor = Core.MarkingSettings.CurrentFloorParameter();
+            string floor = Core.MarkingSettings.CurrentJournal().FloorParameter;
+            Core.PluginParameterCheck.TryResolveSharedGuid(floor, out Guid floorGuid);
             List<string> plugin = picked.Where(row =>
-                (row.SharedGuid.HasValue && Core.PluginParameterCheck.IsKnownSharedGuid(row.SharedGuid.Value)) ||
-                string.Equals(row.Name, floor, StringComparison.OrdinalIgnoreCase))
+                row.SharedGuid.HasValue && (row.SharedGuid.Value == floorGuid || Core.PluginParameterCheck.IsKnownSharedGuid(row.SharedGuid.Value)))
                 .Select(row => row.Name).ToList();
             int hidden = HiddenCheckedCount();
             string warnings = (hidden > 0 ? $"\n\nСкрыто фильтром: {hidden}. Эти отмеченные параметры тоже будут удалены." : "")

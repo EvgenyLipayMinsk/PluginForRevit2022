@@ -30,6 +30,43 @@ class Smoke
         Check(report.Warnings.Count==0,string.Join(";",report.Warnings));
         return item;
     }
+    static void VerifyStatusRecovery()
+    {
+        string source = Path.Combine(output, "recovery.html");
+        File.WriteAllText(source, "");
+        var first = Item(source, "first");
+        first.Status = ClashStatus.Fixed;
+        string sidecar = ClashStatusStore.Save(first);
+        string before = File.ReadAllText(sidecar);
+        string pending = sidecar + ".pending";
+        File.WriteAllText(pending, before);
+        var second = Item(source, "second");
+        second.Status = ClashStatus.Fixed;
+        using (var conflict = new FileStream(pending, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            bool failed = false;
+            try { ClashStatusStore.Save(second); }
+            catch (IOException) { failed = true; }
+            Check(failed && File.ReadAllText(sidecar) == before, "Failed staging modified previous statuses");
+        }
+        File.WriteAllText(sidecar, "{\"first\":");
+        Check(Reload(source, "first").Status == ClashStatus.Fixed, "Unreadable primary did not recover from pending");
+        var third = Item(source, "third");
+        third.Status = ClashStatus.Fixed;
+        System.Threading.Tasks.Task.WaitAll(
+            System.Threading.Tasks.Task.Run(() => ClashStatusStore.Save(second)),
+            System.Threading.Tasks.Task.Run(() => ClashStatusStore.Save(third)));
+        Check(!File.Exists(pending) && Reload(source, "first").Status == ClashStatus.Fixed &&
+            Reload(source, "second").Status == ClashStatus.Fixed && Reload(source, "third").Status == ClashStatus.Fixed,
+            "Concurrent updates or pending recovery lost statuses");
+        File.WriteAllText(sidecar, "bad JSON");
+        bool damaged = false;
+        try { ClashStatusStore.Save(first); }
+        catch (InvalidDataException) { damaged = true; }
+        Check(damaged && File.ReadAllText(sidecar) == "bad JSON", "Unrecoverable data was replaced");
+        Console.WriteLine("PASS: failed status staging, pending recovery and concurrent updates");
+    }
+
     static byte[] Image(int w,int h,byte red)
     {
         var pixels=new byte[w*h*4];
@@ -101,6 +138,22 @@ class Smoke
             ClashStatusStore.SetScreenshot(item,portrait);
             Console.WriteLine("PASS: PNG encoding, persistence, sharing, replace/remove, stale edits, read-only fallback and legacy JSON");
 
+            VerifyStatusRecovery();
+            string ids = Path.Combine(output, "truncated-id-journal.txt");
+            File.WriteAllText(ids, "123\t4\r\n789\t8");
+            Check(IdJournalText.CompleteLines(File.ReadAllText(ids)).SequenceEqual(new[] { "123\t4" }), "Truncated row was read");
+            byte[] batch = System.Text.Encoding.UTF8.GetBytes("789\t89\r\n");
+            using (var lockedIdJournal = new FileStream(ids, FileMode.Open, FileAccess.Read, FileShare.None))
+            {
+                bool failed = false;
+                try { IdJournalText.Append(ids, batch); }
+                catch (IOException) { failed = true; }
+                Check(failed, "Locked journal unexpectedly writable");
+            }
+            IdJournalText.Append(ids, batch);
+            Check(IdJournalText.CompleteLines(File.ReadAllText(ids)).SequenceEqual(new[] { "123\t4", "789\t89" }),
+                "Append did not repair the truncated tail");
+            Console.WriteLine("PASS: ID journal ignores truncated rows and writes the next complete batch after unlock");
             var fixedItem=Item(source,"fixed","Конфликт1"); fixedItem.Status=ClashStatus.Fixed; fixedItem.ImagePath=original;
             var noImage=Item(source,"none","Конфликт10");
             var missing=Item(source,"missing","Конфликт11"); missing.ScreenshotPath=Path.Combine(output,"missing.png");

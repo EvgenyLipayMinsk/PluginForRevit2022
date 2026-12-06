@@ -20,20 +20,54 @@ namespace PluginForRevit2022
     [Transaction(TransactionMode.Manual)]
     public class CmdMarkDevices : IExternalCommand
     {
+        internal static bool RequiresRenumber(Dictionary<string, object> preview) =>
+            preview.TryGetValue("requiresRenumber", out var value) && value is bool required && required;
+
+
+        internal static bool ConfirmRenumber(IEnumerable<string> warnings)
+        {
+            var dialog = new TaskDialog("Маркировка АПС")
+            {
+                MainInstruction = "Выбранный диапазон пересекается с занятыми адресами.",
+                MainContent = string.Join("\n", warnings),
+            };
+
+            dialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink1,
+                "Остановить маркировку");
+
+            dialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink2,
+                "Перемаркировать линию",
+                "Пересчитать адреса от точки вставки, сохранив текущий порядок устройств.");
+
+            dialog.DefaultButton = TaskDialogResult.CommandLink1;
+
+            return dialog.Show() == TaskDialogResult.CommandLink2;
+        }
+
+
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             if (ManualMarkingWindow.ActivateExisting()) return Result.Succeeded;
-            UIDocument uiDoc = commandData.Application.ActiveUIDocument;
-            Document doc = uiDoc.Document;
+            UIApplication app = commandData.Application;
+            using (MarkingSettings.ModelScope(app.ActiveUIDocument.Document))
+            {
+                if (TryOpenExistingLine(app)) return Result.Succeeded;
+                return ConfigureAndMark(app);
+            }
+        }
 
+        internal static Result ConfigureAndMark(UIApplication app)
+        {
+            UIDocument uiDoc = app.ActiveUIDocument;
+            Document doc = uiDoc.Document;
             var window = new MarkDevicesWindow(doc);
-            new WindowInteropHelper(window).Owner = commandData.Application.MainWindowHandle;
+            new WindowInteropHelper(window).Owner = app.MainWindowHandle;
             if (window.ShowDialog() != true)
             {
                 return Result.Cancelled;
             }
             MarkDevicesRequest request = window.Request;
-            if (!ProjectGuard.AllowMarking(commandData.Application, request)) return Result.Cancelled;
+            if (!ProjectGuard.AllowMarking(app, request)) return Result.Cancelled;
 
             if (!MarkingSettings.Load().AnyInLine(request.System))
             {
@@ -49,7 +83,7 @@ namespace PluginForRevit2022
                     .Where(f => bcoSettings.IsInLine(f.Name, request.System) && string.IsNullOrWhiteSpace(f.Bco)).Select(f => f.Name).ToList();
                 if (noBco.Count > 0 && !SessionWindows.Confirm("mark-no-bco", "Маркировка",
                         "У семейств с галочкой этой системы не задано БЦО:\n" + string.Join("\n", noBco.Select(f => "• " + f)) +
-                        "\n\nЕсли такие устройства окажутся в выборе, маркировка не начнётся. Продолжить выбор устройств?"))
+                        "\n\nЕсли такие устройства окажутся в выборе, маркировка не начнётся. Продолжить выбор устройств?", hasWarnings: true))
                     return Result.Cancelled;
             }
 
@@ -57,7 +91,7 @@ namespace PluginForRevit2022
             {
                 bool souye = request.System == "souye";
                 Reference controller = uiDoc.Selection.PickObject(ObjectType.Element,
-                    new CategoryFilter(null, BuiltInCategory.OST_ElectricalEquipment),
+                    new CategoryFilter(null, DeviceCategories.Controller),
                     souye ? "Выберите стойку СОУЭ" : "Выберите прибор, к которому подключена линия");
                 request.ControllerElementId = RevitIds.IdOf(controller.ElementId);
                 if (souye)
@@ -65,17 +99,17 @@ namespace PluginForRevit2022
                     var rack = doc.GetElement(controller) as FamilyInstance;
                     if (!SouyeLineIdentity.IsRack(rack))
                         throw new InvalidOperationException("Выберите экземпляр стойки СОУЭ.");
-                    if (!SouyeMarkingSelection.ChooseNumber(commandData.Application.MainWindowHandle, request, rack))
+                    if (!SouyeMarkingSelection.ChooseNumber(app.MainWindowHandle, request, rack))
                         return Result.Cancelled;
                 }
                 ISelectionFilter deviceFilter = DeviceFilter(request.System);
                 if (request.Order == "manual")
                 {
-                    ManualMarkingWindow.Open(commandData.Application, request, deviceFilter, window.SystemTitle);
+                    ManualMarkingWindow.Open(app, request, deviceFilter, window.SystemTitle);
                     return Result.Succeeded;
                 }
 
-                request.Ids = SouyeMarkingSelection.Pick(uiDoc, commandData.Application.MainWindowHandle, deviceFilter, request);
+                request.Ids = SouyeMarkingSelection.Pick(uiDoc, app.MainWindowHandle, deviceFilter, request);
             }
             catch (Autodesk.Revit.Exceptions.OperationCanceledException)
             {
@@ -112,12 +146,20 @@ namespace PluginForRevit2022
                             $"  {c["parameter"]}: {(string.IsNullOrEmpty((string)c["old"]) ? "(пусто)" : c["old"])} → {c["new"]}"));
                 }
                 var warnings = (List<string>)preview["warnings"];
-                if (warnings.Count > 0) info += "\n\nВнимание:\n" + string.Join("\n", warnings.Take(5));
-                if (!SessionWindows.Confirm("mark-devices-confirm", "Маркировка", $"Разметить устройств: {devices.Count}?\n\n{info}"))
+                if (warnings.Count > 0)
+                {
+                    const int displayedWarnings = 5;
+                    info += "\n\nВнимание:\n" + string.Join("\n", warnings.Take(displayedWarnings));
+                    if (warnings.Count > displayedWarnings) info += $"\n… и ещё {warnings.Count - displayedWarnings}";
+                }
+                bool renumber = RequiresRenumber(preview);
+                if (renumber ? !ConfirmRenumber(warnings) :
+                    !SessionWindows.Confirm("mark-devices-confirm", "Маркировка", $"Разметить устройств: {devices.Count}?\n\n{info}", hasWarnings: warnings.Count > 0))
                 {
                     return Result.Cancelled;
                 }
                 request.DryRun = false;
+                request.RenumberSuffix = renumber;
                 Dictionary<string, object> result = DeviceMarkingOperations.Mark(doc, request);
                 if (!(bool)result["applied"])
                 {
@@ -180,13 +222,14 @@ namespace PluginForRevit2022
                             {
                                 using (var paintStep = new Transaction(doc, "подсветка"))
                                 {
-                                    paintStep.Start();
+                                    RevitTransactions.Start(paintStep);
                                     view.SetElementOverrides(reference.ElementId, paint);
-                                    paintStep.Commit();
+                                    RevitTransactions.CommitOrThrow(paintStep);
                                 }
                             }
-                            catch (Exception)
+                            catch (Exception ex)
                             {
+                                PluginLog.Warn("marking.highlight", ex.Message);
                                 canPaint = false; // вид занят другим пользователем или не допускает переопределений: остаётся выделение
                             }
                         }
@@ -225,15 +268,83 @@ namespace PluginForRevit2022
             return settings;
         }
 
-        private static ISelectionFilter DeviceFilter(string system)
+        private static bool TryOpenExistingLine(UIApplication app)
         {
-            switch (system)
+            UIDocument ui = app.ActiveUIDocument;
+            Document doc = ui.Document;
+            ICollection<ElementId> selectedIds = ui.Selection.GetElementIds();
+            if (selectedIds.Count == 0) return false;
+            var deviceCategories = new CategoryFilter(null, DeviceCategories.LineDevices.ToArray());
+            var selected = selectedIds.Select(id => doc.GetElement(id)).OfType<FamilyInstance>()
+                .Where(device => device.SuperComponent == null && deviceCategories.AllowElement(device)).ToList();
+            string[] keys = selected.Where(device => ReadNumber(device).HasValue)
+                .Select(device => DeviceLineOperations.KeyOf(device)).Where(candidate => candidate != null)
+                .Distinct(StringComparer.Ordinal).Take(2).ToArray();
+            if (keys.Length != 1) return false;
+
+            string key = keys[0];
+            string[] parts = key.Split('|');
+            var request = new MarkDevicesRequest { Order = "manual" };
+            string title;
+            switch (parts[0])
             {
-                case "aps": return new CategoryFilter(system, BuiltInCategory.OST_DataDevices, BuiltInCategory.OST_FireAlarmDevices);
-                case "souye": return new CategoryFilter(system, BuiltInCategory.OST_NurseCallDevices);
-                default: return new CategoryFilter(system, BuiltInCategory.OST_DataDevices);
+                case "aps":
+                    title = "АПС";
+                    request.System = "aps";
+                    request.Building = parts[1];
+                    request.Controller = parts[2];
+                    request.Line = parts[3];
+                    break;
+                case "souye":
+                    title = "СОУЭ";
+                    request.System = "souye";
+                    request.FunctionalZones = parts[1].StartsWith("@", StringComparison.Ordinal);
+                    request.Building = request.FunctionalZones ? null : parts[1];
+                    request.Controller = parts[2];
+                    request.Line = parts[3];
+                    break;
+                case "addr":
+                    string[] address = parts[2].Split('.');
+                    // Старая запись СОУЭ с одним числом не определяет прибор стойки.
+                    if (address.Length != 2 || !string.IsNullOrEmpty(parts[1]) ||
+                        !SouyeLineIdentity.Number(address[0], out _) || !SouyeLineIdentity.Number(address[1], out _))
+                        return false;
+                    title = "СОТС";
+                    request.System = "security";
+                    request.Controller = address[0];
+                    request.Line = address[1];
+                    break;
+                default:
+                    return false;
             }
+
+            ISelectionFilter filter = DeviceFilter(request.System);
+            List<FamilyInstance> seed = selected.Where(filter.AllowElement)
+                .Where(device => DeviceLineOperations.KeyOf(device) == key || DeviceLineOperations.KeyOf(device, true) == null)
+                .ToList();
+            if (!seed.Any(device => DeviceLineOperations.KeyOf(device) == key && ReadNumber(device).HasValue)) return false;
+
+            var members = DeviceLineOperations.DevicesOf(doc, key);
+            long last = request.System == "aps"
+                ? members.Select(member => ApsAddressBlock.Read(member).End).DefaultIfEmpty(0).Max()
+                : members.Select(member => ReadNumber(member) ?? 0).DefaultIfEmpty(0).Max();
+            if (last <= 0 || last == int.MaxValue) return false;
+            request.StartNumber = (int)last + 1;
+            request.Comments = DeviceMarkingOperations.CommentOf(seed.First(device => DeviceLineOperations.KeyOf(device) == key));
+            ManualMarkingWindow.Open(app, request, filter, title, key, seed);
+            return true;
         }
+
+        internal static int? ReadNumber(Element device)
+        {
+            if (DeviceLineOperations.KeyOf(device, true)?.StartsWith("aps|", StringComparison.Ordinal) == true)
+                return ApsAddressBlock.TryRead(device, out ApsAddressBlock block, out _) ? (int?)block.Start : null;
+            return int.TryParse(RevitText.FindParameter(device, DeviceMarkingOperations.ParamMark)?.AsString(), out int number) && number > 0
+                ? (int?)number : null;
+        }
+
+        private static ISelectionFilter DeviceFilter(string system) =>
+            new CategoryFilter(system, DeviceCategories.For(system == "aps" || system == "souye" ? system : "security").ToArray());
 
         private sealed class CategoryFilter : ISelectionFilter
         {
@@ -304,7 +415,8 @@ namespace PluginForRevit2022
                     ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
                 buildingLabel.Content = souye && _souyeFunctionalZones ? "Функциональная зона (необязательно)" : "Корпус";
                 controllerLabel.Content = souye ? "Номер прибора в стойке" : "Номер прибора";
-                lineLabel.Content = souye ? "Номер линии (1–20)" : "Номер линии";
+                lineLabel.Content = souye ? "Номер линии (1–20)" :
+                    system == "aps" ? $"Номер линии (1–{DeviceMarkingOperations.MaxApsLine})" : "Номер линии";
             }
             UpdateSystemFields();
             _system.SelectionChanged += (s, e) => UpdateSystemFields();
@@ -334,7 +446,7 @@ namespace PluginForRevit2022
         {
             try
             {
-                Dictionary<string, string> last = MarkingSettings.ReadAccount().LastMarking;
+                Dictionary<string, string> last = MarkingSettings.ReadLastMarking();
                 Select(_system, last, "system");
                 Select(_order, last, "order");
                 Put(_building, last, "building");

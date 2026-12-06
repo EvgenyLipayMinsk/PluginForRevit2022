@@ -422,7 +422,7 @@ namespace PluginForRevit2022.Core
                             }
                         }
                     }
-                    if (changed > 0) group.Assimilate();
+                    if (changed > 0) RevitTransactions.AssimilateOrThrow(group);
                     else group.RollBack();
                 }
                 if (changed == 0)

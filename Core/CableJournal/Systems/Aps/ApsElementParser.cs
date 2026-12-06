@@ -61,12 +61,6 @@ namespace ARBM.CableJournalExporter.Services
         private const string Param_LineNumber = "ARBM_Номер линии";
 
         /// <summary>
-        /// Device number within object line.
-        /// <para>RU: Номер устройства в рамках объектовой линии (порядковый номер).</para>
-        /// </summary>
-        private const string Param_DeviceNumberInLine = "ARBM_SP_ElementMark";
-
-        /// <summary>
         /// Fire Alarm Zone (ЗКПС) number.
         /// <para>RU: Номер Зоны контроля пожарной сигнализации (ЗКПС).</para>
         /// </summary>
@@ -104,7 +98,7 @@ namespace ARBM.CableJournalExporter.Services
                     FloorNumber = floorNumber.Value,
                     Capabilities = new ApsControllerCapabilities
                     {
-                        MaxObjectLines = 2,
+                        MaxObjectLines = DeviceMarkingOperations.MaxApsLine,
                         MaxDevicesPerLine = PluginForRevit2022.Core.DeviceMarkingOperations.LineCapacity // R3: 250 адресов, как в маркировке
                     },
                     IsAddress = true
@@ -131,7 +125,7 @@ namespace ARBM.CableJournalExporter.Services
                 int? controllerNumber = GetIntParameter(element, Param_ControllerNumber);
                 int? floorNumber = GetIntParameter(element, FloorParameter);
                 int? lineNumber = GetIntParameter(element, Param_LineNumber);
-                int? deviceNumberInLine = GetIntParameter(element, Param_DeviceNumberInLine);
+                bool hasAddress = ApsAddressBlock.TryRead(element, out ApsAddressBlock block, out _);
                 int? zkpsNumber = GetIntParameter(element, Param_ZkpsNumber);
                 string zkpsText = GetStringParameter(element, Param_ZkpsNumber)?.Trim();
                 string systemCode = GetStringParameter(element, Param_SystemCode);
@@ -140,7 +134,7 @@ namespace ARBM.CableJournalExporter.Services
                     !controllerNumber.HasValue ||
                     !floorNumber.HasValue ||
                     !lineNumber.HasValue ||
-                    !deviceNumberInLine.HasValue ||
+                    !hasAddress ||
                     string.IsNullOrWhiteSpace(systemCode))
                     return null;
 
@@ -157,7 +151,8 @@ namespace ARBM.CableJournalExporter.Services
                     FloorNumber = floorNumber.Value,
                     SystemCode = systemCode,
                     LineNumber = lineNumber.Value,
-                    DeviceNumberInLine = deviceNumberInLine.Value,
+                    DeviceNumberInLine = block.Start,
+                    AddressCount = block.Width,
                     ZkpsNumber = zkpsNumber > 0 ? zkpsNumber : null,
                     ZkpsText = string.IsNullOrEmpty(zkpsText) || zkpsText == "0" ? null : zkpsText
                 };

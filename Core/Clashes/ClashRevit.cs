@@ -160,7 +160,7 @@ namespace PluginForRevit2022.Core.Clashes
             View3D view = PrepareView(doc);
             using (var t = new Transaction(doc, "AerBIM: показать коллизию"))
             {
-                t.Start();
+                RevitTransactions.Start(t);
                 view.SetSectionBox(new BoundingBoxXYZ { Min = min, Max = max });
                 view.IsSectionBoxActive = true;
                 if (item.IsViewpoint && point != null)
@@ -171,7 +171,7 @@ namespace PluginForRevit2022.Core.Clashes
                     XYZ eye = toProject.OfPoint(new XYZ(item.CameraEye[0], item.CameraEye[1], item.CameraEye[2]) * item.UnitToFeet);
                     view.SetOrientation(new ViewOrientation3D(eye, up, forward));
                 }
-                t.Commit();
+                RevitTransactions.CommitOrThrow(t);
             }
 
             if (ui.ActiveView.Id != view.Id) ui.ActiveView = view;
@@ -543,9 +543,9 @@ namespace PluginForRevit2022.Core.Clashes
             {
                 using (var transaction = new Transaction(doc, "AerBIM: проверить вид коллизии"))
                 {
-                    transaction.Start();
+                    RevitTransactions.Start(transaction);
                     view.IsSectionBoxActive = false;
-                    transaction.Commit();
+                    RevitTransactions.CommitOrThrow(transaction);
                 }
             }
             if (ui.ActiveView.Id != view.Id) ui.ActiveView = view;
@@ -602,10 +602,10 @@ namespace PluginForRevit2022.Core.Clashes
                 ?? throw new InvalidOperationException("В проекте нет типа 3D-вида.");
             using (var t = new Transaction(doc, "AerBIM: вид для коллизий"))
             {
-                t.Start();
+                RevitTransactions.Start(t);
                 view = View3D.CreateIsometric(doc, type.Id);
                 view.Name = ViewName(doc);
-                t.Commit();
+                RevitTransactions.CommitOrThrow(t);
             }
             return view;
         }

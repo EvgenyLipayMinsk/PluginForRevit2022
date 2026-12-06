@@ -8,6 +8,7 @@ using Autodesk.Revit.UI.Selection;
 using System;   
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using PluginForRevit2022.Core;
 using PluginForRevit2022.Core.CableJournal;
@@ -96,9 +97,7 @@ namespace ARBM.CableJournalExporter.Commands
                 // Используем null-conditional оператор (?.) для безопасного доступа
                 // EN: Extract the value of "Comments" parameter (Revit system parameter)
                 // Use null-conditional operator (?.) for safe access
-                string paramValue = picked
-                    .get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
-                    ?.AsString();
+                string paramValue = PluginForRevit2022.Core.CommentsKey.Of(picked);
 
                 // Проверяем, что значение Comments непусто
                 // EN: Verify that Comments value is not empty
@@ -114,14 +113,6 @@ namespace ARBM.CableJournalExporter.Commands
                 {
                     RevitTaskDialog.Show(ConnectionTitle, "Выберите размеченное устройство нужного шлейфа АПС.");
                     return Result.Cancelled;
-                }
-
-                var dialog = new FileDialogService();
-                string templatePath = null;
-                if (!ReviewConnectionOrder)
-                {
-                    Result templateResult = SelectTemplate(dialog, out templatePath);
-                    if (templateResult != Result.Succeeded) return templateResult;
                 }
 
                 // --- Сбор контроллеров: перед долгой операцией указываем операцию в мониторе ---
@@ -146,48 +137,90 @@ namespace ARBM.CableJournalExporter.Commands
                     return Result.Cancelled;
                 }
 
+                var orders = LineConnectionOrder.Read(doc);
+                var members = LineConnectionOrder.Members(doc, ReviewConnectionOrder ? new[] { connectionLine } :
+                    LineConnectionOrder.KeysWithComment(orders.Keys, paramValue));
+                var emptyWarnings = LineConnectionOrder.EmptyWarnings(orders, members).ToList();
+                foreach (string warning in emptyWarnings) PluginLog.Warn("aps.connection", warning);
                 if (apsControllersWithLoops == null || apsControllersWithLoops.Count == 0)
                 {
                     if (ReviewConnectionOrder)
-                        ShowConnectionError(connectionLine, parser.FloorParameter, "Не удалось собрать устройства шлейфа.", validationMessages);
+                        ShowConnectionError(connectionLine, parser.FloorParameter, "Не удалось собрать устройства шлейфа.",
+                            emptyWarnings.Concat(validationMessages).ToList());
+                    else if (emptyWarnings.Count > 0)
+                        RevitTaskDialog.Show(ConnectionTitle, string.Join("\n", emptyWarnings.Take(8)));
                     return Result.Cancelled;
                 }
 
-                PluginForRevit2022.LineConnectionWindow.Line reviewed = null;
-                if (ReviewConnectionOrder)
+                var reviews = new List<PluginForRevit2022.LineConnectionWindow.Line>();
+                var selected = (from controller in apsControllersWithLoops
+                                from loop in controller.Loops
+                                let key = LineConnectionOrder.ApsKey(loop)
+                                where key != null && (ReviewConnectionOrder ? key == connectionLine : orders.ContainsKey(key))
+                                select new { key, controller, loop }).ToList();
+                if (ReviewConnectionOrder && selected.Count != 1)
                 {
-                    string key = connectionLine;
-                    var selected = (from controller in apsControllersWithLoops
-                                    from loop in controller.Loops
-                                    where loop.Devices.Any(d => DeviceLineOperations.KeyOf(d.BaseInfo.Element) == key)
-                                    select new { controller, loop }).ToList();
-                    if (selected.Count != 1)
-                    {
-                        string reason = selected.Count == 0 ? "Шлейф не найден у прибора." : "Найдено несколько приборов для одного шлейфа.";
-                        ShowConnectionError(key, parser.FloorParameter, reason, validationMessages);
-                        return Result.Cancelled;
-                    }
-                    var entry = selected[0];
-                    var devices = entry.loop.Devices.Select(d => (FamilyInstance)d.BaseInfo.Element).ToList();
-                    if (!new HashSet<string>(DeviceLineOperations.DevicesOf(doc, key).Select(d => d.UniqueId)).SetEquals(devices.Select(d => d.UniqueId)))
-                    {
-                        ShowConnectionError(key, parser.FloorParameter, "Часть устройств линии не прошла проверку КЖ.", validationMessages);
-                        return Result.Cancelled;
-                    }
-                    reviewed = PluginForRevit2022.LineManagerWindow.PrepareConnection(doc, key, devices, entry.controller.Controller.Element,
-                        entry.controller.ControllerId.ToString(), entry.loop.TypeLoop == TypeLoop.Annular);
-                    if (new PluginForRevit2022.LineConnectionWindow(new[] { reviewed }, "Сформировать КЖ",
-                        commandData.Application.MainWindowHandle, title: ConnectionTitle).ShowDialog() != true) return Result.Cancelled;
-
-                    var byId = entry.loop.Devices.ToDictionary(d => d.BaseInfo.Element.UniqueId);
-                    entry.loop.Devices = reviewed.Order.Select(id => byId[id]).ToList();
-                    entry.controller.Loops = new List<ApsLoopGroup> { entry.loop };
-                    apsControllersWithLoops = new List<ApsControllerWithLoops> { entry.controller };
-
-                    Result templateResult = SelectTemplate(dialog, out templatePath);
-                    if (templateResult != Result.Succeeded) return templateResult;
+                    string reason = selected.Count == 0 ? "Шлейф не найден у прибора." : "Найдено несколько приборов для одного шлейфа.";
+                    ShowConnectionError(connectionLine, parser.FloorParameter, reason, validationMessages);
+                    return Result.Cancelled;
                 }
 
+                var duplicate = selected.GroupBy(entry => entry.key).FirstOrDefault(group => group.Count() > 1);
+                if (duplicate != null)
+                {
+                    ShowConnectionError(duplicate.Key, parser.FloorParameter, "Найдено несколько приборов для одного шлейфа.", validationMessages);
+                    return Result.Cancelled;
+                }
+
+                var keys = new HashSet<string>(selected.Select(entry => entry.key), StringComparer.OrdinalIgnoreCase);
+
+                string omitted = members.Keys.FirstOrDefault(key => !keys.Contains(key) && members[key].Count > 0);
+                if (omitted != null)
+                {
+                    ShowConnectionError(omitted, parser.FloorParameter, "Размеченный шлейф по подключению не прошёл проверку КЖ.", validationMessages);
+                    return Result.Cancelled;
+                }
+                foreach (var entry in selected)
+                {
+                    List<FamilyInstance> devices = members[entry.key];
+                    orders.TryGetValue(entry.key, out var saved);
+                    try
+                    {
+                        LineConnectionOrder.RequireMembers(entry.loop, devices);
+                        if (!ReviewConnectionOrder && saved != null && !LineConnectionOrder.Compare(devices, saved).NeedsReview)
+                        {
+                            LineConnectionOrder.Apply(entry.loop, saved.Order);
+                            continue;
+                        }
+                    }
+                    catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
+                    {
+                        ShowConnectionError(entry.key, parser.FloorParameter, ex.Message, validationMessages);
+                        return Result.Cancelled;
+                    }
+
+                    reviews.Add(PluginForRevit2022.LineManagerWindow.PrepareConnection(doc, entry.key, devices, entry.controller.Controller.Element,
+                        entry.controller.ControllerId.ToString(), entry.loop.TypeLoop == TypeLoop.Annular, saved: saved));
+                }
+
+                if (reviews.Count > 0)
+                {
+                    if (new PluginForRevit2022.LineConnectionWindow(reviews, "Сформировать КЖ",
+                        commandData.Application.MainWindowHandle, title: ConnectionTitle).ShowDialog() != true) return Result.Cancelled;
+
+                    foreach (var review in reviews)
+                        LineConnectionOrder.Apply(selected.Single(entry => entry.key == review.Key).loop, review.Order);
+                }
+                if (ReviewConnectionOrder)
+                {
+                    var entry = selected[0];
+                    entry.controller.Loops = new List<ApsLoopGroup> { entry.loop };
+                    apsControllersWithLoops = new List<ApsControllerWithLoops> { entry.controller };
+                }
+
+                var dialog = new FileDialogService();
+                Result templateResult = SelectTemplate(dialog, out string templatePath);
+                if (templateResult != Result.Succeeded) return templateResult;
                 LengthMode mode = LengthMode.Route;
 
                 // Перед построением графов и расчётом длин указываем операцию
@@ -247,23 +280,32 @@ namespace ARBM.CableJournalExporter.Commands
                 cancelMonitor.SetCurrentOperation("ExportToExcel");
                 try
                 {
-                    if (reviewed != null && records.Any(r => r.IsFallbackForLength) &&
+                    if (builder.ConnectionFallbackLengths > 0 &&
                         System.Windows.MessageBox.Show("Некоторые длины рассчитаны с обходом разрыва или по прямой. Они будут выделены в журнале. Продолжить выгрузку?",
                             "КЖ по подключению", System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Warning) != System.Windows.MessageBoxResult.Yes)
                         return Result.Cancelled;
                     PluginForRevit2022.Core.MarkingSettings.ApplyLineReserve(records);
-                    if (reviewed == null) exporter.ExportCableRecords(templatePath, savePath, records);
+                    if (reviews.Count == 0) exporter.ExportCableRecords(templatePath, savePath, records);
                     else
                     {
                         using (var group = new TransactionGroup(doc, "AerBIM: подтвердить порядок и выгрузить КЖ"))
                         {
-                            group.Start();
-                            DeviceLineOperations.SaveConnectionOrder(doc, reviewed.Key, reviewed.Order);
+                            if (group.Start() != TransactionStatus.Started)
+                                throw new InvalidOperationException("Не удалось открыть транзакцию сохранения порядка подключения.");
+                            foreach (var review in reviews)
+                                DeviceLineOperations.SaveConnectionOrder(doc, review.Key, review.Order);
                             exporter.ExportCableRecords(templatePath, savePath, records);
                             if (group.Assimilate() != TransactionStatus.Committed)
                                 RevitTaskDialog.Show(ConnectionTitle, "Журнал выгружен. Revit не сохранил порядок подключения в модели.");
                         }
                     }
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    string reason = $"Не удалось сохранить кабельный журнал «{savePath}». {ex.Message}";
+                    PluginLog.Warn("journal.АПС.export", reason);
+                    RevitTaskDialog.Show("Кабельный журнал АПС", reason);
+                    return Result.Failed;
                 }
                 finally
                 {
@@ -284,7 +326,7 @@ namespace ARBM.CableJournalExporter.Commands
                 // BLOCK 8️⃣: Summary dialog with results
                 // =================================================================
 
-                ShowSummary(records.Count, savePath, stopwatch.Elapsed);
+                ShowSummary(records.Count, savePath, stopwatch.Elapsed, emptyWarnings);
 
                 return Result.Succeeded;
             }
@@ -325,12 +367,18 @@ namespace ARBM.CableJournalExporter.Commands
         private static void ShowSummary(
             int totalRecords,
             string outputPath,
-            TimeSpan executionTime)
+            TimeSpan executionTime, IReadOnlyList<string> emptyWarnings)
         {
             var sb = new StringBuilder();
 
             sb.AppendLine($"Всего строк в кабельном журнале: {totalRecords}");
             sb.AppendLine();
+            if (emptyWarnings.Count > 0)
+            {
+                sb.AppendLine($"Пустые шлейфы по подключению, пропущенные в КЖ: {emptyWarnings.Count}.");
+                foreach (string warning in emptyWarnings.Take(8)) sb.AppendLine(warning);
+                sb.AppendLine();
+            }
 
             // Форматируем время выполнения
             string executionTimeStr;

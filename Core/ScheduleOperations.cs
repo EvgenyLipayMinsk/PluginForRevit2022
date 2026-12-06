@@ -57,15 +57,25 @@ namespace PluginForRevit2022.Core
             };
         }
 
-        public static Dictionary<string, object> Export(Document doc, string value, string folder, string fileName)
+        public static Dictionary<string, object> Export(Document doc, string value, string folder, string fileName, bool overwrite = false)
         {
             ViewSchedule schedule = Resolve(doc, value);
             if (string.IsNullOrWhiteSpace(folder)) throw new ArgumentException("Укажите folder.");
-            Directory.CreateDirectory(folder);
             string name = ExportOperations.SafeFileName(string.IsNullOrWhiteSpace(fileName) ? schedule.Name : fileName.Trim());
             if (!name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) && !name.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)) name += ".csv";
-            schedule.Export(folder, name, new ViewScheduleExportOptions { FieldDelimiter = ";", TextQualifier = ExportTextQualifier.DoubleQuote });
-            return new Dictionary<string, object> { ["file"] = Path.Combine(folder, name), ["summary"] = $"Спецификация сохранена: {Path.Combine(folder, name)}" };
+            string target = DiagnosticFiles.ExportTarget(Path.Combine(folder, name), "folder/fileName", overwrite, ".txt", ".csv");
+            string temporary = DiagnosticFiles.TemporarySibling(target);
+            try
+            {
+                schedule.Export(Path.GetDirectoryName(temporary), Path.GetFileName(temporary),
+                    new ViewScheduleExportOptions { FieldDelimiter = ";", TextQualifier = ExportTextQualifier.DoubleQuote });
+                DiagnosticFiles.Publish(temporary, target, overwrite);
+            }
+            finally
+            {
+                DiagnosticFiles.DeleteTemporary(temporary);
+            }
+            return new Dictionary<string, object> { ["file"] = target, ["summary"] = $"Спецификация сохранена: {target}" };
         }
 
         public static Dictionary<string, object> Create(Document doc, string categoryValue, string name, List<string> fields, string sortBy, bool dryRun)

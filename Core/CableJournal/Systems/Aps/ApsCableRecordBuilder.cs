@@ -55,11 +55,16 @@ namespace ARBM.CableJournalExporter.Services
         /// Builds cable records with optional cooperative cancellation.
         /// Pass a CancellationMonitor to support watchdog timeouts.
         /// </summary>
+        internal int ConnectionFallbackLengths { get; private set; }
+
         public List<CableRecord> Build(List<ApsControllerWithLoops> controllers, string param = "", CancellationMonitor cancel = null)
         {
+            ConnectionFallbackLengths = 0;
             if (controllers == null || controllers.Count == 0) return new List<CableRecord>();
             var rows = new Dictionary<ApsLoopGroup, List<CableRecord>>();
             if (!BuildGroup(controllers, param, cancel, rows)) return new List<CableRecord>();
+            ConnectionFallbackLengths = rows.Where(pair => pair.Key.UsesConnectionOrder)
+                .Sum(pair => pair.Value.Count(record => record.IsFallbackForLength));
             return controllers.SelectMany(controller => controller.Loops)
                 .Where(rows.ContainsKey).SelectMany(loop => rows[loop]).ToList();
         }
@@ -334,7 +339,7 @@ namespace ARBM.CableJournalExporter.Services
                 _lastTrace = _routeCalc.Inner.LastRouteTrace;
 
                 // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
-                if (_routeCalc.LastRouteBridged) isFallbackForLength = true;
+                if (_routeCalc.LastRouteBridged || _routeCalc.LastRouteFarFromTrace) isFallbackForLength = true;
                 return _lastRawLengthM = feet * 0.3048;
             }
 

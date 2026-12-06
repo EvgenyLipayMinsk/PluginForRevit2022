@@ -15,7 +15,7 @@ namespace PluginForRevit2022.Core
             int total;
             using (var transaction = new Transaction(doc, "AerBIM: удалить элементы"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 total = doc.Delete(elements.Select(e => e.Id).ToList()).Count;
                 OpsCommon.Finish(transaction, dryRun);
             }
@@ -62,7 +62,7 @@ namespace PluginForRevit2022.Core
             int changed = 0;
             using (var transaction = new Transaction(doc, "AerBIM: заменить тип"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 foreach (Element element in elements)
                 {
                     if (element.Category?.Id != target.Category?.Id)
@@ -103,7 +103,7 @@ namespace PluginForRevit2022.Core
             var created = new List<long>();
             using (var transaction = new Transaction(doc, "AerBIM: изменить положение"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 switch (mode)
                 {
                     case "move":
@@ -152,17 +152,17 @@ namespace PluginForRevit2022.Core
             List<View> targets = toViews.Select(v => ViewOperations.ResolveView(doc, v)).ToList();
             using (var group = new TransactionGroup(doc, "AerBIM: копировать на виды"))
             {
-                group.Start();
+                RevitTransactions.Start(group);
                 foreach (View target in targets)
                 {
                     using (ViewSession.Open(doc, target))
                     using (var transaction = new Transaction(doc, "AerBIM: копировать на вид " + target.Name))
                     {
-                        transaction.Start();
                         try
                         {
+                            RevitTransactions.Start(transaction);
                             int copied = ElementTransformUtils.CopyElements(source, elementIds, target, Transform.Identity, new CopyPasteOptions()).Count;
-                            transaction.Commit();
+                            RevitTransactions.CommitOrThrow(transaction);
                             results.Add(new Dictionary<string, object> { ["view"] = target.Name, ["copied"] = copied });
                         }
                         catch (Exception ex)
@@ -173,7 +173,7 @@ namespace PluginForRevit2022.Core
                     }
                 }
                 if (dryRun) group.RollBack();
-                else group.Assimilate();
+                else RevitTransactions.AssimilateOrThrow(group);
             }
             return new Dictionary<string, object>
             {
@@ -197,7 +197,7 @@ namespace PluginForRevit2022.Core
             int written = 0;
             using (var transaction = new Transaction(doc, "AerBIM: копировать параметры"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 foreach (Element target in targets)
                 {
                     foreach (Parameter from in values)
@@ -249,7 +249,7 @@ namespace PluginForRevit2022.Core
             int changed = 0;
             using (var transaction = new Transaction(doc, "AerBIM: стадии элементов"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 foreach (Element element in elements)
                 {
                     try
@@ -281,7 +281,7 @@ namespace PluginForRevit2022.Core
             int changed = 0;
             using (var transaction = new Transaction(doc, "AerBIM: рабочий набор"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 foreach (Element element in elements)
                 {
                     Parameter parameter = element.get_Parameter(BuiltInParameter.ELEM_PARTITION_PARAM);
@@ -319,7 +319,7 @@ namespace PluginForRevit2022.Core
             List<string> types;
             using (var transaction = new Transaction(doc, "AerBIM: загрузить семейство"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 if (!doc.LoadFamily(path, out Family family) || family == null) throw new InvalidOperationException("Revit не загрузил семейство.");
                 types = family.GetFamilySymbolIds().Select(id => doc.GetElement(id).Name).ToList();
                 OpsCommon.Finish(transaction, false);
@@ -363,7 +363,7 @@ namespace PluginForRevit2022.Core
             using (ViewSession.Open(doc, view))
             using (var transaction = new Transaction(doc, "AerBIM: графика элементов"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 foreach (Element element in elements) view.SetElementOverrides(element.Id, overrides);
                 OpsCommon.Finish(transaction, dryRun);
             }

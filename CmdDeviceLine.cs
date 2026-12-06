@@ -16,10 +16,6 @@ namespace PluginForRevit2022
     /// <summary>Выбор устройств: только из указанного набора или, наоборот, все устройства кроме него.</summary>
     internal sealed class LineDeviceFilter : ISelectionFilter
     {
-        private static readonly HashSet<long> Categories = new HashSet<long>
-        {
-            (long)BuiltInCategory.OST_DataDevices, (long)BuiltInCategory.OST_FireAlarmDevices, (long)BuiltInCategory.OST_NurseCallDevices,
-        };
         private readonly HashSet<long> _ids;
         private readonly bool _inside;
         private readonly Func<Element, bool> _extra;
@@ -35,7 +31,7 @@ namespace PluginForRevit2022
         }
 
         public bool AllowElement(Element element) =>
-            element is FamilyInstance && element.Category != null && Categories.Contains(RevitIds.IdOf(element.Category.Id)) &&
+            element is FamilyInstance && element.Category != null && DeviceCategories.IsLineDevice(element) &&
             (_ids == null || _ids.Contains(RevitIds.IdOf(element.Id)) == _inside) && (_extra == null || _extra(element));
 
         public bool AllowReference(Reference reference, XYZ position) => false;
@@ -235,8 +231,10 @@ namespace PluginForRevit2022
                 var warnings = (List<string>)preview["warnings"];
                 string text = $"Линия: {line.Title}\nДобавить устройств: {preview["added"]}\nНомера: {preview["numbers"]}\nСдвинется номеров: {preview["shifted"]}\nЗанято адресов на линии: {preview["lineAddresses"]} из {preview["lineCapacity"]}" +
                               (warnings.Count > 0 ? "\n\nВнимание:\n" + string.Join("\n", warnings) : "");
-                if (!SessionWindows.Confirm("line-add-confirm", Caption, text + "\n\nДобавить?")) return Result.Cancelled;
-                SessionWindows.Inform("line-add-result", Caption, (string)DeviceLineOperations.Add(doc, line.Key, after, devices, false)["summary"]);
+                bool renumber = CmdMarkDevices.RequiresRenumber(preview);
+                if (renumber ? !CmdMarkDevices.ConfirmRenumber(warnings) :
+                    !SessionWindows.Confirm("line-add-confirm", Caption, text + "\n\nДобавить?", hasWarnings: warnings.Count > 0)) return Result.Cancelled;
+                SessionWindows.Inform("line-add-result", Caption, (string)DeviceLineOperations.Add(doc, line.Key, after, devices, false, renumberSuffix: renumber)["summary"]);
                 return Result.Succeeded;
             }
             catch (Autodesk.Revit.Exceptions.OperationCanceledException)
@@ -275,7 +273,7 @@ namespace PluginForRevit2022
 
                 Dictionary<string, object> preview = DeviceLineOperations.Remove(doc, line.Key, ids, true);
                 string text = $"Линия: {line.Title}\nСнять с линии устройств: {preview["removed"]}\nСдвинется номеров: {preview["shifted"]}\nОстанется адресов на линии: {preview["lineAddresses"]} из {preview["lineCapacity"]}";
-                if (!SessionWindows.Confirm("line-remove-confirm", Caption, text + "\n\nСнять маркировку?")) return Result.Cancelled;
+                if (!SessionWindows.Confirm("line-remove-confirm", Caption, text + "\n\nСнять маркировку?", hasWarnings: false)) return Result.Cancelled;
                 SessionWindows.Inform("line-remove-result", Caption, (string)DeviceLineOperations.Remove(doc, line.Key, ids, false)["summary"]);
                 return Result.Succeeded;
             }

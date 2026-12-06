@@ -442,7 +442,10 @@ namespace PluginForRevit2022.Core
                 ElementBinding binding = isInstance
                     ? (ElementBinding)app.Create.NewInstanceBinding(merged)
                     : app.Create.NewTypeBinding(merged);
-                if (!RevitCompat.ReInsertKeepGroup(doc.ParameterBindings, existing.Definition, binding))
+                bool inserted = definition.GUID == new Guid(PluginParameterCheck.AddressCountGuid)
+                    ? ReinsertAddressCount(doc, existing, binding, definition.GUID)
+                    : RevitCompat.ReInsertKeepGroup(doc.ParameterBindings, existing.Definition, binding);
+                if (!inserted)
                 {
                     return Item(definition, "failed", "Revit не обновил привязку");
                 }
@@ -474,6 +477,45 @@ namespace PluginForRevit2022.Core
             var item = Item(definition, "added", $"добавлен как {(isInstance ? "экземпляр" : "тип")}, категорий: {categories.Count}");
             item.CategoriesAdded = categories.Select(c => c.Name).ToList();
             return item;
+        }
+
+        private static bool ReinsertAddressCount(Document doc, ProjectParameterInfo existing, ElementBinding binding, Guid guid)
+        {
+            var categoryIds = existing.Binding.Categories.Cast<Category>().Select(category => category.Id).ToList();
+            var saved = new Dictionary<ElementId, int>();
+            if (categoryIds.Count > 0)
+            {
+                var elements = new FilteredElementCollector(doc).WherePasses(new ElementMulticategoryFilter(categoryIds));
+                foreach (Element element in elements.WhereElementIsNotElementType())
+                {
+                    Parameter parameter = element.get_Parameter(guid);
+                    if (parameter == null || !parameter.HasValue) continue;
+                    if (parameter.StorageType != StorageType.Integer)
+                        throw new InvalidOperationException($"Элемент ID {element.Id}: «{PluginParameterCheck.AddressCountName}» должен быть целым числом.");
+                    saved.Add(element.Id, parameter.AsInteger());
+                }
+            }
+
+            using (var update = new SubTransaction(doc))
+            {
+                update.Start();
+                if (!RevitCompat.ReInsertKeepGroup(doc.ParameterBindings, existing.Definition, binding))
+                {
+                    update.RollBack();
+                    return false;
+                }
+
+                doc.Regenerate();
+                foreach (var value in saved)
+                {
+                    Parameter parameter = doc.GetElement(value.Key)?.get_Parameter(guid);
+                    if (parameter != null && parameter.HasValue && parameter.StorageType == StorageType.Integer &&
+                        parameter.AsInteger() == value.Value) continue;
+                    update.RollBack();
+                    throw new InvalidOperationException($"Элемент ID {value.Key}: расширение привязки изменило бы «{PluginParameterCheck.AddressCountName}». Изменения отменены.");
+                }
+                return update.Commit() == TransactionStatus.Committed;
+            }
         }
 
         private static AddSharedParameterItemResult AddToFamily(

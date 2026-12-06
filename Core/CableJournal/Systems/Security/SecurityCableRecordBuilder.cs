@@ -338,7 +338,7 @@ namespace ARBM.CableJournalExporter.Services
                 _lastTrace = _routeCalc.LastRouteTrace;
 
                 // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
-                if (_routeCalc.LastRouteBridged) isFallbackForLength = true;
+                if (_routeCalc.LastRouteBridged || _routeCalc.LastRouteFarFromTrace) isFallbackForLength = true;
                 // Возвращаем длину в метрах
                 return _lastRawLengthM = feet * 0.3048;
             }

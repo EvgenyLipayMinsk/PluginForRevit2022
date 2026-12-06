@@ -106,15 +106,10 @@ namespace PluginForRevit2022.Core.Clashes
             {
                 try
                 {
+                    bool newFile = !File.Exists(path);
                     using (var stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
                     {
-                        Dictionary<string, Entry> data;
-                        using (var reader = new StreamReader(stream, Encoding.UTF8, true, 4096, leaveOpen: true))
-                        {
-                            string text = reader.ReadToEnd();
-                            data = string.IsNullOrWhiteSpace(text) ? new Dictionary<string, Entry>()
-                                : new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<Dictionary<string, Entry>>(text) ?? new Dictionary<string, Entry>();
-                        }
+                        Dictionary<string, Entry> data = ReadData(stream, path, newFile);
                         data.TryGetValue(item.Key, out Entry previous);
                         string screenshot = item.ScreenshotPath;
                         string screenshotAt = item.ScreenshotAt;
@@ -147,8 +142,14 @@ namespace PluginForRevit2022.Core.Clashes
                         if (entry.Status == ClashStatus.New.ToString() && string.IsNullOrEmpty(entry.Comment) && string.IsNullOrEmpty(screenshotAt)) data.Remove(item.Key);
                         else data[item.Key] = entry;
                         byte[] bytes = new UTF8Encoding(false).GetBytes(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(data));
+                        string pending = path + ".pending";
+                        // Основной файл остаётся блокировкой для старых и новых версий плагина.
+                        DiagnosticFiles.WriteAtomic(pending, bytes, overwrite: true);
+                        stream.Position = 0;
                         stream.SetLength(0);
                         stream.Write(bytes, 0, bytes.Length);
+                        stream.Flush(true);
+                        DiagnosticFiles.DeleteTemporary(pending);
                         item.ScreenshotPath = screenshot;
                         item.ScreenshotAt = screenshotAt;
                         if (updateScreenshot)
@@ -194,6 +195,32 @@ namespace PluginForRevit2022.Core.Clashes
             catch (Exception) { return false; }
         }
 
+        private static Dictionary<string, Entry> ReadData(Stream stream, string path, bool allowEmpty)
+        {
+            string text;
+            using (var reader = new StreamReader(stream, Encoding.UTF8, true, 4096, leaveOpen: true))
+                text = reader.ReadToEnd();
+            var data = TryDeserialize(text);
+            if (data != null) return data;
+
+            string pending = path + ".pending";
+            if (File.Exists(pending))
+            {
+                data = TryDeserialize(File.ReadAllText(pending, Encoding.UTF8));
+                if (data != null) return data;
+            }
+            if (allowEmpty && string.IsNullOrWhiteSpace(text)) return new Dictionary<string, Entry>();
+            throw new InvalidDataException($"Файл статусов «{path}» повреждён, пригодная резервная копия отсутствует.");
+        }
+
+        private static Dictionary<string, Entry> TryDeserialize(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return null;
+            // Укороченный или некорректный JSON нельзя интерпретировать как отсутствие отметок.
+            try { return new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<Dictionary<string, Entry>>(text); }
+            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException) { return null; }
+        }
+
         private static Dictionary<string, Entry> Read(string path, out string error)
         {
             error = null;
@@ -203,12 +230,7 @@ namespace PluginForRevit2022.Core.Clashes
                 try
                 {
                     using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                    using (var reader = new StreamReader(stream, Encoding.UTF8))
-                    {
-                        string text = reader.ReadToEnd();
-                        return string.IsNullOrWhiteSpace(text) ? new Dictionary<string, Entry>()
-                            : new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<Dictionary<string, Entry>>(text);
-                    }
+                        return ReadData(stream, path, allowEmpty: false);
                 }
                 catch (IOException) when (attempt < 10)
                 {

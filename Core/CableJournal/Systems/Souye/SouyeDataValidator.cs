@@ -167,11 +167,12 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             if (device.ElementMarkParsed < 1)
                 errors.Add($"Шлейф {loopId}, устройство ({deviceId}): «ARBM_SP_ElementMark» = «{device.ElementMarkRaw}». Укажите положительный порядковый номер.");
             // ── Мощность должна быть задана и положительна ────────────────────
-            if (device.Power == null || device.Power <= 0.0)
-                errors.Add(
-                    $"Шлейф {loopId}, устройство ({deviceId}): " +
-                    $"не задана или равна нулю мощность (параметр «{_powerParameterName}»). " +
+            if (device.Power == null || device.Power <= 0.0 || double.IsNaN(device.Power.Value) || double.IsInfinity(device.Power.Value))
+            {
+                string problem = device.PowerProblem ?? $"значение «{device.Power} Вт» должно быть положительным конечным числом";
+                errors.Add($"Шлейф {loopId}, устройство ({deviceId}): параметр «{_powerParameterName}»: {problem}. " +
                     "Мощность необходима для расчёта сечения кабеля шлейфа.");
+            }
 
             // ── БЦО должно быть заполнено ─────────────────────────────────────
             if (string.IsNullOrWhiteSpace(device.Bco))

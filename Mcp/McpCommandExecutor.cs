@@ -22,6 +22,8 @@ namespace PluginForRevit2022.Mcp
             Register("ping", Ping);
             Register("check_cable_routes", (app, args) => CableDiagnosticsOperations.Routes(ActiveProject(app), args));
             Register("explain_cable_length", (app, args) => JournalReviewOperations.Explain(ActiveProject(app), args));
+            Register("explain_souye_pair_length", (app, args) => CableJournalOperations.ExplainSouyePair(ActiveProject(app), args));
+            Register("diagnose_souye_route_joint", (app, args) => CableJournalOperations.DiagnoseSouyeJoint(ActiveProject(app), args));
             Register("manage_clash_report", (app, args) => ClashReportFileOperations.Manage(app.ActiveUIDocument?.Document, app.Application.Username, args));
             Register("capture_clash_view", (app, args) => ClashViewCaptureOperations.Capture(app, args));
             Register("compare_clash_reports", (app, args) => ClashReportFileOperations.Compare(args));
@@ -121,7 +123,7 @@ namespace PluginForRevit2022.Mcp
                 Comments = args.String("comments"),
                 ApsLineKey = args.String("apsLineKey"),
                 PreviewConnectionOrder = args.Bool("previewConnectionOrder") ?? false,
-                ConnectionOrder = args.StringList("connectionOrder"),
+                ConnectionOrder = args.HasValue("connectionOrder") ? args.StringList("connectionOrder") : null,
                 AcceptFallbackLengths = args.Bool("acceptFallbackLengths") ?? false,
                 ParameterStandard = args.String("parameterStandard"),
                 ControllerElementId = args.Long("controllerElementId"),
@@ -147,6 +149,7 @@ namespace PluginForRevit2022.Mcp
                 StartNumber = args.Int("startNumber") ?? 1,
                 Order = args.String("order") ?? "manual",
                 RowMm = args.Double("rowMm") ?? 3000,
+                RenumberSuffix = args.Bool("renumberSuffix") ?? false,
                 ControllerElementId = args.Long("controllerElementId"),
                 DryRun = args.Bool("dryRun") ?? true,
             }));
@@ -178,31 +181,27 @@ namespace PluginForRevit2022.Mcp
             // Настройки маркировки текущего пользователя
             Register("get_marking_settings", (app, args) => MarkingSettings.ToResult(ActiveProject(app)));
             Register("set_marking_settings", (app, args) => MarkingSettings.Merge(ActiveProject(app),
-                args.ObjectList("families").Select(f => new FamilySetting
+                args.ObjectList("families").Select(f => new FamilySettingPatch
                 {
                     Name = f.String("name"),
-                    Bco = f.String("bco"),
-                    Aps = f.Bool("aps") ?? false,
-                    Security = f.Bool("security") ?? false,
-                    Souye = f.Bool("souye") ?? false,
-                }).ToList(),
-                JournalChanges(args)));
+                    Bco = f.String("bco") ?? (f.HasValue("bco") ? "" : null),
+                    Aps = f.Bool("aps"),
+                    Security = f.Bool("security"),
+                    Souye = f.Bool("souye"),
+                    Zkps = f.Bool("zkps"),
+                    HasZkps = f.HasKey("zkps"),
+                }),
+                JournalChanges(args), args.Bool("dryRun") ?? true, args.Int("expectedRevision")));
 
-            Register("select_marking_profile", (app, args) =>
-            {
-                MarkingSettings.Select(args.String("name"));
-                return MarkingSettings.ToResult(ActiveProject(app));
-            });
+            Register("select_marking_profile", (app, args) => MarkingSettings.SelectForMcp(
+                ActiveProject(app), args.String("name"), args.Bool("dryRun") ?? true));
             Register("export_marking_account", (app, args) =>
             {
-                MarkingSettings.Export(args.String("path"));
-                return new Dictionary<string, object> { ["saved"] = args.String("path") };
+                string path = MarkingSettings.Export(args.String("path"), args.Bool("overwrite") ?? false);
+                return new Dictionary<string, object> { ["saved"] = path };
             });
-            Register("import_marking_account", (app, args) =>
-            {
-                MarkingSettings.AddFromFile(args.String("path"));
-                return MarkingSettings.ToResult(ActiveProject(app));
-            });
+            Register("import_marking_account", (app, args) => MarkingSettings.ImportForMcp(
+                ActiveProject(app), args.String("path"), args.Bool("dryRun") ?? true));
 
             // Правка размеченной линии
             Register("list_marked_lines", (app, args) => DeviceLineOperations.ListLinesResult(ActiveProject(app)));
@@ -212,7 +211,7 @@ namespace PluginForRevit2022.Mcp
             Register("add_device_to_line", (app, args) => DeviceLineOperations.Add(ActiveProject(app),
                 args.String("line"), args.Long("afterId"),
                 args.Long("deviceId") ?? throw new ArgumentException("Укажите deviceId."),
-                args.Bool("dryRun") ?? true));
+                args.Bool("dryRun") ?? true, args.Bool("renumberSuffix") ?? false));
             Register("remove_devices_from_line", (app, args) => DeviceLineOperations.Remove(ActiveProject(app), args.String("line"),
                 args.StringList("ids").Select(long.Parse).ToList(), args.Bool("dryRun") ?? true));
 
@@ -230,7 +229,7 @@ namespace PluginForRevit2022.Mcp
             Register("list_schedules", (app, args) => ScheduleOperations.List(ActiveProject(app)));
             Register("get_schedule_data", (app, args) => ScheduleOperations.Read(ActiveProject(app), args.String("schedule")));
             Register("export_schedule", (app, args) => ScheduleOperations.Export(ActiveProject(app),
-                args.String("schedule"), args.String("folder"), args.String("fileName")));
+                args.String("schedule"), args.String("folder"), args.String("fileName"), args.Bool("overwrite") ?? false));
             Register("create_schedule", (app, args) => ScheduleOperations.Create(ActiveProject(app),
                 args.String("category"), args.String("name"), args.StringList("fields"), args.String("sortBy"), args.Bool("dryRun") ?? true));
 
@@ -274,7 +273,7 @@ namespace PluginForRevit2022.Mcp
                 MinVolumeCm3 = args.Double("minVolumeCm3") ?? 50,
                 Limit = args.Int("limit") ?? 300,
             }));
-            Register("export_elements_data", (app, args) => ElementQueryOperations.ExportCsv(ActiveProject(app), FilterArgs(args), args.StringList("parameters"), args.String("path")));
+            Register("export_elements_data", (app, args) => ElementQueryOperations.ExportCsv(ActiveProject(app), FilterArgs(args), args.StringList("parameters"), args.String("path"), args.Bool("overwrite") ?? false));
 
             // Материалы
             Register("get_materials", (app, args) => ElementQueryOperations.Materials(ActiveProject(app), args.String("nameContains"), args.String("materialClass")));
@@ -487,7 +486,8 @@ namespace PluginForRevit2022.Mcp
                 object data;
                 try
                 {
-                    data = handler(uiApp, new McpArgs(request.Parameters));
+                    using (MarkingSettings.ModelScope(uiApp.ActiveUIDocument?.Document))
+                        data = handler(uiApp, new McpArgs(request.Parameters));
                 }
                 finally
                 {
@@ -515,7 +515,8 @@ namespace PluginForRevit2022.Mcp
                 souye = args.Double("souyePercent"), line = args.Double("lineReserveM");
             string floor = args.String("floorParameter");
             bool? zones = args.Bool("souyeFunctionalZones");
-            if (aps == null && security == null && souye == null && line == null && string.IsNullOrWhiteSpace(floor) && zones == null) return null;
+            bool? partialSouye = args.Bool("partialSouyeJournal");
+            if (aps == null && security == null && souye == null && line == null && string.IsNullOrWhiteSpace(floor) && zones == null && partialSouye == null) return null;
             JournalSettings current = MarkingSettings.CurrentJournal();
             return new JournalSettings
             {
@@ -525,6 +526,7 @@ namespace PluginForRevit2022.Mcp
                 LineReserveM = line ?? current.LineReserveM,
                 FloorParameter = string.IsNullOrWhiteSpace(floor) ? current.FloorParameter : floor.Trim(),
                 SouyeFunctionalZones = zones ?? current.SouyeFunctionalZones,
+                PartialSouyeJournal = partialSouye ?? current.PartialSouyeJournal,
             };
         }
 

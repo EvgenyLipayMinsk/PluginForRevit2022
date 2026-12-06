@@ -105,9 +105,9 @@ namespace PluginForRevit2022.Core
 
         // ===================== Выгрузка в CSV =====================
 
-        public static Dictionary<string, object> ExportCsv(Document doc, ElementFilterRequest request, List<string> parameters, string path)
+        public static Dictionary<string, object> ExportCsv(Document doc, ElementFilterRequest request, List<string> parameters, string path, bool overwrite = false)
         {
-            if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Укажите path — файл .csv.");
+            path = DiagnosticFiles.ExportTarget(path, "path", overwrite, ".csv");
             if (request.Categories.Count == 0) throw new ArgumentException("Укажите categories.");
             List<Element> elements = Find(doc, request);
             var columns = parameters ?? new List<string>();
@@ -128,9 +128,9 @@ namespace PluginForRevit2022.Core
                 }
                 text.AppendLine(string.Join(";", row.Select(Cell)));
             }
-            string folder = Path.GetDirectoryName(Path.GetFullPath(path));
-            Directory.CreateDirectory(folder);
-            File.WriteAllText(path, text.ToString(), new UTF8Encoding(true));
+            var encoding = new UTF8Encoding(true);
+            byte[] contents = encoding.GetPreamble().Concat(encoding.GetBytes(text.ToString())).ToArray();
+            DiagnosticFiles.WriteAtomic(path, contents, overwrite);
             return new Dictionary<string, object> { ["file"] = path, ["rows"] = elements.Count, ["summary"] = $"Выгружено строк: {elements.Count} в {path}" };
         }
 

@@ -32,11 +32,7 @@ namespace PluginForRevit2022.Core
             return view;
         }
 
-        public static void Finish(Transaction transaction, bool dryRun)
-        {
-            if (dryRun) transaction.RollBack();
-            else if (transaction.Commit() != TransactionStatus.Committed) throw new InvalidOperationException("Revit не применил изменения.");
-        }
+        public static void Finish(Transaction transaction, bool dryRun) => RevitTransactions.Finish(transaction, dryRun);
 
         public static string TypeLabel(Document doc, ElementId typeId)
         {

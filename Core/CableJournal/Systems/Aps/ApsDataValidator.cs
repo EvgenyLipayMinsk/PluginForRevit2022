@@ -129,7 +129,7 @@ namespace ARBM.CableJournalExporter.Services
         /// 
         /// Проверяет:
         /// 1. Заполнение всех требуемых параметров
-        /// 2. Формат числовых параметров (ARBM_Номер прибора, ARBM_SP_ElementMark, ARBM_Номер линии — только цифры)
+        /// 2. Номера прибора и линии, формат и ширину диапазона адресов
         /// 3. Уникальность комбинации ARBM_Корпус.ARBM_Номер прибора.ARBM_ПСБ_БЦО.ARBM_Номер линии.ARBM_SP_ElementMark
         /// 
         /// EN: Validates APS devices (OST_DataDevices, OST_FireAlarmDevices).
@@ -153,11 +153,6 @@ namespace ARBM.CableJournalExporter.Services
                     if (!IsNumeric(controllerNum))
                         return true;
 
-                    // Проверяем ARBM_SP_ElementMark
-                    string deviceMark = RevitText.FindParameter(d, "ARBM_SP_ElementMark")?.AsString();
-                    if (!IsNumeric(deviceMark))
-                        return true;
-
                     // Проверяем ARBM_Номер линии
                     string lineNum = RevitText.FindParameter(d, "ARBM_Номер линии")?.AsString();
                     if (!IsNumeric(lineNum))
@@ -175,12 +170,31 @@ namespace ARBM.CableJournalExporter.Services
                     msg += $"  ID {dev.Id}: {dev.Name}\n";
                     if (!IsNumeric(RevitText.FindParameter(dev, "ARBM_Номер прибора")?.AsString()))
                         msg += $"    ARBM_Номер прибора: {RevitText.FindParameter(dev, "ARBM_Номер прибора")?.AsString()}\n";
-                    if (!IsNumeric(RevitText.FindParameter(dev, "ARBM_SP_ElementMark")?.AsString()))
-                        msg += $"    ARBM_SP_ElementMark: {RevitText.FindParameter(dev, "ARBM_SP_ElementMark")?.AsString()}\n";
                     if (!IsNumeric(RevitText.FindParameter(dev, "ARBM_Номер линии")?.AsString()))
                         msg += $"    ARBM_Номер линии: {RevitText.FindParameter(dev, "ARBM_Номер линии")?.AsString()}\n";
                 }
                 errors.Add(msg);
+            }
+
+            var blocks = new List<(FamilyInstance Device, ApsAddressBlock Block)>();
+            foreach (FamilyInstance device in devices)
+            {
+                if (ApsAddressBlock.TryRead(device, out ApsAddressBlock block, out string error))
+                    blocks.Add((device, block));
+                else
+                    errors.Add(error);
+            }
+            foreach (var group in blocks.GroupBy(item => DeviceLineOperations.KeyOf(item.Device, true), StringComparer.OrdinalIgnoreCase))
+            {
+                var ordered = group.OrderBy(item => item.Block.Start).ToList();
+                for (int i = 1; i < ordered.Count; i++)
+                {
+                    var previous = ordered[i - 1];
+                    var current = ordered[i];
+                    if (previous.Block.End >= current.Block.Start)
+                        errors.Add($"Пересечение адресов линии: ID {previous.Device.Id} ({previous.Block.Display}) и " +
+                            $"ID {current.Device.Id} ({current.Block.Display}).");
+                }
             }
 
             // Проверка уникальности комбинации адресов
@@ -266,7 +280,8 @@ namespace ARBM.CableJournalExporter.Services
                 foreach (var loop in controller.Loops ?? Enumerable.Empty<ApsLoopGroup>())
                 {
                     int maxDevices = controller.Controller.Capabilities.MaxDevicesPerLine;
-                    if (loop.Devices.Count > maxDevices)
+                    if (loop.Devices.Sum(device => (long)device.AddressCount) > maxDevices ||
+                        loop.Devices.Any(device => (long)device.DeviceNumberInLine + device.AddressCount - 1 > maxDevices))
                     {
                         loopsWithTooManyDevices.Add((controller, loop));
                     }
@@ -275,13 +290,14 @@ namespace ARBM.CableJournalExporter.Services
 
             if (loopsWithTooManyDevices.Any())
             {
-                var msg = "⛔ Обнаружены петли с количеством устройств, превышающим максимум:\n";
+                var msg = "Превышена адресная ёмкость шлейфов. Кабельный журнал будет сформирован полностью.\n";
                 foreach (var (ctrl, loop) in loopsWithTooManyDevices)
                 {
-                    msg += $"  Контроллер: {ctrl.ControllerId}, Петля: {loop.LoopNumber}\n";
-                    msg += $"    Устройств: {loop.Devices.Count}, Максимум: {ctrl.Controller.Capabilities.MaxDevicesPerLine}\n";
+                    long count = loop.Devices.Sum(device => (long)device.AddressCount);
+                    long last = loop.Devices.Max(device => (long)device.DeviceNumberInLine + device.AddressCount - 1);
+                    msg += $"Прибор {ctrl.ControllerId}, шлейф {loop.LoopNumber}: занято {count}, последний адрес {last}, лимит {ctrl.Controller.Capabilities.MaxDevicesPerLine}.\n";
                 }
-                errors.Add(msg);
+                TaskDialog.Show("Ёмкость шлейфов АПС", msg);
             }
 
             if (errors.Any())

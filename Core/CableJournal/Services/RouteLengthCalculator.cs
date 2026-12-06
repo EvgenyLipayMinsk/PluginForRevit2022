@@ -65,6 +65,11 @@ namespace ARBM.CableJournalExporter.Services
                 /// </summary>
                 public XYZ Point;
                 public bool IsShaftNode;
+                internal bool IsCommonTunnelProjection;
+                internal Edge PrimaryCableAttachment;
+                internal long AttachedRouteId;
+                /// <summary>Расстояние в плане от устройства до трассы, к которой оно привязано, футы (0 — не привязано к кабельной трассе).</summary>
+                internal double CableAttachDistance;
 
                 /// <summary>
                 /// Gets the list of edges connected to this node.
@@ -95,10 +100,14 @@ namespace ARBM.CableJournalExporter.Services
 
                 public CableInstallation Installation;
                 public long RouteElementId;
+                internal Edge AttachmentSource;
+                internal long Sequence;
+                internal bool IsShaftTransit;
             }
 
             private readonly List<Node> _nodes = new List<Node>();
             private readonly List<Edge> _edges = new List<Edge>();
+            private long _edgeSequence;
 
             /// <summary>
             /// Gets the collection of all nodes in the graph.
@@ -131,6 +140,7 @@ namespace ARBM.CableJournalExporter.Services
             {
                 double len = a.Point.DistanceTo(b.Point);
                 var e = new Edge { A = a, B = b, Length = len, Installation = installation, RouteElementId = routeElementId };
+                e.Sequence = _edgeSequence++;
                 a.Edges.Add(e);
                 b.Edges.Add(e);
                 _edges.Add(e);
@@ -140,6 +150,24 @@ namespace ARBM.CableJournalExporter.Services
             /// Removes the specified edge from the graph, detaching it from both endpoint nodes.
             /// </summary>
             /// <param name="e">The edge to remove.</param>
+            public Node SplitEdge(Edge edge, XYZ projection, double tolerance)
+            {
+                double fromDistance = edge.A.Point.DistanceTo(projection);
+                double toDistance = edge.B.Point.DistanceTo(projection);
+                if (fromDistance <= tolerance) return edge.A;
+                if (toDistance <= tolerance) return edge.B;
+
+                var node = AddNode(projection);
+                var source = edge.AttachmentSource ?? edge;
+                RemoveEdge(edge);
+                var first = AddEdge(edge.A, node, edge.Installation, edge.RouteElementId);
+                var second = AddEdge(node, edge.B, edge.Installation, edge.RouteElementId);
+                first.AttachmentSource = second.AttachmentSource = source;
+                first.Length = edge.Length * (fromDistance / (fromDistance + toDistance));
+                second.Length = edge.Length - first.Length;
+                return node;
+            }
+
             public void RemoveEdge(Edge e)
             {
                 e.A.Edges.Remove(e);
@@ -193,7 +221,9 @@ namespace ARBM.CableJournalExporter.Services
             public CableInstallationLengths LastPathInstallation { get; private set; }
             public List<RouteTraceSegment> LastPathTrace { get; private set; } = new List<RouteTraceSegment>();
 
-            public double FindShortestPath(Node start, Node end)
+            public double FindShortestPath(Node start, Node end) => FindShortestPath(start, end, null);
+
+            internal double FindShortestPath(Node start, Node end, Func<Edge, bool> allowed)
             {
                 LastPathInstallation = null;
                 LastPathTrace = new List<RouteTraceSegment>();
@@ -275,6 +305,7 @@ namespace ARBM.CableJournalExporter.Services
                     // EN: Iterate through all edges of current node.
                     foreach (var e in node.Edges)
                     {
+                        if (allowed != null && !allowed(e)) continue;
                         // Определяем соседний узел по ребру.
                         // EN: Determine neighbor node.
                         var next = e.A == node ? e.B : e.A;
@@ -537,17 +568,10 @@ namespace ARBM.CableJournalExporter.Services
         private void CacheLevels(Document doc)
         {
             CableWalk.ResetLevels();
-#if REVIT2021 || REVIT2022 || REVIT2023
-    _levelsById = new FilteredElementCollector(doc)
-        .OfClass(typeof(Level))
-        .Cast<Level>()
-        .ToDictionary(l => (long)l.Id.IntegerValue, l => l);
-#elif REVIT2024
-    _levelsById = new FilteredElementCollector(doc)
-        .OfClass(typeof(Level))
-        .Cast<Level>()
-        .ToDictionary(l => (long)l.Id.Value, l => l);
-#endif
+            _levelsById = new FilteredElementCollector(doc)
+                .OfClass(typeof(Level))
+                .Cast<Level>()
+                .ToDictionary(l => RevitIds.IdOf(l.Id), l => l);
         }
 
 
@@ -567,61 +591,7 @@ namespace ARBM.CableJournalExporter.Services
         /// (ближайший не выше точки, +50 мм). Пусто или не число — −1, дальше прежние правила.
         /// Так трасса под перекрытием и устройства её этажа попадают в один граф, без «мостов».
         /// </summary>
-        private long GetLevelIdFromFloorNumber(Element el)
-        {
-            Level configured = CableWalk.ConfiguredLevel(el, _floorParameter, CableWalk.ProjectLevels(el.Document));
-            if (configured != null) return RevitIds.IdOf(configured.Id);
-            string floor = RevitText.ValueText(RevitText.FindParameter(el, _floorParameter))?.Trim();
-            if (!int.TryParse(floor, out _)) return -1;
-            XYZ point = el.Location is LocationPoint lp ? lp.Point
-                : el.Location is LocationCurve lc ? (lc.Curve.GetEndPoint(0) + lc.Curve.GetEndPoint(1)) / 2 : null;
-            if (point == null) return -1;
-            var byHeight = _levelsById.Where(p => p.Value.ProjectElevation <= point.Z + 50 / 304.8)
-                .OrderByDescending(p => p.Value.ProjectElevation).Select(p => (long?)p.Key).FirstOrDefault();
-            return byHeight ?? -1;
-        }
-
-        private long GetLevelIdFromHost(Element el)
-        {
-            long byFloor = GetLevelIdFromFloorNumber(el);
-            if (byFloor != -1) return byFloor;
-
-            var host = ((FamilyInstance)el).Host;
-            if (host != null)
-            {
-                // Host is a Level element
-                if (host is Level lvl)
-                {
-#if REVIT2021 || REVIT2022 || REVIT2023
-            return lvl.Id.IntegerValue;
-#elif REVIT2024
-                    return lvl.Id.Value;
-#endif
-                }
-
-                // Host has a LevelId property
-                if (host.LevelId != ElementId.InvalidElementId)
-                {
-#if REVIT2021 || REVIT2022 || REVIT2023
-            return (int)host.LevelId.IntegerValue;
-#elif REVIT2024
-                    return (int)host.LevelId.Value;
-#endif
-                }
-            }
-
-            // Fallback: use the element's own LevelId
-            if (el.LevelId != ElementId.InvalidElementId)
-            {
-#if REVIT2021 || REVIT2022 || REVIT2023
-        return (int)el.LevelId.IntegerValue;
-#elif REVIT2024
-                return (int)el.LevelId.Value;
-#endif
-            }
-
-            return -1;
-        }
+        private long GetLevelIdFromHost(Element el) => ElementLevels.GraphLevel(el, _floorParameter, false);
 
         /// <summary>
         /// Determines the level ID for a device (family instance).
@@ -636,59 +606,69 @@ namespace ARBM.CableJournalExporter.Services
         /// <param name="doc">The active Revit document.</param>
         /// <param name="fi">The device instance.</param>
         /// <returns>The numeric level ID, or -1 if unresolved.</returns>
-        public long GetLevelIdForDevice(Document doc, FamilyInstance fi)
+        public long GetLevelIdForDevice(Document doc, FamilyInstance fi) =>
+            fi == null ? -1 : ElementLevels.GraphLevel(fi, _floorParameter, true);
+
+        private CableWalk.TunnelPlan _tunnelPlan;
+        private IReadOnlyList<CableWalk.RouteSpan> _tunnelSpans;
+        private IReadOnlyList<CableWalk.RouteSpan> _diagnosticModelSpans;
+        private Document _diagnosticDocument;
+        private bool _isSouyeGraph;
+        private readonly Dictionary<(long From, long To), TunnelFailure> _tunnelFailures =
+            new Dictionary<(long From, long To), TunnelFailure>();
+        private SouyeTopology _activeSouyeTopology;
+        internal IReadOnlyList<TunnelFailure> TunnelFailures => _tunnelFailures.Values
+            .OrderBy(failure => failure.FromDeviceId).ThenBy(failure => failure.ToDeviceId).ToArray();
+        internal TunnelFailure LastFailure { get; private set; }
+        internal TunnelFailure LastRouteFailure { get; private set; }
+        internal bool ContinueOnTunnelFailure { get; set; }
+
+        private void ResetTunnelDiagnostics()
         {
-            if (fi == null) return -1;
-            Level configured = CableWalk.ConfiguredLevel(fi, _floorParameter, CableWalk.ProjectLevels(doc));
-            if (configured != null) return RevitIds.IdOf(configured.Id);
+            BuildError = null;
+            TunnelError = null;
+            LastFailure = null;
+            LastRouteFailure = null;
+            _tunnelPlan = null;
+            _tunnelSpans = null;
+            _isSouyeGraph = false;
+            _shaftLanes = null;
+            _tunnelFailures.Clear();
+            _activeSouyeTopology = null;
+        }
+        private List<List<ShaftFloor>> _shaftLanes;
+        private readonly Dictionary<(Graph.Node From, Graph.Node To), List<Graph.Node>> _souyeFollowers =
+            new Dictionary<(Graph.Node From, Graph.Node To), List<Graph.Node>>();
+        private readonly Dictionary<long, (XYZ First, XYZ Last)> _modeledCableEnds =
+            new Dictionary<long, (XYZ First, XYZ Last)>();
+        internal bool AllowCommonTunnel { get; set; } = true;
 
-            // 2) Попытка получить уровень через Host
-            long hostLevelId = GetLevelIdFromHost(fi);
-            if (hostLevelId != -1)
-                return hostLevelId;
-
-            // 3) Попытка получить уровень через INSTANCE_SCHEDULE_ONLY_LEVEL_PARAM
-            var scheduleLevelParam = fi.get_Parameter(BuiltInParameter.INSTANCE_SCHEDULE_ONLY_LEVEL_PARAM);
-            if (scheduleLevelParam != null && scheduleLevelParam.StorageType == StorageType.ElementId)
-            {
-                ElementId lvlId = scheduleLevelParam.AsElementId();
-
-#if REVIT2021 || REVIT2022 || REVIT2023
-        if (lvlId != null && lvlId.IntegerValue != -1)
-            return lvlId.IntegerValue;
-#elif REVIT2024
-                if (lvlId != null && lvlId.Value != -1)
-                    return lvlId.Value;
-#endif
-            }
-
-            // 4) Определяем уровень по Z координате (fallback)
-            var lp = fi.Location as LocationPoint;
-            if (lp != null)
-            {
-                double z = lp.Point.Z;
-
-                var best = _levelsById.Values
-                    .OrderBy(l => Math.Abs(l.Elevation - z))
-                    .FirstOrDefault();
-
-#if REVIT2021 || REVIT2022 || REVIT2023
-                if (best != null)
-            return best.Id.IntegerValue;
-#endif
-#if REVIT2024
-                if (best != null)
-                    return best.Id.Value;
-#endif
-            }
-
-            // 5) Ничего не нашли
-            return -1;
+        internal sealed class ShaftFloor
+        {
+            public long MarkerId;
+            public XYZ Marker;
+            public List<(long Level, Graph.Node Node, bool HasContinuation)> Lanes;
+            public Dictionary<Graph.Node, long[]> RouteIds;
+            public Dictionary<Graph.Node, (CableWalk.ShaftPort Port, long RouteId)[]> DiagnosticPorts;
         }
 
+        internal sealed class TunnelPath
+        {
+            public Graph.Node Start;
+            public Graph.Node End;
+            public IReadOnlyList<XYZ> Markers;
+            public long FromRouteId;
+            public long ToRouteId;
+            public HashSet<Graph.Edge> ProvenEdges;
+        }
 
-
-        private string _tunnelDetails;
+        internal sealed class TunnelProbe
+        {
+            public int EligiblePairs;
+            public int AlreadyContinuedPairs;
+            public int? ForwardProvenPairs;
+            public readonly List<object> Pairs = new List<object>();
+        }
 
         private void AddTunnels(Document doc, string comment)
         {
@@ -716,9 +696,16 @@ namespace ARBM.CableJournalExporter.Services
             }
 
             var tunnels = CableWalk.PlanTunnels(doc, spans, comment);
-            _tunnelDetails = tunnels.Details;
+            _tunnelPlan = tunnels;
+            if (_isSouyeGraph && tunnels.MarkersWithoutCable.Count > 0) _tunnelSpans = spans;
             var shaftNodes = new Dictionary<CableWalk.ShaftPort, Graph.Node>();
-            var shaftsOnSpan = tunnels.Links.SelectMany(pair => new[] { pair.Lower, pair.Upper }).Distinct().GroupBy(port => port.Span);
+            var ports = tunnels.Links.SelectMany(pair => new[] { pair.Lower, pair.Upper })
+                .Concat(AllowCommonTunnel
+                    ? tunnels.ShaftLanes.SelectMany(shaft => shaft).SelectMany(floor => floor.Lanes)
+                    : Enumerable.Empty<CableWalk.ShaftPort>())
+                .Distinct().ToList();
+            var confirmedPorts = new HashSet<CableWalk.ShaftPort>(tunnels.Links.SelectMany(pair => new[] { pair.Lower, pair.Upper }));
+            var shaftsOnSpan = ports.Where(port => port.Span >= 0).GroupBy(port => port.Span);
             foreach (var group in shaftsOnSpan)
             {
                 Graph.Edge edge = graphEdges[group.Key];
@@ -730,6 +717,8 @@ namespace ARBM.CableJournalExporter.Services
                 {
                     Graph.Node routeNode = port.Projection.DistanceTo(previous.Point) < 1e-6 ? previous :
                         port.Projection.DistanceTo(edge.B.Point) < 1e-6 ? edge.B : graph.AddNode(port.Projection);
+                    if (routeNode != previous && routeNode != edge.B && !confirmedPorts.Contains(port))
+                        routeNode.IsCommonTunnelProjection = true;
                     if (routeNode != previous) graph.AddEdge(previous, routeNode, edge.Installation, edge.RouteElementId);
                     previous = routeNode;
                     var point = new XYZ(port.Point.X, port.Point.Y, routeNode.Point.Z);
@@ -743,8 +732,422 @@ namespace ARBM.CableJournalExporter.Services
                 }
                 if (previous != edge.B) graph.AddEdge(previous, edge.B, edge.Installation, edge.RouteElementId);
             }
+            foreach (var port in ports.Where(port => port.Span < 0))
+            {
+                if (!_graphsByLevel.TryGetValue(port.Level, out var graph))
+                    _graphsByLevel.Add(port.Level, graph = new Graph());
+                Graph.Node node = graph.AddNode(port.Point);
+                node.IsShaftNode = true;
+                shaftNodes.Add(port, node);
+            }
+            _shaftLanes = !AllowCommonTunnel ? null : tunnels.ShaftLanes.Select(shaft => shaft.Select(floor =>
+            {
+                var groups = floor.Lanes.GroupBy(port => shaftNodes[port]).ToList();
+                return new ShaftFloor
+                {
+                    MarkerId = floor.MarkerId,
+                    Marker = floor.Marker,
+                    Lanes = groups.Select(group =>
+                        (Level: group.First().Level, Node: group.Key, HasContinuation: group.Any(confirmedPorts.Contains))).ToList(),
+                    RouteIds = groups.ToDictionary(group => group.Key, group => group.Select(port => spans[port.Span].ElementId).Distinct().ToArray()),
+                    DiagnosticPorts = groups.ToDictionary(group => group.Key, group => group
+                        .Select(port => (Port: port, RouteId: spans[port.Span].ElementId)).ToArray()),
+                };
+            }).ToList()).ToList();
+
             foreach (var (lower, upper) in tunnels.Links)
-                _graphsByLevel[lower.Level].AddEdge(shaftNodes[lower], shaftNodes[upper]).Length = lower.Point.DistanceTo(upper.Point);
+            {
+                var edge = _graphsByLevel[lower.Level].AddEdge(shaftNodes[lower], shaftNodes[upper]);
+                edge.Length = lower.Point.DistanceTo(upper.Point);
+                edge.IsShaftTransit = true;
+            }
+        }
+
+        internal static HashSet<Graph.Node> Reachable(Graph.Node start, bool floorOnly = false)
+        {
+            var visited = new HashSet<Graph.Node> { start };
+            var queue = new Queue<Graph.Node>();
+            queue.Enqueue(start);
+            while (queue.Count != 0)
+            {
+                Graph.Node current = queue.Dequeue();
+                foreach (Graph.Edge edge in current.Edges)
+                {
+                    if (floorOnly && edge.IsShaftTransit) continue;
+                    Graph.Node next = edge.A == current ? edge.B : edge.A;
+                    if (visited.Add(next)) queue.Enqueue(next);
+                }
+            }
+            return visited;
+        }
+
+        internal static TunnelPath FindCommonTunnel(List<List<ShaftFloor>> shafts, long fromLevel, long toLevel,
+            HashSet<Graph.Node> fromNodes, HashSet<Graph.Node> toNodes, TunnelProbe probe = null, Func<TunnelPath, bool> forwardProof = null)
+        {
+            if (shafts == null) return null;
+            TunnelPath result = null;
+            var alternatives = forwardProof == null ? null : new List<TunnelPath>();
+            foreach (var floors in shafts)
+            {
+                for (int i = 0; i < floors.Count; i++)
+                foreach (var entry in floors[i].Lanes.Where(lane => lane.Level == fromLevel && fromNodes.Contains(lane.Node)))
+                for (int j = 0; j < floors.Count; j++)
+                foreach (var exit in floors[j].Lanes.Where(lane => lane.Level == toLevel && toNodes.Contains(lane.Node)))
+                {
+                    bool alreadyContinued = entry.HasContinuation && exit.HasContinuation;
+                    if (probe != null)
+                    {
+                        if (alreadyContinued) probe.AlreadyContinuedPairs++;
+                        else probe.EligiblePairs++;
+                        if (probe.Pairs.Count < 50)
+                            probe.Pairs.Add(new Dictionary<string, object>
+                            {
+                                ["from"] = ShaftPortInfo(floors[i], entry),
+                                ["to"] = ShaftPortInfo(floors[j], exit),
+                                ["status"] = alreadyContinued ? "already_continued" : "eligible",
+                            });
+                    }
+                    if (alreadyContinued) continue;
+                    if (result != null && alternatives == null)
+                    {
+                        if (probe == null) return null;
+                        continue;
+                    }
+                    var markers = floors.Skip(Math.Min(i, j)).Take(Math.Abs(i - j) + 1).Select(floor => floor.Marker);
+                    var candidate = new TunnelPath
+                    {
+                        Start = entry.Node, End = exit.Node,
+                        Markers = (i < j ? markers : markers.Reverse()).ToList(),
+                        FromRouteId = OnlyRouteId(floors[i], entry.Node),
+                        ToRouteId = OnlyRouteId(floors[j], exit.Node),
+                    };
+                    if (result == null) result = candidate;
+                    alternatives?.Add(candidate);
+                }
+            }
+            if (alternatives != null && alternatives.Count > 1)
+            {
+                var proven = alternatives.Where(forwardProof).Take(2).ToList();
+                if (probe != null) probe.ForwardProvenPairs = proven.Count;
+                return proven.Count == 1 ? proven[0] : null;
+            }
+            return probe != null && probe.EligiblePairs > 1 ? null : result;
+        }
+
+        private static long OnlyRouteId(ShaftFloor floor, Graph.Node node) =>
+            floor.RouteIds != null && floor.RouteIds.TryGetValue(node, out var ids) && ids.Length == 1 ? ids[0] : 0;
+
+        internal static bool ProveForwardTunnel(TunnelPath candidate, Graph.Node start, Graph.Node target,
+            IReadOnlyList<Graph.Node> followers, Func<long, XYZ, bool> isModeledEnd)
+        {
+            if (followers.Count == 0) return false;
+            Graph.Node Other(Graph.Edge edge, Graph.Node node) => edge.A == node ? edge.B : edge.A;
+            (Graph.Node Node, long Route) DeviceAnchor(Graph.Node device) =>
+                (device.PrimaryCableAttachment == null ? null : Other(device.PrimaryCableAttachment, device), device.AttachedRouteId);
+            (Graph.Node Node, long Route) PortAnchor(Graph.Node port, long route, ISet<Graph.Edge> stubs)
+            {
+                if (route == 0) return (null, 0);
+                bool HasRoute(Graph.Node node) => node.Edges.Any(edge => edge.RouteElementId == route);
+                if (HasRoute(port)) return (port, route);
+                var attachments = port.Edges.Where(edge => !edge.IsShaftTransit && edge.RouteElementId == 0 &&
+                    HasRoute(Other(edge, port))).Take(2).ToList();
+                if (attachments.Count != 1) return (null, route);
+                stubs.Add(attachments[0]);
+                return (Other(attachments[0], port), route);
+            }
+
+            List<Graph.Edge> Walk((Graph.Node Node, long Route) from, (Graph.Node Node, long Route) to, Graph.Node blocked = null)
+            {
+                if (from.Node == null || to.Node == null || from.Node == blocked || to.Node == blocked) return null;
+                var queue = new SortedSet<(double Distance, int Sequence, Graph.Node Node, long Route)>(
+                    Comparer<(double Distance, int Sequence, Graph.Node Node, long Route)>.Create((left, right) =>
+                        left.Distance != right.Distance ? left.Distance.CompareTo(right.Distance) : left.Sequence.CompareTo(right.Sequence)));
+                var distances = new Dictionary<(Graph.Node Node, long Route), double> { [from] = 0 };
+                var previous = new Dictionary<(Graph.Node Node, long Route), ((Graph.Node Node, long Route) Key, Graph.Edge Edge)>();
+                int sequence = 0;
+                queue.Add((0, sequence++, from.Node, from.Route));
+                while (queue.Count > 0)
+                {
+                    var current = queue.Min;
+                    queue.Remove(current);
+                    var key = (current.Node, current.Route);
+                    if (current.Distance > distances[key]) continue;
+                    if (key.Node == to.Node && (key.Route == to.Route ||
+                        (isModeledEnd(key.Route, key.Node.Point) && isModeledEnd(to.Route, key.Node.Point))))
+                    {
+                        var result = new List<Graph.Edge>();
+                        while (key != from)
+                        {
+                            var step = previous[key];
+                            result.Add(step.Edge);
+                            key = step.Key;
+                        }
+                        return result;
+                    }
+
+                    void Enqueue(Graph.Node next, long route, Graph.Edge edge)
+                    {
+                        var nextKey = (next, route);
+                        double distance = current.Distance + edge.Length;
+                        if (distances.TryGetValue(nextKey, out double known) && distance >= known) return;
+                        distances[nextKey] = distance;
+                        previous[nextKey] = (key, edge);
+                        queue.Add((distance, sequence++, next, route));
+                    }
+
+                    foreach (var edge in current.Node.Edges)
+                    {
+                        var next = Other(edge, current.Node);
+                        if (edge.IsShaftTransit || next == blocked) continue;
+                        long route = edge.RouteElementId;
+                        if (route != 0)
+                        {
+                            if (route == current.Route || (isModeledEnd(current.Route, current.Node.Point) &&
+                                isModeledEnd(route, current.Node.Point))) Enqueue(next, route, edge);
+                        }
+                        else if (edge.Length <= 1.0 / 304.8 && isModeledEnd(current.Route, current.Node.Point))
+                        {
+                            // Точное примыкание двух исходных концов; автосшивку пересечений и соседних ветвей обход не использует.
+                            foreach (long nextRoute in next.Edges.Select(item => item.RouteElementId).Where(id => id != 0).Distinct())
+                                if (isModeledEnd(nextRoute, next.Point)) Enqueue(next, nextRoute, edge);
+                        }
+                    }
+                }
+                return null;
+            }
+
+            var used = new HashSet<Graph.Edge>();
+            var source = DeviceAnchor(start);
+            var destination = DeviceAnchor(target);
+            var ingress = PortAnchor(candidate.Start, candidate.FromRouteId, used);
+            var egress = PortAnchor(candidate.End, candidate.ToRouteId, used);
+            var approach = Walk(source, ingress);
+            var arrival = Walk(egress, destination);
+            if (approach == null || arrival == null) return false;
+
+            var previousAnchor = egress;
+            var currentAnchor = destination;
+            foreach (var follower in followers)
+            {
+                var next = DeviceAnchor(follower);
+                if (next.Node == null || previousAnchor.Node == currentAnchor.Node || currentAnchor.Node == next.Node ||
+                    Walk(currentAnchor, next) == null || Walk(previousAnchor, next, currentAnchor.Node) != null) return false;
+                previousAnchor = currentAnchor;
+                currentAnchor = next;
+            }
+
+            used.UnionWith(approach);
+            used.UnionWith(arrival);
+            used.Add(start.PrimaryCableAttachment);
+            used.Add(target.PrimaryCableAttachment);
+            candidate.ProvenEdges = used;
+            return true;
+        }
+
+        private static Dictionary<string, object> ShaftPortInfo(ShaftFloor floor, (long Level, Graph.Node Node, bool HasContinuation) port)
+        {
+            var routeIds = floor.RouteIds != null && floor.RouteIds.TryGetValue(port.Node, out var ids) ? ids : Array.Empty<long>();
+            return new Dictionary<string, object>
+            {
+                ["markerId"] = floor.MarkerId,
+                ["levelId"] = port.Level,
+                ["markerPointMm"] = new[] { floor.Marker.X * 304.8, floor.Marker.Y * 304.8, floor.Marker.Z * 304.8 },
+                ["routeElementIds"] = routeIds,
+                ["hasContinuation"] = port.HasContinuation,
+            };
+        }
+
+        internal static Dictionary<string, object> DescribeCommonTunnel(List<List<ShaftFloor>> shafts, long fromLevel, long toLevel,
+            Graph.Node from, Graph.Node to, bool graphBuilt, Func<TunnelPath, bool> forwardProof = null, ISet<long> reachableMarkerIds = null)
+        {
+            var fromNodes = from == null ? new HashSet<Graph.Node>() : Reachable(from, floorOnly: true);
+            var toNodes = to == null ? new HashSet<Graph.Node>() : Reachable(to, floorOnly: true);
+            var floors = shafts?.SelectMany(shaft => shaft).ToList() ?? new List<ShaftFloor>();
+            List<Dictionary<string, object>> Ports(long level, HashSet<Graph.Node> reachable) => floors
+                .SelectMany(floor => floor.Lanes.Where(port => port.Level == level && reachable.Contains(port.Node))
+                    .Select(port => ShaftPortInfo(floor, port))).ToList();
+            var fromPorts = Ports(fromLevel, fromNodes);
+            var toPorts = Ports(toLevel, toNodes);
+            if (reachableMarkerIds != null)
+                foreach (var floor in floors)
+                    if (floor.Lanes.Any(port => port.Level == fromLevel && fromNodes.Contains(port.Node) ||
+                        port.Level == toLevel && toNodes.Contains(port.Node)))
+                        reachableMarkerIds.Add(floor.MarkerId);
+            var probe = new TunnelProbe();
+            FindCommonTunnel(shafts, fromLevel, toLevel, fromNodes, toNodes, probe, forwardProof);
+
+            string reason;
+            if (!graphBuilt) reason = "route_graph_unavailable";
+            else if (from == null || to == null) reason = "endpoint_not_attached";
+            else if (fromPorts.Count == 0 && toPorts.Count == 0) reason = "neither_endpoint_reaches_shaft_port";
+            else if (fromPorts.Count == 0) reason = "from_has_no_reachable_shaft_port";
+            else if (toPorts.Count == 0) reason = "to_has_no_reachable_shaft_port";
+            else if (probe.EligiblePairs > 1) reason = "ambiguous_shaft_port_pairs";
+            else if (probe.EligiblePairs == 1) reason = "eligible_pair_did_not_connect";
+            else if (probe.AlreadyContinuedPairs > 0) reason = "both_ports_already_have_continuations";
+            else reason = "no_common_confirmed_shaft";
+            return new Dictionary<string, object>
+            {
+                ["reason"] = reason,
+                ["scope"] = "confirmed_shaft_chains_with_floor_graph_reachability",
+                ["fromLevelId"] = fromLevel, ["toLevelId"] = toLevel,
+                ["fromDeviceNodePresent"] = from != null, ["toDeviceNodePresent"] = to != null,
+                ["fromReachablePortCount"] = fromPorts.Count, ["toReachablePortCount"] = toPorts.Count,
+                ["fromReachablePorts"] = fromPorts.Take(50).ToList(), ["toReachablePorts"] = toPorts.Take(50).ToList(),
+                ["eligiblePairCount"] = probe.EligiblePairs, ["alreadyContinuedPairCount"] = probe.AlreadyContinuedPairs,
+                ["pairs"] = probe.Pairs,
+                ["forwardProvenPairCountCappedAtTwo"] = probe.ForwardProvenPairs,
+            };
+        }
+
+        internal static Dictionary<string, object> DescribeJointGraph(IReadOnlyDictionary<long, Graph> graphs,
+            List<List<ShaftFloor>> shafts, Graph.Node device, long firstRoute, long secondRoute, long? markerId)
+        {
+            var first = new HashSet<Graph.Node>();
+            var second = new HashSet<Graph.Node>();
+            var firstLevels = new HashSet<long>();
+            var secondLevels = new HashSet<long>();
+            int firstEdges = 0, secondEdges = 0;
+            foreach (var level in graphs)
+            foreach (Graph.Edge edge in level.Value.Edges)
+            {
+                if (edge.RouteElementId == firstRoute)
+                {
+                    first.Add(edge.A);
+                    first.Add(edge.B);
+                    firstLevels.Add(level.Key);
+                    firstEdges++;
+                }
+                if (edge.RouteElementId == secondRoute)
+                {
+                    second.Add(edge.A);
+                    second.Add(edge.B);
+                    secondLevels.Add(level.Key);
+                    secondEdges++;
+                }
+            }
+
+            HashSet<Graph.Node> Component(IEnumerable<Graph.Node> nodes, bool floorOnly)
+            {
+                var component = new HashSet<Graph.Node>();
+                foreach (var node in nodes)
+                    if (!component.Contains(node)) component.UnionWith(Reachable(node, floorOnly));
+                return component;
+            }
+
+            var firstFloorComponent = Component(first, floorOnly: true);
+            var secondFloorComponent = Component(second, floorOnly: true);
+            var deviceComponent = device == null ? new HashSet<Graph.Node>() : Reachable(device, floorOnly: true);
+            var markerPorts = new List<Dictionary<string, object>>();
+            int markerReachesFirstOnly = 0, markerReachesSecondOnly = 0, markerReachesBoth = 0;
+            foreach (var floor in shafts?.SelectMany(shaft => shaft) ?? Enumerable.Empty<ShaftFloor>())
+            {
+                if (markerId.HasValue && floor.MarkerId != markerId.Value) continue;
+                foreach (var port in floor.Lanes)
+                {
+                    bool firstReach = firstFloorComponent.Contains(port.Node), secondReach = secondFloorComponent.Contains(port.Node);
+                    bool deviceReach = deviceComponent.Contains(port.Node);
+                    if (!markerId.HasValue && !firstReach && !secondReach && !deviceReach) continue;
+                    if (firstReach && secondReach) markerReachesBoth++;
+                    else if (firstReach) markerReachesFirstOnly++;
+                    else if (secondReach) markerReachesSecondOnly++;
+                    var row = ShaftPortInfo(floor, port);
+                    row["reachesFirstRoute"] = firstReach;
+                    row["reachesSecondRoute"] = secondReach;
+                    row["reachableFromDevice"] = deviceReach;
+                    markerPorts.Add(row);
+                }
+            }
+
+            bool deviceFirst = deviceComponent.Overlaps(first), deviceSecond = deviceComponent.Overlaps(second);
+            bool sameFloorComponent = firstFloorComponent.Overlaps(second);
+            bool sameComponent = sameFloorComponent || Component(first, floorOnly: false).Overlaps(second);
+            var shared = first.Intersect(second).ToList();
+            var directSyntheticEdges = graphs.Values.SelectMany(graph => graph.Edges).Where(edge =>
+                edge.RouteElementId == 0 && !edge.IsShaftTransit &&
+                (first.Contains(edge.A) && second.Contains(edge.B) || first.Contains(edge.B) && second.Contains(edge.A))).ToList();
+            bool oriented = firstLevels.Overlaps(secondLevels) && !sameFloorComponent && markerReachesBoth == 0 &&
+                (deviceFirst && !deviceSecond && markerReachesSecondOnly > 0 && markerReachesFirstOnly == 0 ||
+                 deviceSecond && !deviceFirst && markerReachesFirstOnly > 0 && markerReachesSecondOnly == 0);
+
+            return new Dictionary<string, object>
+            {
+                ["firstRouteFound"] = firstEdges > 0, ["secondRouteFound"] = secondEdges > 0,
+                ["firstRouteEdgeCount"] = firstEdges, ["secondRouteEdgeCount"] = secondEdges,
+                ["firstRouteLevelIds"] = firstLevels.OrderBy(id => id).ToList(),
+                ["secondRouteLevelIds"] = secondLevels.OrderBy(id => id).ToList(),
+                ["sameFloorComponent"] = sameFloorComponent, ["sameGraphComponent"] = sameComponent,
+                ["sharedGraphNodeCount"] = shared.Count,
+                ["directSyntheticEdgeCount"] = directSyntheticEdges.Count,
+                ["directSyntheticEdgeLengthsMm"] = directSyntheticEdges.Take(50).Select(edge => edge.Length * 304.8).ToList(),
+                ["sharedGraphNodesMm"] = shared.Take(50).Select(node =>
+                    new[] { node.Point.X * 304.8, node.Point.Y * 304.8, node.Point.Z * 304.8 }).ToList(),
+                ["deviceNodePresent"] = device != null,
+                ["devicePrimaryRouteElementId"] = device == null || device.AttachedRouteId == 0 ? null : (object)device.AttachedRouteId,
+                ["deviceReachesFirstRoute"] = deviceFirst, ["deviceReachesSecondRoute"] = deviceSecond,
+                ["markerPortScope"] = "ports_in_confirmed_shaft_chains",
+                ["markerPortCount"] = markerPorts.Count, ["markerPorts"] = markerPorts.Take(100).ToList(),
+                ["disconnectedBoundaryFromDeviceToMarker"] = oriented,
+                ["deviceSideRouteElementId"] = !oriented ? null : (object)(deviceFirst ? firstRoute : secondRoute),
+                ["markerSideRouteElementId"] = !oriented ? null : (object)(deviceFirst ? secondRoute : firstRoute),
+            };
+        }
+
+        // A shared shaft link belongs to this calculation only. It must not shorten another line.
+        internal static double MeasureCommonTunnel(Graph graph, Graph.Node start, Graph.Node end, TunnelPath tunnel)
+        {
+            var edges = new List<Graph.Edge>();
+            try
+            {
+                Graph.Node previous = tunnel.Start;
+                for (int i = 1; i < tunnel.Markers.Count; i++)
+                {
+                    Graph.Node next = i == tunnel.Markers.Count - 1 ? tunnel.End :
+                        new Graph.Node { Point = tunnel.Markers[i], IsShaftNode = true };
+                    var edge = graph.AddEdge(previous, next);
+                    edge.Length = tunnel.Markers[i - 1].DistanceTo(tunnel.Markers[i]);
+                    edges.Add(edge);
+                    previous = next;
+                }
+                if (tunnel.ProvenEdges == null) return graph.FindShortestPath(start, end);
+                return graph.FindShortestPath(start, end, edge => tunnel.ProvenEdges.Contains(edge) || edges.Contains(edge));
+            }
+            finally
+            {
+                foreach (var edge in edges) graph.RemoveEdge(edge);
+            }
+        }
+
+        internal Dictionary<string, object> DiagnoseRouteJoint(FamilyInstance device, long firstRoute, long secondRoute, long? markerId)
+        {
+            _deviceNodes.TryGetValue(device.Id.ToString(), out var node);
+            var result = DescribeJointGraph(_graphsByLevel, _shaftLanes, node, firstRoute, secondRoute, markerId);
+            result["deviceGraphLevelId"] = GetLevelIdForDevice(device.Document, device);
+            return result;
+        }
+
+        private Func<TunnelPath, bool> ForwardProof(Document doc, Graph.Node start, Graph.Node end)
+        {
+            if (!_souyeFollowers.TryGetValue((start, end), out var followers)) return null;
+            bool IsModeledEnd(long routeId, XYZ point)
+            {
+                if (!_modeledCableEnds.TryGetValue(routeId, out var ends))
+                {
+                    if (doc.GetElement(RevitIds.ToElementId(routeId))?.Location is LocationCurve location && location.Curve.IsBound)
+                        ends = (location.Curve.GetEndPoint(0), location.Curve.GetEndPoint(1));
+                    _modeledCableEnds.Add(routeId, ends);
+                }
+
+                bool Same(XYZ endPoint)
+                {
+                    if (endPoint == null) return false;
+                    double dx = point.X - endPoint.X, dy = point.Y - endPoint.Y;
+                    double tolerance = 1.0 / 304.8;
+                    return dx * dx + dy * dy <= tolerance * tolerance;
+                }
+                return Same(ends.First) || Same(ends.Last);
+            }
+            return tunnel => ProveForwardTunnel(tunnel, start, end, followers, IsModeledEnd);
         }
 
         private bool CheckTunnel(long fromLevel, long toLevel, FamilyInstance from, FamilyInstance to)
@@ -753,27 +1156,390 @@ namespace ARBM.CableJournalExporter.Services
             if (_deviceNodes.TryGetValue(from.Id.ToString(), out var start) &&
                 _deviceNodes.TryGetValue(to.Id.ToString(), out var end))
             {
-                var visited = new HashSet<Graph.Node> { start };
-                var queue = new Queue<Graph.Node>();
-                queue.Enqueue(start);
-                while (queue.Count != 0)
+                var fromNodes = Reachable(start);
+                if (fromNodes.Contains(end)) return true;
+                if (FindCommonTunnel(_shaftLanes, fromLevel, toLevel, Reachable(start, floorOnly: true), Reachable(end, floorOnly: true),
+                    forwardProof: ForwardProof(from.Document, start, end)) != null) return true;
+            }
+
+            if (_isSouyeGraph)
+            {
+                var failure = RecordTunnelFailure(fromLevel, toLevel, from, to);
+                if (ContinueOnTunnelFailure) return true;
+                BuildError = TunnelError = failure.Message;
+            }
+            else
+                BuildError = TunnelError = $"Нет подтверждённого межэтажного хода между устройствами ID {from.Id} и {to.Id} " +
+                    $"(«{LevelName(fromLevel)}» → «{LevelName(toLevel)}»). {_tunnelPlan?.Details}";
+            return false;
+        }
+
+        private static bool NeedsReachableLanes(string reason) =>
+            reason == "both_ports_already_have_continuations" || reason == "ambiguous_shaft_port_pairs";
+
+        private IReadOnlyList<TunnelReachableLane> DescribeReachableLanes(long fromLevel, long toLevel,
+            Graph.Node start, Graph.Node end, List<string> gaps)
+        {
+            var result = new List<TunnelReachableLane>();
+            if (_tunnelPlan == null || _shaftLanes == null || start == null || end == null) return result;
+            var fromNodes = Reachable(start, floorOnly: true);
+            var toNodes = Reachable(end, floorOnly: true);
+            var upper = _tunnelPlan.Links.ToLookup(link => link.Lower, link => link.Upper);
+            var lower = _tunnelPlan.Links.ToLookup(link => link.Upper, link => link.Lower);
+            for (int index = 0; index < _shaftLanes.Count; index++)
+            {
+                var shaft = _tunnelPlan.ShaftLanes[index];
+                var shaftIds = Array.AsReadOnly(shaft.Select(floor => floor.MarkerId).ToArray());
+                var ports = new List<(CableWalk.ShaftPort Port, TunnelReachableLane Lane)>();
+                foreach (var floor in _shaftLanes[index])
+                foreach (var lane in floor.Lanes)
                 {
-                    Graph.Node current = queue.Dequeue();
-                    if (current == end) return true;
-                    foreach (Graph.Edge edge in current.Edges)
+                    bool isFrom = lane.Level == fromLevel && fromNodes.Contains(lane.Node);
+                    bool isTo = lane.Level == toLevel && toNodes.Contains(lane.Node);
+                    if (!isFrom && !isTo) continue;
+                    foreach (var source in floor.DiagnosticPorts[lane.Node])
                     {
-                        Graph.Node next = edge.A == current ? edge.B : edge.A;
-                        if (visited.Add(next)) queue.Enqueue(next);
+                        var below = Follow(source.Port, lower);
+                        var above = Follow(source.Port, upper);
+                        var chain = below.AsEnumerable().Reverse().Concat(new[] { source.Port }).Concat(above).ToList();
+                        var info = new TunnelReachableLane
+                        {
+                            Side = isFrom ? TunnelFailureSide.From : TunnelFailureSide.To,
+                            MarkerId = floor.MarkerId, LevelId = lane.Level, LevelName = LevelName(lane.Level),
+                            RouteId = source.RouteId, OffsetMm = CableWalk.LaneOffsetMm(source.Port),
+                            ShaftMarkerIds = shaftIds,
+                            ContinuationMarkerIds = chain.Select(port => port.Id).ToArray(),
+                            ContinuationLevelIds = chain.Select(port => port.Level).ToArray(),
+                            ContinuationLevelNames = chain.Select(port => LevelName(port.Level)).ToArray(),
+                            ContinuesDown = below.Count > 0, ContinuesUp = above.Count > 0,
+                        };
+                        ports.Add((source.Port, info));
+                        result.Add(info);
                     }
+                }
+
+                var from = ports.Where(item => item.Lane.Side == TunnelFailureSide.From).ToList();
+                var to = ports.Where(item => item.Lane.Side == TunnelFailureSide.To).ToList();
+                if (from.Count == 0 || to.Count == 0) continue;
+                int first = shaft.FindIndex(floor => floor.LevelId == fromLevel);
+                int last = shaft.FindIndex(floor => floor.LevelId == toLevel);
+                if (first < 0 || last < 0) continue;
+                for (int i = Math.Min(first, last) + 1; i < Math.Max(first, last); i++)
+                {
+                    var floor = shaft[i];
+                    var missingFrom = from.Where(item => !item.Lane.ContinuationMarkerIds.Contains(floor.MarkerId)).ToList();
+                    var missingTo = to.Where(item => !item.Lane.ContinuationMarkerIds.Contains(floor.MarkerId)).ToList();
+                    if (missingFrom.Count == 0 || missingTo.Count == 0) continue;
+                    double? nearest = missingFrom.Concat(missingTo).SelectMany(item => floor.Lanes.Select(candidate =>
+                        (double?)CableWalk.LaneDifferenceMm(item.Port, candidate))).Min();
+                    string distance = nearest.HasValue ? $"ближайшее смещение {nearest.Value:0.##} мм" : "подводов для сравнения нет";
+                    gaps.Add($"На промежуточном уровне «{LevelName(floor.LevelId)}», переход ID {floor.MarkerId}, " +
+                        $"полоса не подтверждена: {distance}, допуск {CableWalk.LaneAlignmentMm:0.##} мм.");
+                }
+            }
+            return result.OrderBy(lane => lane.Side).ThenBy(lane => lane.MarkerId)
+                .ThenBy(lane => lane.RouteId).ThenBy(lane => lane.OffsetMm).ToList();
+
+            List<CableWalk.ShaftPort> Follow(CableWalk.ShaftPort port, ILookup<CableWalk.ShaftPort, CableWalk.ShaftPort> links)
+            {
+                var chain = new List<CableWalk.ShaftPort>();
+                while ((port = links[port].SingleOrDefault()) != null) chain.Add(port);
+                return chain;
+            }
+        }
+
+        private TunnelLaneDivergence DescribeLaneDivergence(long fromLevel, long toLevel, Graph.Node start, Graph.Node end)
+        {
+            if (_tunnelPlan == null || _shaftLanes == null || start == null || end == null) return null;
+            var fromNodes = Reachable(start, floorOnly: true);
+            var toNodes = Reachable(end, floorOnly: true);
+            var up = _tunnelPlan.Links.ToLookup(link => link.Lower, link => link.Upper);
+            var down = _tunnelPlan.Links.ToLookup(link => link.Upper, link => link.Lower);
+            TunnelLaneDivergence result = null;
+            int firstStep = int.MaxValue;
+            foreach (int index in Enumerable.Range(0, _shaftLanes.Count)
+                .OrderBy(item => _tunnelPlan.ShaftLanes[item][0].MarkerId))
+            {
+                var shaft = _tunnelPlan.ShaftLanes[index];
+                int first = shaft.FindIndex(floor => floor.LevelId == fromLevel);
+                int last = shaft.FindIndex(floor => floor.LevelId == toLevel);
+                if (first < 0 || last < 0 || first == last) continue;
+                var floors = _shaftLanes[index];
+                int direction = Math.Sign(last - first);
+                var markers = shaft.Select(floor => floor.MarkerId).ToArray();
+                var taps = floors.SelectMany(floor => floor.DiagnosticPorts.SelectMany(pair => pair.Value.Select(source =>
+                    (source.Port, source.RouteId, Node: pair.Key))))
+                    .ToDictionary(tap => tap.Port);
+                foreach (var source in taps.Values.Where(tap => tap.Port.Level == fromLevel && fromNodes.Contains(tap.Node))
+                    .OrderBy(tap => tap.RouteId).ThenBy(tap => CableWalk.LaneOffsetMm(tap.Port)))
+                {
+                    var sourceChain = Chain(source.Port);
+                    foreach (var target in taps.Values.Where(tap => tap.Port.Level == toLevel && toNodes.Contains(tap.Node))
+                        .OrderBy(tap => tap.RouteId).ThenBy(tap => CableWalk.LaneOffsetMm(tap.Port)))
+                    {
+                        var targetChain = Chain(target.Port);
+                        int at = TunnelLaneDivergence.FindFirst(markers, first, last, sourceChain, targetChain);
+                        if (at < 0 || Math.Abs(at - first) >= firstStep) continue;
+                        sourceChain.TryGetValue(markers[at], out var fromPort);
+                        targetChain.TryGetValue(markers[at], out var toPort);
+                        long level = shaft[at].LevelId;
+                        var divergence = new TunnelLaneDivergence
+                        {
+                            LevelId = level, LevelName = LevelName(level),
+                            From = DescribePort(fromPort), To = DescribePort(toPort),
+                        };
+
+                        if (fromPort != null && taps.TryGetValue(fromPort, out var fromTap) &&
+                            (level == toLevel || taps.ContainsKey(toPort)) && _graphsByLevel.TryGetValue(level, out Graph graph))
+                        {
+                            var destination = level == toLevel ? end : taps[toPort].Node;
+                            var reachable = Reachable(fromTap.Node, floorOnly: true);
+                            divergence.SameComponent = reachable.Contains(destination);
+                            if (divergence.SameComponent == false)
+                                divergence.OpenJoints = RankGraphOpenJointPairs(graph, reachable, Reachable(destination, floorOnly: true));
+                        }
+                        else if (fromPort != null && fromPort.Span < 0 && toPort.Span >= 0)
+                        {
+                            var anchor = source.Port;
+                            for (int step = first; step != at; step += direction)
+                                if (sourceChain.TryGetValue(markers[step], out var nearer) && nearer.Span >= 0) anchor = nearer;
+                            divergence.From.OffsetMm = CableWalk.LaneOffsetMm(anchor);
+                            divergence.OffsetDifferenceMm = CableWalk.LaneDifferenceMm(anchor, toPort);
+                            divergence.ToleranceMm = CableWalk.LaneAlignmentMm;
+                            divergence.MatchEvidence = $"Смещение транзита взято от подводящей трассы ID {taps[anchor].RouteId}. " +
+                                MatchEvidence(anchor, toPort, direction, divergence.OffsetDifferenceMm.Value);
+                        }
+                        result = divergence;
+                        firstStep = Math.Abs(at - first);
+                    }
+                }
+
+                TunnelLaneDivergence.Port DescribePort(CableWalk.ShaftPort port)
+                {
+                    if (port == null) return null;
+                    return new TunnelLaneDivergence.Port
+                    {
+                        MarkerId = port.Id, IsTransit = port.Span < 0,
+                        RouteId = taps.TryGetValue(port, out var tap) ? (long?)tap.RouteId : null,
+                        OffsetMm = port.Span < 0 ? (double?)null : CableWalk.LaneOffsetMm(port),
+                        ContinuesUp = up.Contains(port), ContinuesDown = down.Contains(port),
+                    };
+                }
+
+                string MatchEvidence(CableWalk.ShaftPort source, CableWalk.ShaftPort target, int dir, double difference)
+                {
+                    if (difference > CableWalk.LaneAlignmentMm) return "Этот подвод вне допуска сопоставления.";
+                    return ChoiceReason(source, target, dir, "от источника") ??
+                        ChoiceReason(target, source, -dir, "от назначения") ??
+                        "Причина отклонения этой пары не определена по данным сопоставления.";
+                }
+
+                string ChoiceReason(CableWalk.ShaftPort from, CableWalk.ShaftPort to, int dir, string side)
+                {
+                    if (!_tunnelPlan.LaneChoices.TryGetValue((from, dir), out var choice))
+                        return $"При проверке {side} подходящая полоса не выбрана.";
+                    string Route(CableWalk.ShaftPort port) => taps.TryGetValue(port, out var tap)
+                        ? $"трасса ID {tap.RouteId} (переход ID {port.Id})" : $"переход ID {port.Id}";
+                    if (choice.Ambiguous)
+                        return $"При проверке {side} конкурируют {Route(choice.First)} и {Route(choice.Second)}.";
+                    if (choice.First != to)
+                        return $"Нет взаимного соответствия: при проверке {side} выбрана {Route(choice.First)}.";
+                    return null;
+                }
+            }
+            return result;
+
+            Dictionary<long, CableWalk.ShaftPort> Chain(CableWalk.ShaftPort port)
+            {
+                var chain = new Dictionary<long, CableWalk.ShaftPort> { [port.Id] = port };
+                for (var point = up[port].SingleOrDefault(); point != null; point = up[point].SingleOrDefault())
+                    chain[point.Id] = point;
+                for (var point = down[port].SingleOrDefault(); point != null; point = down[point].SingleOrDefault())
+                    chain[point.Id] = point;
+                return chain;
+            }
+        }
+
+        private TunnelFailure RecordTunnelFailure(long fromLevel, long toLevel, Element from, Element to,
+            Graph.Node start = null, Graph.Node end = null)
+        {
+            long fromId = RevitIds.IdOf(from.Id), toId = RevitIds.IdOf(to.Id);
+            var key = (fromId, toId);
+            if (_tunnelFailures.TryGetValue(key, out TunnelFailure saved)) return LastFailure = saved;
+            if (_activeSouyeTopology != null && _activeSouyeTopology.TunnelFailures.TryGetValue(key, out saved) &&
+                saved.FromLevelId == fromLevel && saved.ToLevelId == toLevel)
+            {
+                _tunnelFailures.Add(key, saved);
+                return LastFailure = saved;
+            }
+
+            if (start == null) _deviceNodes.TryGetValue(from.Id.ToString(), out start);
+            if (end == null) _deviceNodes.TryGetValue(to.Id.ToString(), out end);
+            var markers = new HashSet<long>();
+            var description = DescribeCommonTunnel(_shaftLanes, fromLevel, toLevel, start, end, _graphsByLevel.Count > 0,
+                start == null || end == null ? null : ForwardProof(from.Document, start, end), markers);
+            string reason = (string)description["reason"];
+            bool missingFrom = (int)description["fromReachablePortCount"] == 0;
+            bool missingTo = (int)description["toReachablePortCount"] == 0;
+            var side = missingFrom ? (missingTo ? TunnelFailureSide.Both : TunnelFailureSide.From) :
+                (missingTo ? TunnelFailureSide.To : TunnelFailureSide.None);
+            var hints = new List<TunnelHint>();
+            if (missingFrom) hints.AddRange(DescribeNearestOpenJoint(fromLevel, fromId, start));
+            if (missingTo) hints.AddRange(DescribeNearestOpenJoint(toLevel, toId, end));
+            if (_tunnelPlan != null)
+            {
+                hints.AddRange(_tunnelPlan.Issues.Where(hint => hint.MarkerIds.Any(markers.Contains)));
+                // Без подвода достижимым может быть другой конец той же подтверждённой шахты.
+                var sameShaft = new HashSet<long>(_tunnelPlan.ShaftLanes
+                    .Where(shaft => shaft.Any(floor => markers.Contains(floor.MarkerId)))
+                    .SelectMany(shaft => shaft).Select(floor => floor.MarkerId));
+                foreach (var marker in _tunnelPlan.MarkersWithoutCable
+                    .Where(port => (port.Level == fromLevel || port.Level == toLevel) && sameShaft.Contains(port.Id))
+                    .OrderBy(port => port.Level).ThenBy(port => port.Id))
+                {
+                    if (_diagnosticModelSpans == null || _diagnosticDocument != from.Document)
+                    {
+                        _diagnosticModelSpans = CableWalk.ReadModelSpans(from.Document, _floorParameter);
+                        _diagnosticDocument = from.Document;
+                    }
+                    hints.AddRange(CableWalk.DescribeMissingCable(marker, _tunnelSpans, _diagnosticModelSpans, LevelName));
                 }
             }
 
-            string Floor(long id) => _levelsById.TryGetValue(id, out Level level) ? level.Name : id.ToString();
-            BuildError = TunnelError = $"Нет подтверждённого межэтажного хода между устройствами ID {from.Id} и {to.Id} " +
-                $"(«{Floor(fromLevel)}» → «{Floor(toLevel)}»). {_tunnelDetails}";
+            string MissingPort(long id, long level, Graph.Node node) => node == null
+                ? $"Устройство ID {id} на уровне «{LevelName(level)}» не привязано к узлу трассы."
+                : $"От устройства ID {id} граф не достиг ни одного подвода подтверждённой цепочки шахты на уровне «{LevelName(level)}».";
 
-            return false;
-        }        // ============================================================
+            var details = new List<string>();
+            if (missingFrom) details.Add(MissingPort(fromId, fromLevel, start));
+            if (missingTo) details.Add(MissingPort(toId, toLevel, end));
+            if (side == TunnelFailureSide.None)
+            {
+                switch (reason)
+                {
+                    case "ambiguous_shaft_port_pairs":
+                        details.Add($"Не удалось однозначно выбрать пару подводов шахты из {description["eligiblePairCount"]} вариантов.");
+                        break;
+                    case "eligible_pair_did_not_connect":
+                        details.Add("Найденная пара подводов не дала связного хода.");
+                        break;
+                    case "both_ports_already_have_continuations":
+                        details.Add("Достижимые подводы уже принадлежат разным подтверждённым продолжениям.");
+                        break;
+                    default:
+                        details.Add("Достижимые подводы не соединены общей подтверждённой шахтой.");
+                        break;
+                }
+            }
+            IReadOnlyList<TunnelReachableLane> reachableLanes = Array.Empty<TunnelReachableLane>();
+            string laneDetails = null;
+            TunnelLaneDivergence divergence = null;
+            if (NeedsReachableLanes(reason))
+            {
+                var gaps = new List<string>();
+                reachableLanes = DescribeReachableLanes(fromLevel, toLevel, start, end, gaps);
+                if (reachableLanes.Count > 0)
+                {
+                    var laneMessages = new List<string>
+                    {
+                        TunnelReachableLane.FormatSide(reachableLanes, TunnelFailureSide.From),
+                        TunnelReachableLane.FormatSide(reachableLanes, TunnelFailureSide.To),
+                    };
+                    if (reason == "both_ports_already_have_continuations")
+                    {
+                        laneMessages.Add($"Общей подтверждённой полосы между уровнями «{LevelName(fromLevel)}» и «{LevelName(toLevel)}» нет.");
+                        divergence = DescribeLaneDivergence(fromLevel, toLevel, start, end);
+                        if (divergence != null) laneMessages.Add(TunnelLaneDivergence.Format(divergence));
+                    }
+                    laneMessages.AddRange(gaps);
+                    laneDetails = string.Join(" ", laneMessages);
+                    details.Add(laneDetails);
+                }
+            }
+            details.AddRange(hints.Take(8).Select(hint => hint.Message));
+            var failure = new TunnelFailure
+            {
+                FromDeviceId = fromId, ToDeviceId = toId, FromLevelId = fromLevel, ToLevelId = toLevel,
+                Reason = reason, Side = side, RelevantHints = hints.AsReadOnly(), ReachableLanes = reachableLanes,
+                ReachableLaneDetails = laneDetails, LaneDivergence = divergence,
+                Message = $"Нет подтверждённого межэтажного хода между устройствами ID {fromId} и {toId} " +
+                    $"(«{LevelName(fromLevel)}» → «{LevelName(toLevel)}»). {string.Join(" ", details)}",
+            };
+            _tunnelFailures.Add(key, failure);
+            if (_activeSouyeTopology != null) _activeSouyeTopology.TunnelFailures[key] = failure;
+            return LastFailure = failure;
+        }
+
+        private string LevelName(long id) => _levelsById.TryGetValue(id, out Level level) ? level.Name : id.ToString();
+
+        private IEnumerable<TunnelHint> DescribeNearestOpenJoint(long level, long deviceId, Graph.Node device)
+        {
+            if (device != null && _graphsByLevel.TryGetValue(level, out Graph graph))
+            {
+                var reachable = Reachable(device, floorOnly: true);
+                // Порт на оси трассы использует существующий узел без флага IsShaftNode.
+                var ports = _shaftLanes?.SelectMany(shaft => shaft).SelectMany(floor => floor.Lanes)
+                    .Where(port => port.Level == level).Select(port => port.Node) ?? Enumerable.Empty<Graph.Node>();
+                var joints = FindNearestOpenJoint(graph, reachable, ports);
+                if (joints.Count > 0)
+                {
+                    foreach (var (first, second, distance) in joints)
+                        yield return new TunnelHint(TunnelHintKind.NearestOpenJoint,
+                            $"От устройства ID {deviceId}: возможный стык свободных концов трасс ID {first} и {second}, " +
+                            $"зазор {distance:0.#} мм. Вторая трасса входит в компоненту с подводом к шахте.",
+                            Array.Empty<long>(), new[] { first, second }, level, distance);
+                    yield break;
+                }
+            }
+            yield return new TunnelHint(TunnelHintKind.NearestOpenJoint,
+                $"Для устройства ID {deviceId} ближайший стык свободных концов с компонентой, имеющей подвод к шахте, не определён.",
+                Array.Empty<long>(), levelId: level);
+        }
+
+        internal static IReadOnlyList<(long First, long Second, double DistanceMm)> FindNearestOpenJoint(Graph graph,
+            HashSet<Graph.Node> reachable, IEnumerable<Graph.Node> shaftPorts)
+        {
+            var shaftSide = new HashSet<Graph.Node>();
+            foreach (var port in graph.Nodes.Where(node => node.IsShaftNode).Concat(shaftPorts))
+                if (!reachable.Contains(port) && !shaftSide.Contains(port))
+                    shaftSide.UnionWith(Reachable(port, floorOnly: true));
+            if (shaftSide.Count == 0) return Array.Empty<(long, long, double)>();
+            return RankGraphOpenJointPairs(graph, reachable, shaftSide);
+        }
+
+        private static IReadOnlyList<(long First, long Second, double DistanceMm)> RankGraphOpenJointPairs(Graph graph,
+            HashSet<Graph.Node> reachable, HashSet<Graph.Node> shaftSide)
+        {
+            var ends = graph.Nodes.Where(node => !node.IsShaftNode && !node.IsCommonTunnelProjection)
+                .Select(node => (Node: node, Edges: node.Edges.Where(edge => edge.RouteElementId > 0 && !edge.IsShaftTransit).Take(2).ToArray()))
+                .Where(item => item.Edges.Length == 1).ToList();
+            (long Route, double X, double Y, double Z) Endpoint(Graph.Node node, long route) =>
+                (route, node.Point.X, node.Point.Y, node.Point.Z);
+
+            return RankOpenJointPairs(
+                ends.Where(item => reachable.Contains(item.Node)).Select(item => Endpoint(item.Node, item.Edges[0].RouteElementId)),
+                ends.Where(item => shaftSide.Contains(item.Node)).Select(item => Endpoint(item.Node, item.Edges[0].RouteElementId)));
+        }
+
+        internal static IReadOnlyList<(long First, long Second, double DistanceMm)> RankOpenJointPairs(
+            IEnumerable<(long Route, double X, double Y, double Z)> from, IEnumerable<(long Route, double X, double Y, double Z)> to)
+        {
+            var targets = to.ToList();
+            var best = new Dictionary<(long First, long Second), double>();
+            foreach (var a in from)
+            foreach (var b in targets)
+            {
+                if (a.Route == b.Route) continue;
+                double x = a.X - b.X, y = a.Y - b.Y, z = a.Z - b.Z;
+                double squared = x * x + y * y + z * z;
+                var key = (a.Route, b.Route);
+                if (!best.TryGetValue(key, out double previous) || squared < previous) best[key] = squared;
+            }
+            return best.OrderBy(pair => pair.Value).ThenBy(pair => pair.Key.First).ThenBy(pair => pair.Key.Second).Take(3)
+                .Select(pair => (pair.Key.First, pair.Key.Second, Math.Sqrt(pair.Value) * 304.8)).ToArray();
+        }
+
+        // ============================================================
         // Строим графы по уровням
         // ============================================================
 
@@ -861,8 +1627,7 @@ namespace ARBM.CableJournalExporter.Services
 
         public void BuildGraphsByLevel(Document doc, List<ControllerWithLoops> controllers, string filterParam = "", Func<Element, bool> routeFilter = null)
         {
-            BuildError = null;
-            TunnelError = null;
+            ResetTunnelDiagnostics();
             // Кэшируем уровни Revit в локальную структуру.
             // EN: Cache all Revit levels into internal dictionary.
             CacheLevels(doc);
@@ -905,7 +1670,7 @@ namespace ARBM.CableJournalExporter.Services
 
                     // Сравниваем с фильтром без учёта регистра.
                     // EN: Case-insensitive comparison.
-                    return string.Equals(comments, filterParam, StringComparison.OrdinalIgnoreCase);
+                    return PluginForRevit2022.Core.CommentsKey.Same(comments, filterParam);
                 });
             }
 
@@ -1213,8 +1978,7 @@ namespace ARBM.CableJournalExporter.Services
         /// </param>
         public void BuildGraphsByLevel(Document doc, List<ApsControllerWithLoops> controllers, string filterParam = "")
         {
-            BuildError = null;
-            TunnelError = null;
+            ResetTunnelDiagnostics();
             // ============================================================
             // 0. Cache levels and reset internal structures
             // ============================================================
@@ -1238,7 +2002,7 @@ namespace ARBM.CableJournalExporter.Services
                 filteredElements = collector.Where(el =>
                 {
                     string comments = el.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                    return string.Equals(comments, filterParam, StringComparison.OrdinalIgnoreCase);
+                    return PluginForRevit2022.Core.CommentsKey.Same(comments, filterParam);
                 });
             }
 
@@ -1412,7 +2176,11 @@ namespace ARBM.CableJournalExporter.Services
         {
             public Dictionary<long, Graph> Graphs;
             public Dictionary<string, Graph.Node> DeviceNodes;
-            public string TunnelDetails;
+            public CableWalk.TunnelPlan TunnelPlan;
+            public IReadOnlyList<CableWalk.RouteSpan> TunnelSpans;
+            public readonly Dictionary<(long From, long To), TunnelFailure> TunnelFailures =
+                new Dictionary<(long From, long To), TunnelFailure>();
+            public List<List<ShaftFloor>> ShaftLanes;
 
             public SouyeTopology Copy()
             {
@@ -1426,17 +2194,31 @@ namespace ARBM.CableJournalExporter.Services
                     {
                         Graph.Node copy = graph.AddNode(node.Point);
                         copy.IsShaftNode = node.IsShaftNode;
+                        copy.IsCommonTunnelProjection = node.IsCommonTunnelProjection;
                         nodes.Add(node, copy);
                     }
                 }
                 foreach (var pair in Graphs)
                     foreach (var edge in pair.Value.Edges)
-                        graphs[pair.Key].AddEdge(nodes[edge.A], nodes[edge.B], edge.Installation, edge.RouteElementId).Length = edge.Length;
+                    {
+                        var copy = graphs[pair.Key].AddEdge(nodes[edge.A], nodes[edge.B], edge.Installation, edge.RouteElementId);
+                        copy.Length = edge.Length;
+                        copy.IsShaftTransit = edge.IsShaftTransit;
+                    }
                 return new SouyeTopology
                 {
                     Graphs = graphs,
                     DeviceNodes = DeviceNodes.ToDictionary(pair => pair.Key, pair => nodes[pair.Value]),
-                    TunnelDetails = TunnelDetails,
+                    TunnelPlan = TunnelPlan,
+                    TunnelSpans = TunnelSpans,
+                    ShaftLanes = ShaftLanes?.Select(shaft => shaft.Select(floor => new ShaftFloor
+                    {
+                        MarkerId = floor.MarkerId,
+                        Marker = floor.Marker,
+                        Lanes = floor.Lanes.Select(lane => (Level: lane.Level, Node: nodes[lane.Node], HasContinuation: lane.HasContinuation)).ToList(),
+                        RouteIds = floor.RouteIds.ToDictionary(pair => nodes[pair.Key], pair => pair.Value),
+                        DiagnosticPorts = floor.DiagnosticPorts.ToDictionary(pair => nodes[pair.Key], pair => pair.Value),
+                    }).ToList()).ToList(),
                 };
             }
         }
@@ -1446,14 +2228,51 @@ namespace ARBM.CableJournalExporter.Services
 
         internal void ReuseSouyeTopologyFor(IEnumerable<Func<Element, bool>> filters)
         {
+            _diagnosticModelSpans = null;
+            _diagnosticDocument = null;
             _souyeTopology.Clear();
             foreach (var filter in filters) _souyeTopology.Add(filter, null);
         }
 
-        public void BuildGraphsByLevel(Document doc, SouyeControllerWithLoops data, string filterParam = "", Func<Element, bool> routeFilter = null)
+        public void BuildGraphsByLevel(Document doc, SouyeControllerWithLoops data, string filterParam = "", Func<Element, bool> routeFilter = null) =>
+            BuildSouyeGraphs(doc, data, filterParam, routeFilter, validateConnections: true);
+
+        internal void BuildSouyeDiagnosticGraph(Document doc, SouyeControllerWithLoops data, string filterParam, Func<Element, bool> routeFilter) =>
+            BuildSouyeGraphs(doc, data, filterParam, routeFilter, validateConnections: false);
+
+        internal bool ValidateSouyeDiagnosticPair(Document doc, FamilyInstance from, FamilyInstance to) =>
+            CheckTunnel(GetLevelIdForDevice(doc, from), GetLevelIdForDevice(doc, to), from, to);
+
+        internal Dictionary<string, object> DescribeSouyeTunnelFailure(Document doc, FamilyInstance from, FamilyInstance to, bool graphBuilt)
         {
-            BuildError = null;
-            TunnelError = null;
+            _deviceNodes.TryGetValue(from.Id.ToString(), out var start);
+            _deviceNodes.TryGetValue(to.Id.ToString(), out var end);
+            long fromLevel = GetLevelIdForDevice(doc, from), toLevel = GetLevelIdForDevice(doc, to);
+            var result = DescribeCommonTunnel(_shaftLanes, fromLevel, toLevel, start, end, graphBuilt,
+                start == null || end == null ? null : ForwardProof(doc, start, end));
+            if (NeedsReachableLanes((string)result["reason"]))
+            {
+                var gaps = new List<string>();
+                result["reachableLanes"] = DescribeReachableLanes(fromLevel, toLevel, start, end, gaps);
+                result["laneGaps"] = gaps;
+                if ((string)result["reason"] == "both_ports_already_have_continuations")
+                    result["laneDivergence"] = DescribeLaneDivergence(fromLevel, toLevel, start, end);
+            }
+            return result;
+        }
+
+        private void BuildSouyeGraphs(Document doc, SouyeControllerWithLoops data, string filterParam,
+            Func<Element, bool> routeFilter, bool validateConnections)
+        {
+            _souyeFollowers.Clear();
+            _modeledCableEnds.Clear();
+            ResetTunnelDiagnostics();
+            _isSouyeGraph = true;
+            if (!validateConnections)
+            {
+                _diagnosticModelSpans = null;
+                _diagnosticDocument = null;
+            }
             // ============================================================
             // 0. Cache levels and reset internal structures
             // ============================================================
@@ -1469,16 +2288,20 @@ namespace ARBM.CableJournalExporter.Services
                 var topology = saved.Copy();
                 foreach (var pair in topology.Graphs) _graphsByLevel.Add(pair.Key, pair.Value);
                 foreach (var pair in topology.DeviceNodes) _deviceNodes.Add(pair.Key, pair.Value);
-                _tunnelDetails = topology.TunnelDetails;
+                _tunnelPlan = topology.TunnelPlan;
+                _tunnelSpans = topology.TunnelSpans;
+                _shaftLanes = topology.ShaftLanes;
+                _activeSouyeTopology = saved;
             }
             else if (!BuildSouyeTopology(doc, filterParam, routeFilter)) return;
             else if (reusable)
-                _souyeTopology[routeFilter] = new SouyeTopology
+                _activeSouyeTopology = _souyeTopology[routeFilter] = new SouyeTopology
                 {
-                    Graphs = _graphsByLevel, DeviceNodes = _deviceNodes, TunnelDetails = _tunnelDetails,
+                    Graphs = _graphsByLevel, DeviceNodes = _deviceNodes, TunnelPlan = _tunnelPlan,
+                    TunnelSpans = _tunnelSpans, ShaftLanes = _shaftLanes,
                 }.Copy();
 
-            AttachSouyeDevices(doc, data, routeFilter != null);
+            AttachSouyeDevices(doc, data, routeFilter != null, validateConnections);
         }
 
         private bool BuildSouyeTopology(Document doc, string filterParam, Func<Element, bool> routeFilter)
@@ -1496,7 +2319,7 @@ namespace ARBM.CableJournalExporter.Services
                 filteredElements = collector.Where(el =>
                 {
                     string comments = el.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                    return string.Equals(comments, filterParam, StringComparison.OrdinalIgnoreCase);
+                    return PluginForRevit2022.Core.CommentsKey.Same(comments, filterParam);
                 });
             }
 
@@ -1559,7 +2382,7 @@ namespace ARBM.CableJournalExporter.Services
             return true;
         }
 
-        private void AttachSouyeDevices(Document doc, SouyeControllerWithLoops data, bool preferWallSpeakerCenter)
+        private void AttachSouyeDevices(Document doc, SouyeControllerWithLoops data, bool preferWallSpeakerCenter, bool validateConnections)
         {
             if (data == null || data.Controller == null)
                 return;
@@ -1576,7 +2399,7 @@ namespace ARBM.CableJournalExporter.Services
 
             var graphCtrl = _graphsByLevel[ctrlLevel];
 
-            AttachDeviceToGraphFixed(
+            var controllerNode = AttachDeviceToGraphFixed(
                 graphCtrl,
                 ctrlFi.Id.ToString(),
                 lpCtrl.Point,
@@ -1592,44 +2415,52 @@ namespace ARBM.CableJournalExporter.Services
                 if (loopGroup.Devices == null || loopGroup.Devices.Count == 0)
                     continue;
 
-    var familyInstances = loopGroup.Devices.Select(d => d.Element as FamilyInstance)
-    .Where(fi => fi != null)
-    .ToList();
-
-
-                FamilyInstance prevDev = ctrlFi as FamilyInstance;
-                long prevLevel = ctrlLevel;
-
+                var attached = new List<(FamilyInstance Device, long Level, Graph.Node Node)>
+                {
+                    ((FamilyInstance)ctrlFi, ctrlLevel, controllerNode),
+                };
+                int lastMark = 0;
+                bool ordered = true;
                 foreach (var deviceInfo in loopGroup.Devices)
                 {
-                    var dev = deviceInfo.Element;
-                    var lpDev = dev.Location as LocationPoint;
-                    if (lpDev == null)
+                    var device = (FamilyInstance)deviceInfo.Element;
+                    ordered &= deviceInfo.ElementMarkParsed > lastMark;
+                    lastMark = deviceInfo.ElementMarkParsed;
+                    if (!(device.Location is LocationPoint point))
+                    {
+                        ordered = false;
                         continue;
+                    }
 
-                    long devLevel = GetLevelIdForDevice(doc, dev as FamilyInstance);
+                    long level = GetLevelIdForDevice(doc, device);
+                    if (!_graphsByLevel.TryGetValue(level, out var graph))
+                        _graphsByLevel[level] = graph = new Graph();
+                    var node = AttachDeviceToGraphFixed(graph, device.Id.ToString(), point.Point, doc, level,
+                        preferWallSpeakerCenter ? PluginForRevit2022.Core.CableWalk.WallSpeakerCenter(device) : null,
+                        singleCableAttachment: true);
+                    attached.Add((device, level, node));
+                }
 
-                    if (!_graphsByLevel.ContainsKey(devLevel))
-                        _graphsByLevel[devLevel] = new Graph();
+                if (ordered)
+                {
+                    for (int i = 1; i + 1 < attached.Count; i++)
+                    {
+                        if (attached[i - 1].Level == attached[i].Level) continue;
+                        var followers = attached.Skip(i + 1).TakeWhile(item => item.Level == attached[i].Level)
+                            .Select(item => item.Node).ToList();
+                        if (followers.Count > 0) _souyeFollowers[(attached[i - 1].Node, attached[i].Node)] = followers;
+                    }
+                }
 
-                    var graphDev = _graphsByLevel[devLevel];
-
-                    AttachDeviceToGraphFixed(
-                        graphDev,
-                        dev.Id.ToString(),
-                        lpDev.Point,
-                        doc,
-                        devLevel, !preferWallSpeakerCenter || !(dev is FamilyInstance speaker)
-                            ? null : PluginForRevit2022.Core.CableWalk.WallSpeakerCenter(speaker));
-
-
-                    if (!CheckTunnel(prevLevel, devLevel, prevDev, dev as FamilyInstance)) return;
-                    prevDev = dev as FamilyInstance;
-                    prevLevel = devLevel;
+                if (!validateConnections) continue;
+                for (int i = 1; i < attached.Count; i++)
+                {
+                    var from = attached[i - 1];
+                    var to = attached[i];
+                    if (!CheckTunnel(from.Level, to.Level, from.Device, to.Device)) return;
                 }
             }
         }
-
         /// <summary>
         /// Visualizes a gap between two graph nodes by drawing a red DirectShape line
         /// in the active Revit view.  
@@ -1832,189 +2663,101 @@ namespace ARBM.CableJournalExporter.Services
         /// The created or previously registered <see cref="Graph.Node"/> representing the device.
         /// <para>RU: Созданный или ранее зарегистрированный узел графа, соответствующий устройству.</para>
         /// </returns>
-        public Graph.Node AttachDeviceToGraphFixed(Graph graph, string key, XYZ devicePoint, Document doc, long levelId, XYZ preferredPoint = null)
+        public Graph.Node AttachDeviceToGraphFixed(Graph graph, string key, XYZ devicePoint, Document doc, long levelId, XYZ preferredPoint = null) =>
+            AttachDeviceToGraphFixed(graph, key, devicePoint, doc, levelId, preferredPoint, singleCableAttachment: false);
+
+        private Graph.Node AttachDeviceToGraphFixed(Graph graph, string key, XYZ devicePoint, Document doc, long levelId,
+            XYZ preferredPoint, bool singleCableAttachment)
         {
-            // Получаем допуск документа для сравнения расстояний.
-            // EN: Revit short-curve tolerance for distance comparisons.
-            double tol = doc.Application.ShortCurveTolerance;
-
-            // Если устройство уже добавлено ранее — возвращаем существующий узел.
-            // EN: If this device was already registered, return its existing node.
-            if (_deviceNodes.TryGetValue(key, out var existingNode))
-                return existingNode;
-
-            // Определяем корректную Z-координату: по уровню, если он известен.
-            // EN: Determine Z coordinate from level elevation if available.
-            double z = _levelsById.ContainsKey(levelId)
-                ? _levelsById[levelId].Elevation
-                : devicePoint.Z;
-
-            // Создаём новый узел устройства в графе.
-            // EN: Add new device node to the graph.
+            if (_deviceNodes.TryGetValue(key, out var existingNode)) return existingNode;
+            double z = _levelsById.TryGetValue(levelId, out var level) ? level.Elevation : devicePoint.Z;
             var deviceNode = graph.AddNode(new XYZ(devicePoint.X, devicePoint.Y, z));
-
-            // Регистрируем узел устройства по ключу.
-            // EN: Store device node in global registry.
             _deviceNodes[key] = deviceNode;
 
-            // Переменные для поиска ближайшей проекции на рёбра графа.
-            // EN: Variables for nearest projection search.
-            double bestDist = double.MaxValue;
-            int bestPriority = int.MaxValue;
+            double tolerance = doc.Application.ShortCurveTolerance;
+            XYZ preferred = preferredPoint == null ? null : new XYZ(preferredPoint.X, preferredPoint.Y, z);
+            Graph.Edge best = null;
+            XYZ projection = null;
+            double bestDistance = double.PositiveInfinity;
             double bestRank = double.PositiveInfinity;
-            XYZ bestProjection = null;
-            Graph.Node bestA = null;
-            Graph.Node bestB = null;
-            CableInstallation bestInstallation = CableInstallation.Concealed;
-            long bestRouteElementId = 0;
+            int bestPriority = int.MaxValue;
 
-            // Перебираем все узлы графа.
-            // EN: Iterate through all nodes in the graph.
-            foreach (var node in graph.Nodes.ToList())
+            XYZ Project(XYZ point, Graph.Edge edge)
             {
-                // Перебираем все рёбра, исходящие из узла.
-                // EN: Iterate through all edges of this node.
-                foreach (var edge in node.Edges.ToList())
-                {
-                    // Получаем точки A и B ребра.
-                    // EN: Extract endpoints of the edge.
-                    XYZ a = edge.A.Point;
-                    XYZ b = edge.B.Point;
-
-                    // Вертикальное ребро связывает только два конца шахты.
-                    if (edge.A.IsShaftNode || edge.B.IsShaftNode || Math.Abs(a.Z - b.Z) > 1e-6) continue;
-
-                    // Если ребро слишком короткое — пропускаем.
-                    // EN: Skip degenerate edges.
-                    if (a.DistanceTo(b) < tol)
-                        continue;
-
-                    // Вектор AB.
-                    // EN: Vector AB.
-                    XYZ ab = b - a;
-
-                    // Вектор AP (от A до устройства).
-                    // EN: Vector AP (A → device).
-                    XYZ ap = deviceNode.Point - a;
-
-                    // Квадрат длины AB.
-                    // EN: Squared length of AB.
-                    double abLen2 = ab.DotProduct(ab);
-
-                    // Если длина почти нулевая — отрезок вырожденный (A и B совпадают), такое пропускаем.
-                    // EN: If length of AB is almost zero, skip this edge.
-                    if (abLen2 < 1e-9)
-                        continue;
-
-                    // Параметр t проекции точки на отрезок.
-                    // EN: Projection parameter t.
-                    double t = ap.DotProduct(ab) / abLen2;
-
-                    // Ограничиваем t диапазоном [0,1], чтобы проекция лежала на отрезке.
-                    // EN: Clamp t to [0,1].
-                    t = Math.Max(0, Math.Min(1, t));
-
-                    // Вычисляем точку проекции.
-                    // EN: Compute projection point.
-                    XYZ proj = a + t * ab;
-
-                    // Расстояние от устройства до проекции.
-                    // EN: Distance from device to projection.
-                    double d = proj.DistanceTo(deviceNode.Point);
-
-                    // Если это лучшая (минимальная) проекция — запоминаем.
-                    // EN: Update best projection if closer.
-                    int priority = 0;
-                    double rank = d;
-                    if (preferredPoint != null)
-                    {
-                        bool cable = edge.RouteElementId != 0;
-                        priority = !cable || d > 600.0 / 304.8 ? 2 : d > 300.0 / 304.8 ? 1 : 0;
-                        if (priority == 1)
-                        {
-                            var preferred = new XYZ(preferredPoint.X, preferredPoint.Y, z);
-                            double preferredT = Math.Max(0, Math.Min(1, (preferred - a).DotProduct(ab) / abLen2));
-                            rank = (a + preferredT * ab).DistanceTo(preferred);
-                        }
-                    }
-                    if (priority < bestPriority || (priority == bestPriority && rank < bestRank))
-                    {
-                        bestPriority = priority;
-                        bestRank = rank;
-                        bestDist = d;
-                        bestProjection = proj;
-                        bestA = edge.A;
-                        bestB = edge.B;
-                        bestInstallation = edge.Installation;
-                        bestRouteElementId = edge.RouteElementId;
-                    }
-                }
+                XYZ direction = edge.B.Point - edge.A.Point;
+                double lengthSquared = direction.DotProduct(direction);
+                if (lengthSquared <= 1e-12) return edge.A.Point;
+                double t = (point - edge.A.Point).DotProduct(direction) / lengthSquared;
+                return edge.A.Point + Math.Max(0, Math.Min(1, t)) * direction;
             }
 
-            // Если проекция найдена — подключаем устройство к графу.
-            // EN: If projection found — connect device to graph.
-            if (bestProjection != null)
+            foreach (Graph.Edge edge in graph.Edges)
             {
-                // Если устройство почти лежит на ребре — соединяем напрямую.
-                // EN: If device is very close to edge — connect directly.
-                if (bestDist < tol)
+                bool cable = edge.RouteElementId != 0;
+                if ((singleCableAttachment && !cable) || edge.A.IsShaftNode || edge.B.IsShaftNode ||
+                    Math.Abs(edge.A.Point.Z - edge.B.Point.Z) > 1e-6 || edge.A.Point.DistanceTo(edge.B.Point) <= tolerance)
+                    continue;
+
+                // Для СОУЭ последующие привязки ранжируются по исходной трассе, а не по отрезкам после предыдущих привязок.
+                var source = singleCableAttachment ? edge.AttachmentSource ?? edge : edge;
+                XYZ candidate = Project(deviceNode.Point, source);
+                if (source != edge && candidate.DistanceTo(Project(candidate, edge)) > 1e-6) continue;
+                double distance = candidate.DistanceTo(deviceNode.Point);
+                int priority = 0;
+                double rank = distance;
+                if (preferred != null)
                 {
-                    graph.AddEdge(deviceNode, bestA, bestInstallation, bestRouteElementId);
+                    priority = !cable || distance > 600.0 / 304.8 ? 2 : distance > 300.0 / 304.8 ? 1 : 0;
+                    if (priority == 1) rank = Project(preferred, source).DistanceTo(preferred);
+                }
+                if (priority > bestPriority) continue;
+                if (priority == bestPriority)
+                {
+                    if (!singleCableAttachment && rank >= bestRank) continue;
+                    if (singleCableAttachment && (rank > bestRank + 1e-9 ||
+                        (Math.Abs(rank - bestRank) <= 1e-9 && source.Sequence >= (best.AttachmentSource ?? best).Sequence))) continue;
+                }
+                best = edge;
+                projection = candidate;
+                bestDistance = distance;
+                bestRank = rank;
+                bestPriority = priority;
+            }
+
+            if (best != null)
+            {
+                deviceNode.CableAttachDistance = bestDistance;
+                if (best.RouteElementId != 0)
+                {
+                    Graph.Node attachment = graph.SplitEdge(best, projection, tolerance);
+                    deviceNode.PrimaryCableAttachment = graph.AddEdge(deviceNode, attachment);
+                    deviceNode.AttachedRouteId = best.RouteElementId;
+                }
+                else if (bestDistance < tolerance)
+                {
+                    graph.AddEdge(deviceNode, best.A);
                 }
                 else
                 {
-                    // Иначе создаём новый узел в точке проекции.
-                    // EN: Otherwise create projection node.
-                    var projNode = graph.AddNode(bestProjection);
-
-                    // Соединяем устройство с проекцией.
-                    // EN: Connect device → projection.
-                    graph.AddEdge(deviceNode, projNode);
-
-                    // Соединяем проекцию с концами исходного ребра.
-                    // EN: Connect projection → original edge endpoints.
-                    graph.AddEdge(projNode, bestA, bestInstallation, bestRouteElementId);
-                    graph.AddEdge(projNode, bestB, bestInstallation, bestRouteElementId);
+                    var attachment = graph.AddNode(projection);
+                    graph.AddEdge(deviceNode, attachment);
+                    graph.AddEdge(attachment, best.A, best.Installation);
+                    graph.AddEdge(attachment, best.B, best.Installation);
                 }
             }
 
-            // Радиус автосшивки (в футах).
-            // EN: Autoconnect radius.
-            double radius = 700.0 / 304.8;
+            // У оповещателя есть один подвод. Автосшивка с соседними трассами через его узел искажает маршрут.
+            if (singleCableAttachment) return deviceNode;
 
-            // Перебираем все узлы графа для автосшивки.
-            // EN: Iterate all nodes for autoconnect.
+            double radius = 700.0 / 304.8;
             foreach (var node in graph.Nodes)
             {
-                // Пропускаем сам узел устройства.
-                // EN: Skip the device node itself.
-                if (node == deviceNode || node.IsShaftNode)
-                    continue;
-
-                // Расстояние до другого узла.
-                // EN: Distance to another node.
-                double d = node.Point.DistanceTo(deviceNode.Point);
-
-                // Если узел попадает в радиус автосшивки…
-                // EN: If within autoconnect radius…
-                if (d < radius)
-                {
-                    // Проверяем, нет ли уже ребра между ними.
-                    // EN: Check if edge already exists.
-                    bool exists = deviceNode.Edges.Any(e => e.A == node || e.B == node);
-
-                    // Если ребра нет — создаём.
-                    // EN: Add edge if missing.
-                    if (!exists)
-                        graph.AddEdge(deviceNode, node);
-                }
+                if (node == deviceNode || node.IsShaftNode || node.IsCommonTunnelProjection || node.Point.DistanceTo(deviceNode.Point) >= radius) continue;
+                if (!deviceNode.Edges.Any(edge => edge.A == node || edge.B == node))
+                    graph.AddEdge(deviceNode, node);
             }
-
-            // Возвращаем созданный узел устройства.
-            // EN: Return created device node.
             return deviceNode;
         }
-
 
         // ============================================================
         // ВИЗУАЛИЗАЦИЯ
@@ -2373,6 +3116,12 @@ namespace ARBM.CableJournalExporter.Services
 
         public bool LastRouteBridged { get; private set; }
 
+        /// <summary>Предельное расстояние в плане от устройства до трассы, футы (300 мм). Дальше длина считается приблизительной.</summary>
+        public double DeviceAttachmentLimit { get; set; } = 300.0 / 304.8;
+
+        /// <summary>Последний путь начинается или заканчивается у устройства, удалённого от трассы дальше предела: длина не по трассе.</summary>
+        public bool LastRouteFarFromTrace { get; private set; }
+
         /// <summary>
         /// Граф не построен до конца (ошибка структуры уровней, переходов или трасс) — окно уже показано.
         /// Журнал по такому графу не строится: длины пошли бы по прямой без предупреждения.
@@ -2383,6 +3132,8 @@ namespace ARBM.CableJournalExporter.Services
         public double ComputeShortestRouteBetweenDevices(Element start, Element end, string ExpanderId = "")
         {
             LastRouteBridged = false;
+            LastRouteFarFromTrace = false;
+            LastRouteFailure = null;
             LastRouteInstallation = null;
             LastRouteTrace = null;
             try
@@ -2396,6 +3147,26 @@ namespace ARBM.CableJournalExporter.Services
                 // EN: Validate that end element is not null.
                 if (end == null)
                     throw new ArgumentNullException(nameof(end), "Параметр end не может быть null");
+
+                if (_isSouyeGraph && ContinueOnTunnelFailure && string.IsNullOrEmpty(ExpanderId))
+                {
+                    if (_tunnelFailures.TryGetValue((RevitIds.IdOf(start.Id), RevitIds.IdOf(end.Id)), out var knownFailure))
+                    {
+                        LastRouteFailure = knownFailure;
+                        return double.PositiveInfinity;
+                    }
+
+                    if (!_deviceNodes.ContainsKey(start.Id.ToString()) || !_deviceNodes.ContainsKey(end.Id.ToString()))
+                    {
+                        long fromLevel = GetLevelIdForDevice(start.Document, start as FamilyInstance);
+                        long toLevel = GetLevelIdForDevice(end.Document, end as FamilyInstance);
+                        if (fromLevel != toLevel)
+                        {
+                            LastRouteFailure = RecordTunnelFailure(fromLevel, toLevel, start, end);
+                            return double.PositiveInfinity;
+                        }
+                    }
+                }
 
                 // Узлы графа для старта и финиша.
                 // EN: Graph nodes for start and end.
@@ -2540,6 +3311,16 @@ namespace ARBM.CableJournalExporter.Services
                     // Запускаем поиск кратчайшего пути.
                     // EN: Run Dijkstra shortest path.
                     double result = graph.FindShortestPath(startNode, endNode);
+                    if (double.IsPositiveInfinity(result))
+                    {
+                        long endLevel = GetLevelIdForDevice(end.Document, end as FamilyInstance);
+                        if (levelId != endLevel)
+                        {
+                            var tunnel = FindCommonTunnel(_shaftLanes, levelId, endLevel, Reachable(startNode, floorOnly: true), Reachable(endNode, floorOnly: true),
+                                forwardProof: ForwardProof(start.Document, startNode, endNode));
+                            if (tunnel != null) result = MeasureCommonTunnel(graph, startNode, endNode, tunnel);
+                        }
+                    }
 
 
                     // Если путь не найден — диагностируем и пытаемся исправить
@@ -2594,9 +3375,17 @@ namespace ARBM.CableJournalExporter.Services
 
                     if (double.IsPositiveInfinity(result))
                     {
-                        if (Math.Abs(startNode.Point.Z - endNode.Point.Z) > 1e-6)
+                        long endLevel = GetLevelIdForDevice(end.Document, end as FamilyInstance);
+                        if (Math.Abs(startNode.Point.Z - endNode.Point.Z) > 1e-6 ||
+                            (_isSouyeGraph && ContinueOnTunnelFailure && levelId != endLevel))
                         {
-                            BuildError = TunnelError = $"Нет подтверждённого межэтажного хода между устройствами ID {startKey} и {endKey}. {_tunnelDetails}";
+                            if (_isSouyeGraph)
+                            {
+                                LastRouteFailure = RecordTunnelFailure(levelId, endLevel, start, end, startNode, endNode);
+                                if (!ContinueOnTunnelFailure) BuildError = TunnelError = LastRouteFailure.Message;
+                            }
+                            else
+                                BuildError = TunnelError = $"Нет подтверждённого межэтажного хода между устройствами ID {startKey} и {endKey}. {_tunnelPlan?.Details}";
                             return result;
                         }
 
@@ -2674,6 +3463,8 @@ namespace ARBM.CableJournalExporter.Services
                     // EN: Return computed distance.
                     LastRouteInstallation = graph.LastPathInstallation;
                     LastRouteTrace = graph.LastPathTrace;
+                    LastRouteFarFromTrace = !double.IsPositiveInfinity(result) &&
+                        (startNode.CableAttachDistance > DeviceAttachmentLimit || endNode.CableAttachDistance > DeviceAttachmentLimit);
                     return result;
                 }
                 catch (Exception ex)

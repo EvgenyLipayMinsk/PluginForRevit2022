@@ -5,6 +5,150 @@ using Autodesk.Revit.DB;
 
 namespace PluginForRevit2022.Core
 {
+    internal enum TunnelHintKind
+    {
+        NoPairOnAdjacentFloor, LaneOffsetExceeded, NoCableAtMarker, NearCableOtherLevel,
+        NearCableOtherComment, AmbiguousShafts, FloorSkipped, InvalidMarker, NearestOpenJoint
+    }
+
+    internal enum TunnelFailureSide { None, From, To, Both }
+
+    internal sealed class TunnelHint
+    {
+        internal TunnelHint(TunnelHintKind kind, string message, long[] markers, long[] routes = null,
+            long levelId = -1, double? measuredMm = null, double? toleranceMm = null, string legacyMessage = null)
+        {
+            Kind = kind;
+            MarkerIds = Array.AsReadOnly(markers);
+            RouteIds = Array.AsReadOnly(routes ?? Array.Empty<long>());
+            LevelId = levelId;
+            MeasuredMm = measuredMm;
+            ToleranceMm = toleranceMm;
+            Message = message;
+            LegacyMessage = legacyMessage;
+        }
+
+        public TunnelHintKind Kind { get; }
+        public IReadOnlyList<long> MarkerIds { get; }
+        public IReadOnlyList<long> RouteIds { get; }
+        public long LevelId { get; }
+        public double? MeasuredMm { get; }
+        public double? ToleranceMm { get; }
+        public string Message { get; }
+        internal string LegacyMessage { get; }
+    }
+
+    internal sealed class TunnelReachableLane
+    {
+        public TunnelFailureSide Side { get; set; }
+        public long MarkerId { get; set; }
+        public long LevelId { get; set; }
+        public string LevelName { get; set; }
+        public long RouteId { get; set; }
+        public double OffsetMm { get; set; }
+        public IReadOnlyList<long> ShaftMarkerIds { get; set; }
+        public IReadOnlyList<long> ContinuationMarkerIds { get; set; }
+        public IReadOnlyList<long> ContinuationLevelIds { get; set; }
+        public IReadOnlyList<string> ContinuationLevelNames { get; set; }
+        public bool ContinuesDown { get; set; }
+        public bool ContinuesUp { get; set; }
+
+        internal static string FormatSide(IEnumerable<TunnelReachableLane> lanes, TunnelFailureSide side)
+        {
+            var ordered = lanes.Where(lane => lane.Side == side)
+                .OrderBy(lane => lane.MarkerId).ThenBy(lane => lane.RouteId).ThenBy(lane => lane.OffsetMm).ToList();
+            var descriptions = ordered.Take(6).Select(lane =>
+                $"переход ID {lane.MarkerId} (уровень «{lane.LevelName}», трасса ID {lane.RouteId}, " +
+                $"смещение {lane.OffsetMm:0.##} мм, вверх: {(lane.ContinuesUp ? "да" : "нет")}, " +
+                $"вниз: {(lane.ContinuesDown ? "да" : "нет")}, цепочка уровней {string.Join(" → ", lane.ContinuationLevelNames)}, " +
+                $"шахта ID {string.Join(" → ", lane.ShaftMarkerIds)})");
+            return $"Сторона «{(side == TunnelFailureSide.From ? "от" : "до")}»: {string.Join("; ", descriptions)}" +
+                (ordered.Count > 6 ? $"; и ещё {ordered.Count - 6}." : ".");
+        }
+    }
+
+    internal sealed class TunnelLaneDivergence
+    {
+        public sealed class Port
+        {
+            public long MarkerId { get; set; }
+            public long? RouteId { get; set; }
+            public bool IsTransit { get; set; }
+            public double? OffsetMm { get; set; }
+            public bool ContinuesUp { get; set; }
+            public bool ContinuesDown { get; set; }
+        }
+
+        public long LevelId { get; set; }
+        public string LevelName { get; set; }
+        public Port From { get; set; }
+        public Port To { get; set; }
+        public bool? SameComponent { get; set; }
+        public IReadOnlyList<(long First, long Second, double DistanceMm)> OpenJoints { get; set; }
+        public double? OffsetDifferenceMm { get; set; }
+        public double? ToleranceMm { get; set; }
+        public string MatchEvidence { get; set; }
+
+        internal static int FindFirst<T>(IReadOnlyList<long> markers, int from, int to,
+            IReadOnlyDictionary<long, T> source, IReadOnlyDictionary<long, T> target) where T : class
+        {
+            int direction = Math.Sign(to - from);
+            if (direction == 0) return -1;
+            for (int i = from + direction; direction * (to - i) >= 0; i += direction)
+                if (target.TryGetValue(markers[i], out T arrival) &&
+                    (!source.TryGetValue(markers[i], out T departure) || !ReferenceEquals(departure, arrival))) return i;
+            return -1;
+        }
+
+        internal static string Format(TunnelLaneDivergence item)
+        {
+            string Describe(Port port)
+            {
+                if (port == null) return "продолжение до уровня не дошло";
+                string route = port.IsTransit ? "транзит без трассы" : $"трасса ID {port.RouteId}";
+                string offset = port.OffsetMm.HasValue
+                    ? $", {(port.IsTransit ? "смещение входа в транзит" : "смещение")} {port.OffsetMm:0.##} мм" : "";
+                return $"переход ID {port.MarkerId}, {route}{offset}, " +
+                    $"вверх: {(port.ContinuesUp ? "да" : "нет")}, вниз: {(port.ContinuesDown ? "да" : "нет")}";
+            }
+
+            var details = new List<string>
+            {
+                $"Первое расхождение на уровне «{item.LevelName}»: со стороны «от» — {Describe(item.From)}; " +
+                    $"со стороны «до» — {Describe(item.To)}.",
+            };
+            if (item.SameComponent == true) details.Add("Подводы соединены в поэтажном графе.");
+            else if (item.SameComponent == false)
+            {
+                if (item.OpenJoints == null || item.OpenJoints.Count == 0)
+                    details.Add("Свободный стык между компонентами не определён.");
+                else
+                    details.Add("Возможные стыки между компонентами: " + string.Join("; ", item.OpenJoints.Select(joint =>
+                        $"ID {joint.First} → ID {joint.Second}, {joint.DistanceMm:0.##} мм")) + ".");
+            }
+            if (item.OffsetDifferenceMm.HasValue)
+                details.Add($"Расхождение векторов смещения {item.OffsetDifferenceMm:0.##} мм, допуск {item.ToleranceMm:0.##} мм.");
+            if (!string.IsNullOrEmpty(item.MatchEvidence)) details.Add(item.MatchEvidence);
+            return string.Join(" ", details);
+        }
+    }
+
+    internal sealed class TunnelFailure
+    {
+        public long FromDeviceId { get; set; }
+        public long ToDeviceId { get; set; }
+        public long FromLevelId { get; set; }
+        public long ToLevelId { get; set; }
+        public string Reason { get; set; }
+        public TunnelFailureSide Side { get; set; }
+        public string Message { get; set; }
+        public IReadOnlyList<TunnelHint> RelevantHints { get; set; }
+        public IReadOnlyList<TunnelReachableLane> ReachableLanes { get; set; } = Array.Empty<TunnelReachableLane>();
+        public string ReachableLaneDetails { get; set; }
+        public TunnelLaneDivergence LaneDivergence { get; set; }
+        public IReadOnlyList<object> Candidates { get; } = Array.Empty<object>();
+    }
+
     /// <summary>
     /// Порядок устройств по ходу кабеля: кабель линии собирается из отрезков (семейств кабеля) только там,
     /// где они реально стыкуются (конец к концу или конец в середину, допуск 100 мм), устройства и межэтажные
@@ -29,6 +173,7 @@ namespace PluginForRevit2022.Core
         private const double PortAmbiguity = 25 * FeetPerMillimeter;
         private const double SamePort = 10 * FeetPerMillimeter;
         private const double LaneAlignment = 100 * FeetPerMillimeter;
+        internal static double LaneAlignmentMm => LaneAlignment / FeetPerMillimeter;
 
 
         internal sealed class RouteSpan
@@ -50,16 +195,45 @@ namespace PluginForRevit2022.Core
             public XYZ Projection;
         }
 
+        internal sealed class LaneChoice
+        {
+            public ShaftPort First;
+            public ShaftPort Second;
+            public bool Ambiguous;
+        }
+
         internal sealed class TunnelPlan
         {
             public readonly List<(ShaftPort Lower, ShaftPort Upper)> Links = new List<(ShaftPort, ShaftPort)>();
             public readonly List<(ShaftPort Lower, ShaftPort Upper)> Shafts = new List<(ShaftPort, ShaftPort)>();
-            public readonly List<string> Issues = new List<string>();
+            public readonly List<TunnelHint> Issues = new List<TunnelHint>();
+            public readonly List<List<(long MarkerId, long LevelId, XYZ Marker, List<ShaftPort> Lanes)>> ShaftLanes =
+                new List<List<(long MarkerId, long LevelId, XYZ Marker, List<ShaftPort> Lanes)>>();
             public readonly List<long> MarkerIds = new List<long>();
+            public readonly List<ShaftPort> MarkersWithoutCable = new List<ShaftPort>();
+            public readonly Dictionary<(ShaftPort Port, int Direction), LaneChoice> LaneChoices =
+                new Dictionary<(ShaftPort Port, int Direction), LaneChoice>();
 
-            public string Details => (Issues.Count == 0 ? "" : string.Join(" ", Issues.Take(8)) + " ") +
-                (MarkerIds.Count == 0 ? "Подходящие экземпляры переходов по «Комментарии» отсутствуют." :
-                    $"ID переходов: {string.Join(", ", MarkerIds.Take(20))}.");
+            internal IEnumerable<string> LegacyIssues => Issues.Select(hint =>
+            {
+                switch (hint.Kind)
+                {
+                    case TunnelHintKind.InvalidMarker:
+                    case TunnelHintKind.AmbiguousShafts:
+                    case TunnelHintKind.FloorSkipped:
+                        return hint.Message;
+                    case TunnelHintKind.LaneOffsetExceeded:
+                        return hint.LegacyMessage;
+                    default:
+                        return null;
+                }
+            }).Where(message => message != null);
+
+            public string Details => string.Join(" ", LegacyIssues.Take(8).Concat(new[]
+            {
+                MarkerIds.Count == 0 ? "Подходящие экземпляры переходов по «Комментарии» отсутствуют." :
+                    $"ID переходов: {string.Join(", ", MarkerIds.Take(20))}.",
+            }));
         }
 
         internal static bool IsTransition(Element element) =>
@@ -84,7 +258,8 @@ namespace PluginForRevit2022.Core
                 Level level = ConfiguredLevel(transition, floorParameter, levels, requireUnique: true);
                 if (position == null || level == null)
                 {
-                    plan.Issues.Add($"Переход ID {id}: укажите точку размещения и однозначный «{floorParameter}».");
+                    plan.Issues.Add(new TunnelHint(TunnelHintKind.InvalidMarker,
+                        $"Переход ID {id}: укажите точку размещения и однозначный «{floorParameter}».", new[] { id }));
                     continue;
                 }
 
@@ -146,7 +321,11 @@ namespace PluginForRevit2022.Core
                     if (closer != null)
                     {
                         if (Math.Abs(Plan(closer.Point, candidate.Projection) - candidate.Distance) <= PortAmbiguity)
-                            plan.Issues.Add($"Трасса ID {spans[candidate.Index].ElementId}: неоднозначное примыкание к шахтам ID {marker.Id}, {closer.Id}.");
+                            plan.Issues.Add(new TunnelHint(TunnelHintKind.AmbiguousShafts,
+                                $"Трасса ID {spans[candidate.Index].ElementId}: неоднозначное примыкание к шахтам ID {marker.Id}, {closer.Id}.",
+                                new[] { marker.Id, closer.Id }, new[] { spans[candidate.Index].ElementId }, marker.Level,
+                                Math.Abs(Plan(closer.Point, candidate.Projection) - candidate.Distance) / FeetPerMillimeter,
+                                PortAmbiguity / FeetPerMillimeter));
                         continue;
                     }
                     ports.Add(new ShaftPort
@@ -158,43 +337,12 @@ namespace PluginForRevit2022.Core
                 return ports;
             }
 
-            void LinkLanes(ShaftPort a, ShaftPort b, List<ShaftPort> lower, List<ShaftPort> upper)
-            {
-                if (lower.Count == 0 || upper.Count == 0)
-                {
-                    if (lower.Count != 0 || upper.Count != 0)
-                        plan.Issues.Add($"Переходы ID {a.Id}, {b.Id}: к одному концу не подходит подходящий участок трассы.");
-                    return;
-                }
-
-                ShaftPort ClosestLane(ShaftPort from, List<ShaftPort> to)
-                {
-                    XYZ offset = from.Projection - from.Point;
-                    var options = to.Select(option => (Port: option, Distance: Plan(offset, option.Projection - option.Point)))
-                        .Where(option => option.Distance <= LaneAlignment).OrderBy(option => option.Distance).Take(2).ToList();
-                    if (options.Count == 0 || (options.Count == 2 && options[1].Distance <= options[0].Distance + PortAmbiguity)) return null;
-                    return options[0].Port;
-                }
-
-                var matched = new HashSet<ShaftPort>();
-                foreach (ShaftPort start in lower)
-                {
-                    ShaftPort end = ClosestLane(start, upper);
-                    if (end == null || ClosestLane(end, lower) != start) continue;
-                    plan.Links.Add((start, end));
-                    matched.Add(start);
-                    matched.Add(end);
-                }
-                var unmatched = lower.Concat(upper).Where(port => !matched.Contains(port)).Select(port => spans[port.Span].ElementId).Distinct().ToList();
-                if (unmatched.Count > 0)
-                    plan.Issues.Add($"Переходы ID {a.Id}, {b.Id}: нет однозначного соответствия участков шахты для трасс ID {string.Join(", ", unmatched)}.");
-            }
-
             foreach (var ports in portGroups.Values)
             {
                 var byFloor = ports.GroupBy(port => port.Level).OrderBy(group => levelsById[group.Key].ProjectElevation).ToList();
                 var lanes = byFloor.SelectMany(floor => floor.Select(marker => (Marker: marker, Lanes: SpansAt(marker, floor.ToList()))))
                     .ToDictionary(item => item.Marker, item => item.Lanes);
+                var shaftPairs = new List<(ShaftPort Lower, ShaftPort Upper)>();
                 for (int i = 1; i < byFloor.Count; i++)
                 {
                     var lower = byFloor[i - 1];
@@ -205,41 +353,238 @@ namespace PluginForRevit2022.Core
                     {
                         foreach (var a in lowerPorts)
                             foreach (var b in upperPorts.Where(b => Plan(a.Point, b.Point) <= ShaftAlignment && (lanes[a].Count != 0 || lanes[b].Count != 0)))
-                                plan.Issues.Add($"Между переходами ID {a.Id}, {b.Id} пропущен этаж.");
+                                plan.Issues.Add(new TunnelHint(TunnelHintKind.FloorSkipped,
+                                    $"Между переходами ID {a.Id}, {b.Id} пропущен этаж.", new[] { a.Id, b.Id }, levelId: a.Level));
                         continue;
                     }
 
                     ShaftPort Closest(ShaftPort port, List<ShaftPort> others)
                     {
                         var near = others.Select(other => (Port: other, Distance: Plan(other.Point, port.Point)))
-                            .Where(option => option.Distance <= ShaftAlignment).OrderBy(option => option.Distance).Take(2).ToList();
-                        if (near.Count == 2 && near[1].Distance <= near[0].Distance + PortAmbiguity)
+                            .OrderBy(option => option.Distance).Take(2).ToList();
+                        if (near.Count == 0) return null;
+                        if (near[0].Distance > ShaftAlignment)
                         {
-                            if (lanes[port].Count != 0 || near.Any(option => lanes[option.Port].Count != 0))
-                                plan.Issues.Add($"Переход ID {port.Id}: нельзя различить соседние шахты, ID {near[0].Port.Id}, {near[1].Port.Id}.");
+                            AddMarkerMismatch(plan, port, near[0].Port, near[0].Distance, "смещение превышает допуск");
                             return null;
                         }
-                        return near.Count == 0 ? null : near[0].Port;
+                        if (near.Count == 2 && near[1].Distance <= ShaftAlignment && near[1].Distance <= near[0].Distance + PortAmbiguity)
+                        {
+                            plan.Issues.Add(new TunnelHint(TunnelHintKind.AmbiguousShafts,
+                                $"Переход ID {port.Id}: нельзя различить соседние шахты, ID {near[0].Port.Id}, {near[1].Port.Id}.",
+                                new[] { port.Id, near[0].Port.Id, near[1].Port.Id }, levelId: port.Level,
+                                measuredMm: (near[1].Distance - near[0].Distance) / FeetPerMillimeter,
+                                toleranceMm: PortAmbiguity / FeetPerMillimeter));
+                            return null;
+                        }
+                        return near[0].Port;
                     }
 
                     var lowerByUpper = upperPorts.ToDictionary(port => port, port => Closest(port, lowerPorts));
+                    var upperByLower = lowerPorts.ToDictionary(port => port, port => Closest(port, upperPorts));
+                    foreach (var reverse in lowerByUpper)
+                        if (reverse.Value != null && upperByLower[reverse.Value] != reverse.Key)
+                            AddMarkerMismatch(plan, reverse.Key, reverse.Value, Plan(reverse.Key.Point, reverse.Value.Point), "нет взаимного соответствия");
+
                     foreach (ShaftPort a in lowerPorts)
                     {
-                        ShaftPort b = Closest(a, upperPorts);
-                        if (b == null || lowerByUpper[b] != a) continue;
+                        ShaftPort b = upperByLower[a];
+                        if (b == null) continue;
+                        if (lowerByUpper[b] != a)
+                        {
+                            AddMarkerMismatch(plan, a, b, Plan(a.Point, b.Point), "нет взаимного соответствия");
+                            continue;
+                        }
 
 
                         if (Math.Abs(a.Point.Z - b.Point.Z) <= SamePort)
                         {
-                            plan.Issues.Add($"Переходы ID {a.Id}, {b.Id}: у точек размещения совпадают высоты.");
+                            plan.Issues.Add(new TunnelHint(TunnelHintKind.InvalidMarker,
+                                $"Переходы ID {a.Id}, {b.Id}: у точек размещения совпадают высоты.",
+                                new[] { a.Id, b.Id }, levelId: a.Level));
                             continue;
                         }
-                        plan.Shafts.Add((a, b));
-                        LinkLanes(a, b, lanes[a], lanes[b]);
+                        shaftPairs.Add((a, b));
                     }
                 }
+                var markerLevels = new HashSet<long>(byFloor.Select(floor => floor.Key));
+                foreach (var port in ports.Where(port => lanes[port].Count > 0))
+                    foreach (var level in levelsById.Where(level => !markerLevels.Contains(level.Key) &&
+                        (Consecutive(port.Level, level.Key) || Consecutive(level.Key, port.Level))))
+                        plan.Issues.Add(new TunnelHint(TunnelHintKind.NoPairOnAdjacentFloor,
+                            $"У перехода ID {port.Id} нет парного перехода на смежном уровне «{level.Value.Name}».",
+                            new[] { port.Id }, levelId: level.Key, toleranceMm: ShaftAlignment / FeetPerMillimeter));
+
+                plan.Shafts.AddRange(shaftPairs);
+                ConnectShaftLanes(shaftPairs, lanes, spans, plan);
+                var withLower = new HashSet<ShaftPort>(shaftPairs.Select(pair => pair.Upper));
+                var withUpper = new HashSet<ShaftPort>(shaftPairs.Select(pair => pair.Lower));
+                var endsWithoutCable = shaftPairs.SelectMany(pair => new[] { pair.Lower, pair.Upper }).Distinct()
+                    .Where(port => lanes[port].Count == 0 && (!withLower.Contains(port) || !withUpper.Contains(port)));
+                if (spans.Count != 0) plan.MarkersWithoutCable.AddRange(endsWithoutCable);
             }
             return plan;
+        }
+
+        internal static IEnumerable<TunnelHint> DescribeMissingCable(ShaftPort marker, IReadOnlyList<RouteSpan> scopedSpans,
+            IReadOnlyList<RouteSpan> modelSpans, Func<long, string> floorName)
+        {
+            yield return new TunnelHint(TunnelHintKind.NoCableAtMarker,
+                $"Переход ID {marker.Id}: в пределах {Join / FeetPerMillimeter:0.#} мм не найден подвод на уровне «{floorName(marker.Level)}».",
+                new[] { marker.Id }, levelId: marker.Level, toleranceMm: Join / FeetPerMillimeter);
+
+            (RouteSpan Span, double Distance) Nearest(IEnumerable<RouteSpan> candidates) => candidates
+                .Select(span => (Span: span, Distance: DistanceToSegment(marker.Point, span.A, span.B)))
+                .OrderBy(item => item.Distance).ThenBy(item => item.Span.ElementId).ThenBy(item => item.Span.Level).FirstOrDefault();
+
+            var sameSystem = Nearest(scopedSpans.Where(span => string.Equals(span.Comment, marker.Comment, StringComparison.OrdinalIgnoreCase)));
+            if (sameSystem.Span != null)
+                yield return Nearby(sameSystem.Span.Level == marker.Level ? TunnelHintKind.NoCableAtMarker :
+                    TunnelHintKind.NearCableOtherLevel, sameSystem.Span, sameSystem.Distance);
+
+            var sameLevel = Nearest(modelSpans.Where(span => span.Level == marker.Level));
+            if (sameLevel.Span != null && !string.Equals(sameLevel.Span.Comment, marker.Comment, StringComparison.OrdinalIgnoreCase))
+                yield return Nearby(TunnelHintKind.NearCableOtherComment, sameLevel.Span, sameLevel.Distance);
+
+            TunnelHint Nearby(TunnelHintKind kind, RouteSpan span, double distance) =>
+                new TunnelHint(kind, $"Переход ID {marker.Id}: рядом трасса ID {span.ElementId}, уровень «{floorName(span.Level)}», " +
+                    $"«Комментарии» = «{span.Comment}», зазор в плане {distance / FeetPerMillimeter:0.#} мм.",
+                    new[] { marker.Id }, new[] { span.ElementId }, span.Level, distance / FeetPerMillimeter,
+                    Join / FeetPerMillimeter);
+        }
+
+        internal static List<RouteSpan> ReadModelSpans(Document doc, string floorParameter)
+        {
+            var spans = new List<RouteSpan>();
+            foreach (var cable in new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_MechanicalEquipment)
+                .WhereElementIsNotElementType().OfType<FamilyInstance>())
+            {
+                try
+                {
+                    if (IsTransition(cable) || !(cable.Location is LocationCurve curve) || !curve.Curve.IsBound) continue;
+                    var points = curve.Curve.Tessellate();
+                    long level = LevelOf(cable, floorParameter);
+                    long id = RevitIds.IdOf(cable.Id);
+                    string cableComment = Comments(cable);
+                    for (int i = 1; i < points.Count; i++)
+                        spans.Add(new RouteSpan { A = points[i - 1], B = points[i], Level = level, ElementId = id, Comment = cableComment });
+                }
+                catch (InvalidOperationException)
+                {
+                    // Неподходящий параметр сторонней трассы не должен менять результат расчёта.
+                }
+                catch (Autodesk.Revit.Exceptions.ApplicationException)
+                {
+                    // Сторонняя геометрия может быть недоступна для диагностического чтения.
+                }
+            }
+            return spans;
+        }
+
+        private static void AddMarkerMismatch(TunnelPlan plan, ShaftPort a, ShaftPort b, double distance, string reason)
+        {
+            if (plan.Issues.Any(hint => hint.Kind == TunnelHintKind.NoPairOnAdjacentFloor &&
+                hint.MarkerIds.Contains(a.Id) && hint.MarkerIds.Contains(b.Id))) return;
+            plan.Issues.Add(new TunnelHint(TunnelHintKind.NoPairOnAdjacentFloor,
+                $"Переходы ID {a.Id}, {b.Id}: {reason}. Смещение {distance / FeetPerMillimeter:0.#} мм, " +
+                $"допуск {ShaftAlignment / FeetPerMillimeter:0.#} мм.", new[] { a.Id, b.Id }, levelId: a.Level,
+                measuredMm: distance / FeetPerMillimeter, toleranceMm: ShaftAlignment / FeetPerMillimeter));
+        }
+
+        internal static double LaneOffsetMm(ShaftPort port) => Plan(port.Projection, port.Point) / FeetPerMillimeter;
+
+        internal static double LaneDifferenceMm(ShaftPort first, ShaftPort second) =>
+            Plan(first.Projection - first.Point, second.Projection - second.Point) / FeetPerMillimeter;
+
+        internal static void ConnectShaftLanes(IReadOnlyList<(ShaftPort Lower, ShaftPort Upper)> pairs,
+            IReadOnlyDictionary<ShaftPort, List<ShaftPort>> lanes, IReadOnlyList<RouteSpan> spans, TunnelPlan plan)
+        {
+            var upperByLower = pairs.ToDictionary(pair => pair.Lower, pair => pair.Upper);
+            var hasLower = new HashSet<ShaftPort>(upperByLower.Values);
+            foreach (ShaftPort first in upperByLower.Keys.Where(marker => !hasLower.Contains(marker)))
+            {
+                var markers = new List<ShaftPort> { first };
+                while (upperByLower.TryGetValue(markers[markers.Count - 1], out var upper))
+                    markers.Add(upper);
+
+                plan.ShaftLanes.Add(markers.Select(marker => (MarkerId: marker.Id, LevelId: marker.Level, Marker: marker.Point, Lanes: lanes[marker])).ToList());
+                var ports = markers.SelectMany((marker, floor) => lanes[marker].Select(port => (Port: port, Floor: floor))).ToList();
+                var floorByPort = ports.ToDictionary(item => item.Port, item => item.Floor);
+
+                ShaftPort Nearest(ShaftPort from, int direction)
+                {
+                    int floor = floorByPort[from];
+                    XYZ offset = from.Projection - from.Point;
+                    var candidates = ports.Where(option => (option.Floor - floor) * direction > 0)
+                        .Select(option => (option.Port, option.Floor, Distance: Plan(offset, option.Port.Projection - option.Port.Point)))
+                        .Where(option => option.Distance <= LaneAlignment).ToList();
+                    if (candidates.Count == 0) return null;
+
+                    // Не считаем посторонний выход в шахту концом полосы, если дальше есть существенно более точное примыкание.
+                    double minimum = candidates.Min(option => option.Distance);
+                    int distanceToFloor = candidates.Where(option => option.Distance <= minimum + SamePort)
+                        .Min(option => Math.Abs(option.Floor - floor));
+                    int targetFloor = floor + direction * distanceToFloor;
+                    var closest = candidates.Where(option => option.Floor == targetFloor)
+                        .OrderBy(option => option.Distance).Take(2).ToList();
+                    bool ambiguous = closest.Count == 2 && closest[1].Distance <= closest[0].Distance + PortAmbiguity;
+                    plan.LaneChoices[(from, direction)] = new LaneChoice
+                    {
+                        First = closest[0].Port,
+                        Second = ambiguous ? closest[1].Port : null,
+                        Ambiguous = ambiguous,
+                    };
+                    if (ambiguous) return null;
+                    return closest[0].Port;
+                }
+
+                var previous = ports.ToDictionary(item => item.Port, item => Nearest(item.Port, -1));
+                var matched = new HashSet<ShaftPort>();
+                foreach (var item in ports)
+                {
+                    ShaftPort start = item.Port;
+                    ShaftPort end = Nearest(start, 1);
+                    if (end == null || previous[end] != start) continue;
+
+                    matched.Add(start);
+                    matched.Add(end);
+                    // У каждой полосы собственные транзитные узлы, даже если маркеры общие.
+                    for (int floor = item.Floor + 1; floor < floorByPort[end]; floor++)
+                    {
+                        ShaftPort marker = markers[floor];
+                        var transit = new ShaftPort { Id = marker.Id, Level = marker.Level, Point = marker.Point, Comment = marker.Comment };
+                        plan.Links.Add((start, transit));
+                        start = transit;
+                    }
+                    plan.Links.Add((start, end));
+                }
+
+                var unmatched = ports.Where(item => !matched.Contains(item.Port)).ToList();
+                var legacyRoutes = unmatched.Select(item => spans[item.Port.Span].ElementId).Distinct();
+                string legacyMessage = $"Шахта между переходами ID {first.Id}, {markers[markers.Count - 1].Id}: " +
+                    $"нет однозначного продолжения для трасс ID {string.Join(", ", legacyRoutes.Take(12))}.";
+                var reported = new HashSet<(ShaftPort, ShaftPort)>();
+                foreach (var item in unmatched)
+                {
+                    ShaftPort start = item.Port;
+                    XYZ offset = start.Projection - start.Point;
+                    var nearest = ports.Where(other => other.Floor != item.Floor)
+                        .Select(other => (other.Port, Distance: Plan(offset, other.Port.Projection - other.Port.Point)))
+                        .OrderBy(other => other.Distance).ThenBy(other => spans[other.Port.Span].ElementId).FirstOrDefault();
+                    if (nearest.Port != null &&
+                        (reported.Contains((nearest.Port, start)) || !reported.Add((start, nearest.Port)))) continue;
+                    long route = spans[start.Span].ElementId;
+                    long[] routes = nearest.Port == null ? new[] { route } : new[] { route, spans[nearest.Port.Span].ElementId };
+                    long[] markerIds = nearest.Port == null ? new[] { start.Id } : new[] { start.Id, nearest.Port.Id };
+                    string measured = nearest.Port == null ? "других подводов в шахте нет" :
+                        $"ближайшее смещение {nearest.Distance / FeetPerMillimeter:0.#} мм, допуск {LaneAlignment / FeetPerMillimeter:0.#} мм";
+                    plan.Issues.Add(new TunnelHint(TunnelHintKind.LaneOffsetExceeded,
+                        $"Переходы ID {string.Join(", ", markerIds)}, трассы ID {string.Join(", ", routes)}: " +
+                        $"нет однозначного продолжения, {measured}.", markerIds, routes, start.Level,
+                        nearest.Port == null ? (double?)null : nearest.Distance / FeetPerMillimeter, LaneAlignment / FeetPerMillimeter, legacyMessage));
+                    legacyMessage = null;
+                }
+            }
         }
 
         private static int? FloorNumber(Document doc, Level level)
@@ -405,8 +750,13 @@ namespace PluginForRevit2022.Core
             Node TransitionNode(ShaftPort port)
             {
                 if (transitions.TryGetValue(port, out var existing)) return existing;
-                var node = new Node { Point = port.Projection, Level = port.Level };
-                StopOnSegment(port.Span, port.Projection, node);
+                var node = new Node { Point = port.Point, Level = port.Level };
+                if (port.Span >= 0)
+                {
+                    var projection = new Node { Point = port.Projection, Level = port.Level };
+                    StopOnSegment(port.Span, port.Projection, projection);
+                    Link(node, projection, Plan(port.Point, port.Projection));
+                }
                 transitions.Add(port, node);
                 return node;
             }
@@ -430,8 +780,7 @@ namespace PluginForRevit2022.Core
                 for (int k = 1; k < ordered.Count; k++) Link(ordered[k - 1].node, ordered[k].node, (ordered[k].t - ordered[k - 1].t) * length);
             }
             foreach (var (lower, upper) in tunnels.Links)
-                Link(transitions[lower], transitions[upper], lower.Point.DistanceTo(upper.Point) +
-                    Plan(lower.Point, lower.Projection) + Plan(upper.Point, upper.Projection));
+                Link(transitions[lower], transitions[upper], lower.Point.DistanceTo(upper.Point));
 
             // Обход в глубину от прибора, без рекурсии; из узла сначала по более короткому ребру
             var order = new List<FamilyInstance>();
@@ -475,7 +824,7 @@ namespace PluginForRevit2022.Core
             if (diagnostics != null)
             {
                 diagnostics["transitionIds"] = tunnels.MarkerIds;
-                diagnostics["transitionIssues"] = tunnels.Issues;
+                diagnostics["transitionIssues"] = tunnels.LegacyIssues.ToList();
             }
             if (missed.Any(device => LevelOf(device, floorParameter) != start.Level))
                 problem = "нет подтверждённого межэтажного хода трассы. " + tunnels.Details;
@@ -509,11 +858,18 @@ namespace PluginForRevit2022.Core
             XYZ p = element.Location is LocationPoint lp ? lp.Point
                 : element.Location is LocationCurve lc ? (lc.Curve.GetEndPoint(0) + lc.Curve.GetEndPoint(1)) / 2 : null;
             if (p == null) return -1;
-            Level found = ConfiguredLevel(element, floorParameter, ProjectLevels(element.Document));
-            if (found == null && element.Location is LocationPoint)
-                found = DeviceMarkingOperations.InstanceLevel(element.Document, element);
-            found = found ?? LevelByZ(element.Document, p);
-            return found == null ? -1 : RevitIds.IdOf(found.Id);
+            // Правило журнала; если оно ничего не дало (у трассы нет ни этажа, ни основы), обход берёт уровень по высоте точки.
+            // Устройство до первой маркировки: его собственный «Уровень» важнее уровня основы (потолочное устройство на грани плиты верхнего этажа).
+            Level configured = ConfiguredLevel(element, floorParameter, ProjectLevels(element.Document));
+            if (configured == null && element.Location is LocationPoint)
+            {
+                Level own = DeviceMarkingOperations.InstanceLevel(element.Document, element);
+                if (own != null) return RevitIds.IdOf(own.Id);
+            }
+            long level = ElementLevels.GraphLevel(element, floorParameter, element.Location is LocationPoint);
+            if (level != -1) return level;
+            Level byHeight = LevelByZ(element.Document, p);
+            return byHeight == null ? -1 : RevitIds.IdOf(byHeight.Id);
         }
 
         /// <summary>Сбросить кэш уровней (уровни могли добавить или удалить между вызовами).</summary>

@@ -47,12 +47,17 @@ namespace PluginForRevit2022
 
         private readonly Document _doc;
         private readonly ComboBox _profiles = new ComboBox { MinWidth = 260, Margin = new Thickness(8, 0, 0, 0) };
+        private readonly TextBlock _profileStatus = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+        private readonly Button _moreProfiles;
+        private readonly Label _profileLabel;
+        private readonly TextBlock _saved = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
         private readonly DataGrid _table = FamilyTable();
         private readonly TextBox _apsPercent = Number();
         private readonly TextBox _securityPercent = Number();
         private readonly TextBox _souyePercent = Number();
         private readonly TextBox _lineReserve = Number();
         private readonly ComboBox _floorParameter = new ComboBox { MinWidth = 160, IsEditable = true, Margin = new Thickness(6, 0, 0, 0) };
+        private Dictionary<string, string> _floorOptions;
         private readonly ComboBox _souyeBuildingMode = new ComboBox
         {
             ItemsSource = new[] { "Разные корпуса", "Функциональные зоны" },
@@ -85,11 +90,14 @@ namespace PluginForRevit2022
             _table.Columns.Add(new DataGridTextColumn { Header = "БЦО", Binding = new System.Windows.Data.Binding("Bco") { UpdateSourceTrigger = System.Windows.Data.UpdateSourceTrigger.PropertyChanged }, Width = 120 });
 
             var bar = new WrapPanel(); // узкое окно — кнопки переносятся, а не обрезаются
-            bar.Children.Add(UI.AerBimAppearance.Label("Профиль", _profiles));
+            _profileLabel = UI.AerBimAppearance.Label("Профиль", _profiles);
+            bar.Children.Add(_profileLabel);
             bar.Children.Add(_profiles);
+            bar.Children.Add(_profileStatus);
             var profileMenu = new ContextMenu();
             foreach (var (title, action) in new (string Title, Action Action)[]
             {
+                ("Сохранить правила в модель…", PublishProject),
                 ("Добавить профиль…", NewProfile),
                 ("Открыть файл профиля…", OpenProfile),
                 ("Удалить профиль из списка…", DeleteProfile),
@@ -99,10 +107,10 @@ namespace PluginForRevit2022
                 item.Click += (sender, args) => Guarded(action);
                 profileMenu.Items.Add(item);
             }
-            var moreProfiles = Tool("Профили…", "Добавить, открыть или удалить профиль", () => profileMenu.IsOpen = true);
-            profileMenu.PlacementTarget = moreProfiles;
+            _moreProfiles = Tool("Профили…", "Настроить локальные профили или сохранить общие правила в модель", () => profileMenu.IsOpen = true);
+            profileMenu.PlacementTarget = _moreProfiles;
             profileMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-            bar.Children.Add(moreProfiles);
+            bar.Children.Add(_moreProfiles);
             bar.Children.Add(Tool("Обновить список", "Перечитать семейства проекта (например, после загрузки нового семейства)", Refresh));
             bar.Children.Add(Tool("Маркировка ЗКПС", "Выбрать семейства АПС для заполнения ARBM_ЗКПС", EditZkps));
             _profiles.SelectionChanged += (s, e) => SwitchProfile();
@@ -127,12 +135,13 @@ namespace PluginForRevit2022
 
             var floor = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
             floor.Children.Add(UI.AerBimAppearance.Label("Параметр этажа", _floorParameter));
-            _floorParameter.ToolTip = "Список — параметры проекта, в имени которых есть «этаж». Можно вписать имя вручную.";
+            _floorParameter.ToolTip = "Выберите общий параметр этажа или введите его GUID.";
             floor.Children.Add(_floorParameter);
 
 
             var top = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
             top.Children.Add(bar);
+            top.Children.Add(_saved);
 
             var souyeMode = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
             souyeMode.Children.Add(UI.AerBimAppearance.Label("Использование корпуса в СОУЭ", _souyeBuildingMode));
@@ -304,15 +313,21 @@ namespace PluginForRevit2022
         private void Reload()
         {
             _reloading = true;
-            _profiles.ItemsSource = MarkingSettings.Profiles().Select(p => p.Name).ToList();
-            _profiles.SelectedItem = MarkingSettings.Current().Name;
+            bool shared = MarkingSettings.HasProjectProfile;
+            _profiles.Visibility = _profileLabel.Visibility = _moreProfiles.Visibility = shared ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
+            _profileStatus.Visibility = shared ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
+            _profileStatus.Text = shared ? MarkingSettings.ProfileTitle : "";
+            _profiles.ItemsSource = shared ? null : MarkingSettings.Profiles().Select(p => p.Name).ToList();
+            if (!shared) _profiles.SelectedItem = MarkingSettings.Current().Name;
             JournalSettings journal = MarkingSettings.ReadAccount().Journal;
             _apsPercent.Text = Text(journal.ApsPercent);
             _securityPercent.Text = Text(journal.SecurityPercent);
             _souyePercent.Text = Text(journal.SouyePercent);
             _lineReserve.Text = Text(journal.LineReserveM);
-            _floorParameter.ItemsSource = MarkingSettings.FloorParameters(_doc);
-            _floorParameter.Text = string.IsNullOrWhiteSpace(journal.FloorParameter) ? MarkingSettings.DefaultFloorParameter : journal.FloorParameter;
+            _floorOptions = MarkingSettings.FloorParameters(_doc);
+            _floorParameter.ItemsSource = _floorOptions.Keys.OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase).ToList();
+            string savedFloor = string.IsNullOrWhiteSpace(journal.FloorParameter) ? MarkingSettings.DefaultFloorParameter : journal.FloorParameter;
+            _floorParameter.Text = _floorOptions.FirstOrDefault(option => string.Equals(option.Value, savedFloor, StringComparison.OrdinalIgnoreCase)).Key ?? savedFloor;
             _souyeBuildingMode.SelectedIndex = journal.SouyeFunctionalZones ? 1 : 0;
             _rows = MarkingSettings.ForDocument(_doc);
             _table.ItemsSource = _rows;
@@ -326,30 +341,53 @@ namespace PluginForRevit2022
         /// <summary>Перечитать семейства проекта, не теряя правок в таблице.</summary>
         private void Refresh()
         {
-            Store();
-            Reload();
+            _table.CommitEdit(DataGridEditingUnit.Row, true);
+            var existing = _rows.ToDictionary(row => row.Name, StringComparer.CurrentCultureIgnoreCase);
+            List<FamilySetting> loaded = MarkingSettings.ForDocument(_doc);
+            var names = new HashSet<string>(loaded.Select(row => row.Name), StringComparer.CurrentCultureIgnoreCase);
+            _rows = loaded.Select(row => existing.TryGetValue(row.Name, out FamilySetting current) ? current : row)
+                .Concat(_rows.Where(row => !names.Contains(row.Name))).ToList();
+            _table.ItemsSource = _rows;
         }
 
-        private void Store()
+        private JournalSettings JournalValues()
         {
             _invalidReserve = null;
             _table.CommitEdit(DataGridEditingUnit.Row, true);
-            MarkingSettings.Save(_rows, new JournalSettings
+            return new JournalSettings
             {
                 ApsPercent = Read(_apsPercent),
                 SecurityPercent = Read(_securityPercent),
                 SouyePercent = Read(_souyePercent),
                 LineReserveM = Read(_lineReserve),
-                FloorParameter = string.IsNullOrWhiteSpace(_floorParameter.Text) ? MarkingSettings.DefaultFloorParameter : _floorParameter.Text.Trim(),
+                FloorParameter = _floorOptions.TryGetValue(_floorParameter.Text.Trim(), out string floor) ? floor : _floorParameter.Text.Trim(),
                 SouyeFunctionalZones = _souyeBuildingMode.SelectedIndex == 1,
-            });
+                PartialSouyeJournal = MarkingSettings.CurrentJournal().PartialSouyeJournal,
+            };
         }
+
+        private void Store() => MarkingSettings.Save(_rows, JournalValues());
 
         private void SaveProfile()
         {
             Store();
-            MessageBox.Show(this, $"Профиль «{MarkingSettings.Current().Name}» сохранён.", Title, MessageBoxButton.OK, MessageBoxImage.Information);
+            if (MarkingSettings.HasProjectProfile)
+                _profileStatus.Text = MarkingSettings.ProfileTitle;
+            _saved.Text = MarkingSettings.HasProjectProfile && _doc.IsWorkshared
+                ? "Настройки записаны в модель. Коллеги получат их после синхронизации."
+                : "Настройки сохранены.";
         }
+
+        private void PublishProject()
+        {
+            JournalSettings journal = JournalValues();
+            if (MessageBox.Show(this, "Сделать эти правила общими для открытой модели?", Title,
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            MarkingSettings.PublishProject(_rows, journal);
+            Reload();
+            _saved.Text = _doc.IsWorkshared ? "Общий профиль создан. Коллеги получат его после синхронизации." : "Общий профиль создан.";
+        }
+
 
         private void SwitchProfile()
         {

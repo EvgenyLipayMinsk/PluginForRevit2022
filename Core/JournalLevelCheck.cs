@@ -17,6 +17,7 @@ namespace PluginForRevit2022.Core
     {
         public static Dictionary<string, object> Run(Document doc, double attachMm)
         {
+            CableWalk.ResetLevels();
             double attach = (attachMm <= 0 ? 600 : attachMm) / 304.8;
             CableWalk.ResetLevels();
             string floorParameter = MarkingSettings.CurrentFloorParameter();
@@ -28,14 +29,14 @@ namespace PluginForRevit2022.Core
                          .WhereElementIsNotElementType().OfType<FamilyInstance>()
                          .Where(c => c.Location is LocationCurve && c.Symbol.FamilyName != "ARBM_Межэтажный переход"))
             {
-                string line = LineOf(cable);
+                string line = LineGrouping.KeyOf(cable);
                 if (line == null) continue;
                 if (!cablesByLine.TryGetValue(line, out var list)) cablesByLine[line] = list = new List<FamilyInstance>();
                 list.Add(cable);
             }
 
             var devicesByLine = new FilteredElementCollector(doc)
-                .WherePasses(new ElementMulticategoryFilter(new List<BuiltInCategory> { BuiltInCategory.OST_FireAlarmDevices, BuiltInCategory.OST_DataDevices }))
+                .WherePasses(new ElementMulticategoryFilter(DeviceCategories.Aps.Reverse().ToList()))
                 .WhereElementIsNotElementType().OfType<FamilyInstance>()
                 .Where(d => d.Location is LocationPoint && int.TryParse(Read(d, DeviceMarkingOperations.ParamController), out _) && int.TryParse(Read(d, DeviceMarkingOperations.ParamLine), out _))
                 .GroupBy(d => $"{int.Parse(Read(d, DeviceMarkingOperations.ParamController))}.{int.Parse(Read(d, DeviceMarkingOperations.ParamLine))}")
@@ -43,7 +44,7 @@ namespace PluginForRevit2022.Core
 
             var lines = new List<Dictionary<string, object>>();
             int totalProblems = 0;
-            foreach (string line in cablesByLine.Keys.Union(devicesByLine.Keys).OrderBy(k => int.Parse(k.Split('.')[0])).ThenBy(k => int.Parse(k.Split('.')[1])))
+            foreach (string line in LineGrouping.Order(cablesByLine.Keys.Union(devicesByLine.Keys)))
             {
                 List<FamilyInstance> cables = cablesByLine.TryGetValue(line, out var c) ? c : new List<FamilyInstance>();
                 List<FamilyInstance> devices = devicesByLine.TryGetValue(line, out var d) ? d : new List<FamilyInstance>();
@@ -113,46 +114,12 @@ namespace PluginForRevit2022.Core
             };
         }
 
-        /// <summary>Как журнал: параметр этажа (цифра) → уровень с этим номером или по высоте; основа-уровень, уровень основы, «Уровень», иначе −1.</summary>
-        private static long CableLevel(FamilyInstance cable, string floorParameter)
-        {
-            Level configured = CableWalk.ConfiguredLevel(cable, floorParameter, CableWalk.ProjectLevels(cable.Document));
-            if (configured != null) return RevitIds.IdOf(configured.Id);
-            if (int.TryParse(Read(cable, floorParameter), out _))
-            {
-                XYZ point = cable.Location is LocationPoint lp ? lp.Point
-                    : cable.Location is LocationCurve lc ? (lc.Curve.GetEndPoint(0) + lc.Curve.GetEndPoint(1)) / 2 : null;
-                Level byHeight = point == null ? null : CableWalk.LevelByZ(cable.Document, point);
-                if (byHeight != null) return RevitIds.IdOf(byHeight.Id);
-            }
-            Element host = cable.Host;
-            if (host is Level level) return RevitIds.IdOf(level.Id);
-            if (host != null && host.LevelId != ElementId.InvalidElementId) return RevitIds.IdOf(host.LevelId);
-            if (cable.LevelId != ElementId.InvalidElementId) return RevitIds.IdOf(cable.LevelId);
-            return -1;
-        }
+        /// <summary>Уровень трассы для графа — общее правило <see cref="ElementLevels"/>.</summary>
+        private static long CableLevel(FamilyInstance cable, string floorParameter) => ElementLevels.GraphLevel(cable, floorParameter, false);
 
-        /// <summary>Как журнал: параметр этажа как имя уровня, основа, «Уровень спецификации», ближайший по Elevation.</summary>
-        private static long DeviceLevel(Document doc, FamilyInstance device, List<Level> levels, string floorParameter)
-        {
-
-            long host = CableLevel(device, floorParameter);
-            if (host != -1) return host;
-            ElementId schedule = device.get_Parameter(BuiltInParameter.INSTANCE_SCHEDULE_ONLY_LEVEL_PARAM)?.AsElementId();
-            if (schedule != null && schedule != ElementId.InvalidElementId) return RevitIds.IdOf(schedule);
-            double z = ((LocationPoint)device.Location).Point.Z;
-            Level nearest = levels.OrderBy(l => Math.Abs(l.Elevation - z)).FirstOrDefault();
-            return nearest == null ? -1 : RevitIds.IdOf(nearest.Id);
-        }
-
-        private static string LineOf(Element element)
-        {
-            string value = DeviceMarkingOperations.ReadGrouping(element);
-            if (string.IsNullOrWhiteSpace(value)) return null;
-            string[] parts = value.Split('.');
-            if (parts.Length < 3) return null;
-            return int.TryParse(parts[parts.Length - 2].Trim(), out int c) && int.TryParse(parts[parts.Length - 1].Trim(), out int l) ? $"{c}.{l}" : null;
-        }
+        /// <summary>Уровень устройства для графа — общее правило <see cref="ElementLevels"/>.</summary>
+        private static long DeviceLevel(Document doc, FamilyInstance device, List<Level> levels, string floorParameter) =>
+            ElementLevels.GraphLevel(device, floorParameter, true);
 
         private static double DistanceToCurvePlan(XYZ p, Curve curve)
         {

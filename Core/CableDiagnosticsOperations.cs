@@ -33,15 +33,34 @@ namespace PluginForRevit2022.Core
                     var controllers = Controllers(allInstances, group.Key.Split('|'), list[0]);
                     if (controllers.Count != 1) issues.Add(new { kind = "controller_not_unique", ids = controllers.Select(e => RevitIds.IdOf(e.Id)).ToList() });
                 }
-                var numbered = list.Select(d => new { device = d, value = Text(d, DeviceMarkingOperations.ParamMark) })
-                    .Select(x => new { x.device, number = int.TryParse(x.value, out int n) ? n : 0 }).ToList();
-                foreach (var d in numbered.Where(x => x.number <= 0)) issues.Add(new { kind = "invalid_number", ids = new[] { RevitIds.IdOf(d.device.Id) } });
-                foreach (var repeated in numbered.Where(x => x.number > 0).GroupBy(x => x.number).Where(g => g.Count() > 1))
-                    issues.Add(new { kind = "duplicate_number", number = repeated.Key, ids = repeated.Select(x => RevitIds.IdOf(x.device.Id)).ToList() });
-                var numbers = numbered.Where(x => x.number > 0).Select(x => x.number).Distinct().OrderBy(x => x).ToList();
-                long missing = numbers.Count == 0 ? 0 : (long)numbers.Last() - numbers.Count;
-                if (missing > 0 && !connectionOrders.ContainsKey(group.Key)) issues.Add(new { kind = "numbering_gaps", count = missing });
-                if (list.Count > DeviceMarkingOperations.LineCapacity) issues.Add(new { kind = "capacity", count = list.Count, capacity = DeviceMarkingOperations.LineCapacity });
+                bool aps = group.Key.StartsWith("aps|", StringComparison.Ordinal);
+                var numbered = new List<(FamilyInstance Device, ApsAddressBlock Block)>();
+                foreach (FamilyInstance device in list)
+                {
+                    if (aps)
+                    {
+                        if (ApsAddressBlock.TryRead(device, out ApsAddressBlock block, out string error))
+                            numbered.Add((device, block));
+                        else
+                            issues.Add(new { kind = "invalid_address_range", ids = new[] { RevitIds.IdOf(device.Id) }, message = error });
+                    }
+                    else if (int.TryParse(Text(device, DeviceMarkingOperations.ParamMark), out int number) && number > 0)
+                    {
+                        numbered.Add((device, new ApsAddressBlock(number, 1)));
+                    }
+                    else
+                    {
+                        issues.Add(new { kind = "invalid_number", ids = new[] { RevitIds.IdOf(device.Id) } });
+                    }
+                }
+                foreach (var repeated in numbered.GroupBy(item => item.Block.Start).Where(g => g.Count() > 1))
+                    issues.Add(new { kind = "duplicate_number", number = repeated.Key, ids = repeated.Select(item => RevitIds.IdOf(item.Device.Id)).ToList() });
+                var blocks = numbered.Select(item => item.Block);
+                var totals = ApsAddressBlock.Summarize(blocks);
+                if (totals.Missing > 0 && !connectionOrders.ContainsKey(group.Key)) issues.Add(new { kind = "numbering_gaps", count = totals.Missing });
+                if (aps && totals.Repeated > 0) issues.Add(new { kind = "overlapping_address_ranges", count = totals.Repeated });
+                if (totals.Used > DeviceMarkingOperations.LineCapacity || aps && totals.Last > DeviceMarkingOperations.LineCapacity)
+                    issues.Add(new { kind = "capacity", count = totals.Used, last = totals.Last, capacity = DeviceMarkingOperations.LineCapacity });
                 var noComments = list.Where(d => string.IsNullOrWhiteSpace(DeviceMarkingOperations.CommentOf(d))).Select(d => RevitIds.IdOf(d.Id)).ToList();
                 if (noComments.Count > 0) issues.Add(new { kind = "empty_comments", ids = noComments });
                 rows.Add(new Dictionary<string, object> { ["line"] = group.Key, ["devices"] = list.Count, ["ok"] = issues.Count == 0,
@@ -84,7 +103,7 @@ namespace PluginForRevit2022.Core
                 if (key[0] == "aps")
                 {
                     routes = cables.Where(c => DeviceMarkingOperations.IsLineRoute(c, key[2], key[3]) &&
-                        DeviceMarkingOperations.HasComment(c, devices[0].get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString() ?? "") &&
+                        PluginForRevit2022.Core.CommentsKey.Matches(c, PluginForRevit2022.Core.CommentsKey.Of(devices[0])) &&
                         (Text(c, DeviceMarkingOperations.ParamBuilding).Length == 0 || Text(c, DeviceMarkingOperations.ParamBuilding) == key[1])).ToList();
                     if (controller == null)
                     {

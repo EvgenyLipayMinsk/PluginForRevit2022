@@ -178,7 +178,7 @@ namespace PluginForRevit2022.Core
                     ElementId familyId = (element as FamilySymbol)?.Family?.Id ?? ElementId.InvalidElementId; // уходит вместе с последним типом
                     using (var sub = new SubTransaction(doc))
                     {
-                        sub.Start();
+                        RevitTransactions.Start(sub);
                         try
                         {
                             ICollection<ElementId> removed = doc.Delete(id);
@@ -191,7 +191,7 @@ namespace PluginForRevit2022.Core
                                 skipped.Add($"{label}: вместе с ним удалились бы ещё элементы ({others}) — тип используется");
                                 continue;
                             }
-                            sub.Commit();
+                            RevitTransactions.CommitOrThrow(sub);
                             deleted.Add(new Dictionary<string, object> { ["kind"] = kind, ["id"] = RevitIds.IdOf(id), ["name"] = label });
                         }
                         catch (Exception ex)

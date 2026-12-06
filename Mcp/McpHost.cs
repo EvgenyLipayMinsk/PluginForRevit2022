@@ -40,7 +40,7 @@ namespace PluginForRevit2022.Mcp
             }
 
             var service = new McpSocketService(Port);
-            service.CommandReceived += OnCommandReceived;
+            service.CommandReceived += (request, generation) => OnCommandReceived(service, request, generation);
             service.Start(); // при занятом порте бросит InvalidOperationException
             _service = service;
             UpdateButton();
@@ -53,8 +53,8 @@ namespace PluginForRevit2022.Mcp
                 return;
             }
 
-            _service.CommandReceived -= OnCommandReceived;
             _service.Stop();
+            _queue.Clear();
             _service = null;
             UpdateButton();
         }
@@ -85,13 +85,12 @@ namespace PluginForRevit2022.Mcp
                 : $"MCP включён, порт {Port}.\nОжидаю подключения MCP-сервера.";
         }
 
-        private static void OnCommandReceived(McpRequest request)
+        private static void OnCommandReceived(McpSocketService service, McpRequest request, long generation)
         {
-            McpSocketService service = _service;
-            _queue.Enqueue(uiApp =>
+            _queue.Enqueue(request, () => service.IsCurrent(generation), uiApp =>
             {
                 McpResponse response = McpCommandExecutor.Execute(uiApp, request);
-                _ = service?.SendAsync(response);
+                _ = service.SendAsync(generation, response);
             });
         }
 

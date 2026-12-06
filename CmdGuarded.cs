@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ARBM.CableJournalExporter.Commands;
@@ -25,7 +25,8 @@ namespace PluginForRevit2022
                 ViewSession.Ui = commandData.Application.ActiveUIDocument; // команды на нескольких видах открывают их по очереди
                 try
                 {
-                    result = new TCommand().Execute(commandData, ref message, elements);
+                    using (MarkingSettings.ModelScope(commandData.Application.ActiveUIDocument?.Document))
+                        result = new TCommand().Execute(commandData, ref message, elements);
                 }
                 finally
                 {
@@ -61,18 +62,22 @@ namespace PluginForRevit2022
             if (dialog.WasVerificationChecked()) Hide(window);
         }
 
-        /// <summary>Подтверждение действия; скрытое окно считается ответом «Да».</summary>
-        public static bool Confirm(string window, string title, string text)
+        /// <summary>Скрыть можно только подтверждение без предупреждений.</summary>
+        public static bool Confirm(string window, string title, string text, bool hasWarnings = false)
         {
-            if (IsHidden(window)) return true;
+            if (!hasWarnings && IsHidden(window))
+            {
+                PluginLog.Info("confirmation.auto", window);
+                return true;
+            }
             var dialog = new TaskDialog(title)
             {
                 MainContent = text,
                 CommonButtons = TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No,
-                VerificationText = CheckText,
             };
+            if (!hasWarnings) dialog.VerificationText = CheckText;
             if (dialog.Show() != TaskDialogResult.Yes) return false;
-            if (dialog.WasVerificationChecked()) Hide(window);
+            if (!hasWarnings && dialog.WasVerificationChecked()) Hide(window);
             return true;
         }
     }
@@ -98,6 +103,7 @@ namespace PluginForRevit2022
 
 
             bool canFix = issues.Any(i => i.CanFix);
+            bool addressCountConflict = issues.Any(i => i.Guid == PluginParameterCheck.AddressCountGuid && !i.CanFix);
             var dialog = new TaskDialog("Проверка параметров проекта")
             {
                 MainInstruction = "Для выбранной системы не настроены параметры маркировки",
@@ -108,13 +114,16 @@ namespace PluginForRevit2022
             {
                 dialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "Добавить параметры и категории", "Загрузить недостающее из ФОП плагина и продолжить");
             }
-            dialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, "Продолжить без изменений", "Команда может работать неполно");
-            dialog.DefaultButton = TaskDialogResult.CommandLink2;
+            if (!addressCountConflict)
+            {
+                dialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, "Продолжить без изменений", "Команда может работать неполно");
+                dialog.DefaultButton = TaskDialogResult.CommandLink2;
+            }
 
             TaskDialogResult answer = dialog.Show();
             if (answer == TaskDialogResult.CommandLink2)
             {
-                return true;
+                return !addressCountConflict;
             }
             if (answer != TaskDialogResult.CommandLink1)
             {
@@ -129,7 +138,7 @@ namespace PluginForRevit2022
                 {
                     TaskDialog.Show("Проверка параметров проекта", "Исправлено не всё:\n\n" + PluginParameterCheck.Report(left));
                 }
-                return true;
+                return !left.Any(i => i.Guid == PluginParameterCheck.AddressCountGuid);
             }
             catch (Exception ex)
             {
@@ -140,20 +149,9 @@ namespace PluginForRevit2022
 
         private static Dictionary<string, BuiltInCategory[]> MarkingBindings(MarkDevicesRequest request)
         {
-            const BuiltInCategory controller = BuiltInCategory.OST_ElectricalEquipment;
-            BuiltInCategory[] devices;
-            switch (request.System)
-            {
-                case "aps":
-                    devices = new[] { BuiltInCategory.OST_DataDevices, BuiltInCategory.OST_FireAlarmDevices };
-                    break;
-                case "souye":
-                    devices = new[] { BuiltInCategory.OST_NurseCallDevices };
-                    break;
-                default:
-                    devices = new[] { BuiltInCategory.OST_DataDevices };
-                    break;
-            }
+            const BuiltInCategory controller = DeviceCategories.Controller;
+            string system = request.System == "aps" || request.System == "souye" ? request.System : "security";
+            BuiltInCategory[] devices = DeviceCategories.For(system).ToArray();
             BuiltInCategory[] devicesAndController = devices.Append(controller).ToArray();
             var required = new Dictionary<string, BuiltInCategory[]>
             {
@@ -161,6 +159,7 @@ namespace PluginForRevit2022
                 [DeviceMarkingOperations.ParamBco] = devices,
                 [DeviceMarkingOperations.ParamMark] = devices,
             };
+            if (request.System == "aps") required[PluginParameterCheck.AddressCountName] = devices;
             if (PluginParameterCheck.IsStandardFloor(MarkingSettings.CurrentFloorParameter()))
                 required[MarkingSettings.DefaultFloorParameter] = request.Order == "route"
                     ? devicesAndController.Append(BuiltInCategory.OST_MechanicalEquipment).ToArray()

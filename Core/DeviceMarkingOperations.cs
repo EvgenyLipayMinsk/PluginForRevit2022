@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using ARBM.CableJournalExporter.Services;
@@ -26,6 +27,7 @@ namespace PluginForRevit2022.Core
         /// <summary>СОУЭ: eom или adsk (какой параметр этажа заполнять).</summary>
         public string ParameterStandard { get; set; }
         public int StartNumber { get; set; } = 1;
+        public bool RenumberSuffix { get; set; }
         /// <summary>Шаг рядов для порядка snake, мм.</summary>
         public double RowMm { get; set; } = 3000;
         /// <summary>manual — порядок списка; route — по трассам журнала от прибора; snake — змейкой по плану.</summary>
@@ -46,18 +48,21 @@ namespace PluginForRevit2022.Core
         internal const string ParamBco = "ARBM_ПСБ_БЦО";
         internal const string ParamLine = "ARBM_Номер линии";
         internal const string ParamAddress = "ARBM_ПСБ_Адрес устройства";
-        internal const string ParamMark = "ARBM_SP_ElementMark";
+        internal const string ParamMark = ApsAddressBlock.MarkParameterName;
         internal const string ParamProductName = "ARBM_ПС_Имя изделия";
         internal const string ParamGrouping = "Группирование";
 
         internal const int LineCapacity = 250;
+        internal const int MaxApsLine = 2;
+
+        internal static bool IsApsLineNumber(int number) => number >= 1 && number <= MaxApsLine;
 
         /// <summary>«Комментарии» элемента без пробелов по краям.</summary>
-        public static string CommentOf(Element e) => e.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString()?.Trim() ?? "";
+        public static string CommentOf(Element e) => PluginForRevit2022.Core.CommentsKey.Of(e);
 
         /// <summary>«Комментарии» элемента равны заданному (без учёта регистра и пробелов по краям).</summary>
         public static bool HasComment(Element e, string comment) =>
-            string.Equals(e.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString()?.Trim(), (comment ?? "").Trim(), StringComparison.OrdinalIgnoreCase);
+            PluginForRevit2022.Core.CommentsKey.Matches(e, comment);
 
 
         public static Dictionary<string, object> Mark(Document doc, MarkDevicesRequest request)
@@ -72,7 +77,12 @@ namespace PluginForRevit2022.Core
             request.FunctionalZones = system == "souye" && MarkingSettings.CurrentJournal().SouyeFunctionalZones;
             if (system == "aps") Require(request.Building, "building (ARBM_Корпус)");
             RequireNumber(request.Controller, "controller");
-            RequireNumber(request.Line, "line");
+            if (system == "aps")
+            {
+                if (!int.TryParse(request.Line.Trim(), out int apsLine) || !IsApsLineNumber(apsLine))
+                    throw new ArgumentException($"АПС: номер линии должен быть целым числом от 1 до {MaxApsLine}.");
+            }
+            else RequireNumber(request.Line, "line");
             if (system == "aps" && !ApsElementParser.IsValidBuildingCode(request.Building.Trim()))
             {
                 throw new ArgumentException($"Корпус «{request.Building.Trim()}»: используйте латинские буквы, цифры и при необходимости уточнение в скобках (например M2 или UO(OW)).");
@@ -174,89 +184,115 @@ namespace PluginForRevit2022.Core
             var changes = new List<Dictionary<string, object>>();
             var failures = new List<string>();
             var result = new Dictionary<string, object>();
-            // Обход читает модель. В транзакции остаются только запись параметров и её пробный откат.
             devices = ResolveOrder(doc, request, devices, order, floorParam, warnings);
-            using (var transaction = new Transaction(doc, "AerBIM: маркировка устройств"))
+            var edits = new List<ParameterEdit>();
+            var rackLinks = new Dictionary<FamilyInstance, string>();
+            var blocks = ApsAddressBlock.Pack(request.StartNumber, devices.Select(device => system == "aps" ? ApsAddressBlock.Count(device) : 1));
+            var selected = new HashSet<ElementId>(devices.Select(device => device.Id));
+            var existing = system == "aps"
+                ? DeviceLineOperations.DevicesOf(doc, targetKey).Where(device => !selected.Contains(device.Id))
+                    .Select(device => (Device: device, Block: ApsAddressBlock.Read(device)))
+                    .OrderBy(item => item.Block.Start).ToList()
+                : new List<(FamilyInstance Device, ApsAddressBlock Block)>();
+            if (existing.Any(item => item.Block.Start < 1 || item.Block.End > int.MaxValue) ||
+                existing.Zip(existing.Skip(1), (left, right) => left.Block.End >= right.Block.Start).Any(overlap => overlap))
+                throw new InvalidOperationException("На линии уже есть отсутствующие, некорректные или пересекающиеся адреса. Проверьте её в «Диспетчере линий».");
+
+            int conflict = blocks.Count == 0 ? -1 : ApsAddressBlock.FirstConflict(existing.Select(item => item.Block).ToList(),
+                blocks[0].Start, blocks[blocks.Count - 1].End);
+            bool requiresRenumber = conflict >= 0;
+            var suffix = requiresRenumber
+                ? ApsAddressBlock.Pack(blocks[blocks.Count - 1].End + 1, existing.Skip(conflict).Select(item => item.Block.Width))
+                : new List<ApsAddressBlock>();
+            int shifted = 0;
+            if (requiresRenumber)
             {
-                transaction.Start();
-
-                int number = request.StartNumber;
-                foreach (FamilyInstance device in devices)
+                warnings.Add($"Диапазон {blocks[0].Start}..{blocks[blocks.Count - 1].End} пересекает занятые адреса устройства ID {existing[conflict].Device.Id} " +
+                    $"({existing[conflict].Block.Display}). При перемаркировке адреса устройств с начала пересечения будут сдвинуты.");
+                if (!request.DryRun && !request.RenumberSuffix)
+                    failures.Add("Маркировка остановлена. Для перенумерации после пересечения требуется подтверждение.");
+                for (int i = conflict; i < existing.Count; i++)
                 {
-                    string floor = FloorOf(doc, device, request.Floor);
-                    string bco = settings.BcoOf(device.Symbol.FamilyName) ?? request.Bco?.Trim();
-                    if (string.IsNullOrWhiteSpace(bco))
-                    {
-                        failures.Add($"id {RevitIds.IdOf(device.Id)}: для семейства «{device.Symbol.FamilyName}» не задано БЦО");
-                        bco = "";
-                    }
-                    var values = ValuesFor(system, request, number.ToString(), bco);
-                    if (floor == null)
-                    {
-                        failures.Add($"id {RevitIds.IdOf(device.Id)}: не удалось определить номер этажа. Проверьте «Уровень» и «Уровень спецификации». Для уровня без номера задайте этаж в окне «Этажи уровней без номера…».");
-                    }
-                    else
-                    {
-                        values[floorParam] = floor;
-                    }
-
-                    foreach (KeyValuePair<string, string> pair in values)
-                    {
-                        string error = RevitText.TrySet(device, pair.Key, pair.Value);
-                        if (error != null) failures.Add($"id {RevitIds.IdOf(device.Id)}, {pair.Key}: {error}");
-                    }
-                    ClearForeign(device, system, failures);
-                    if (SouyeLineIdentity.IsDevice(device))
-                        SouyeLineIdentity.LinkRack(device, request.FunctionalZones ? controller.UniqueId : null);
-                    // Пустое значение не затирает существующие «Комментарии» устройств.
-                    if (!string.IsNullOrWhiteSpace(request.Comments))
-                    {
-                        string commentsError = RevitText.TrySet(device.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS), "Комментарии", request.Comments);
-                        if (commentsError != null) failures.Add($"id {RevitIds.IdOf(device.Id)}, Комментарии: {commentsError}");
-                    }
-
-                    changes.Add(new Dictionary<string, object>
-                    {
-                        ["number"] = number,
-                        ["id"] = RevitIds.IdOf(device.Id),
-                        ["name"] = device.Name,
-                        ["floor"] = floor,
-                        ["bco"] = bco,
-                    });
-                    number++;
-                }
-
-                List<Dictionary<string, object>> controllerChanges = controller == null
-                    ? new List<Dictionary<string, object>>()
-                    : FillController(doc, controller, system, request, floorParam, failures, warnings);
-                result["controller"] = controller == null ? null : new Dictionary<string, object>
-                {
-                    ["id"] = RevitIds.IdOf(controller.Id),
-                    ["name"] = controller.Name,
-                    ["changes"] = controllerChanges,
-                };
-
-                // Всё или ничего: частично размеченный шлейф журнал не примет.
-                if (request.DryRun || failures.Count > 0)
-                {
-                    transaction.RollBack();
-                }
-                else if (transaction.Commit() != TransactionStatus.Committed)
-                {
-                    throw new InvalidOperationException("Revit не применил маркировку.");
+                    var item = existing[i];
+                    int planned = suffix[i - conflict].Start;
+                    if (item.Block.Start == planned) continue;
+                    StageParameter(edits, failures, item.Device.Id, RevitText.FindParameter(item.Device, ParamMark), ParamMark, suffix[i - conflict].Display);
+                    shifted++;
                 }
             }
 
-            int others = OtherDevicesOnLine(doc, system, request, devices, sameSouyeLine);
-            if (others > 0)
+            for (int index = 0; index < devices.Count; index++)
             {
+                FamilyInstance device = devices[index];
+                var block = blocks[index];
+                int number = block.Start;
+                long id = RevitIds.IdOf(device.Id);
+                string floor = FloorOf(doc, device, request.Floor);
+                string bco = settings.BcoOf(device.Symbol.FamilyName) ?? request.Bco?.Trim();
+                var values = ValuesFor(system, request, block.Display, bco);
+                if (floor == null)
+                    failures.Add($"id {id}: не удалось определить номер этажа. Проверьте «Уровень» и «Уровень спецификации». Для уровня без номера задайте этаж в окне «Этажи уровней без номера…».");
+                else
+                    values[floorParam] = floor;
+
+                foreach (KeyValuePair<string, string> pair in values)
+                    StageParameter(edits, failures, device.Id, RevitText.FindParameter(device, pair.Key), pair.Key, pair.Value);
+                foreach (var (name, parameter) in WritableForeignParameters(device, system))
+                    StageParameter(edits, failures, device.Id, parameter, name, "");
+
+                if (SouyeLineIdentity.IsDevice(device))
+                {
+                    string link = request.FunctionalZones ? controller.UniqueId : null;
+                    if (!string.Equals(link, SouyeLineIdentity.LinkedRack(device), StringComparison.Ordinal))
+                        rackLinks.Add(device, link);
+                }
+                // Пустое значение не затирает существующие «Комментарии» устройств.
+                if (!string.IsNullOrWhiteSpace(request.Comments))
+                    StageParameter(edits, failures, device.Id, device.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS),
+                        "Комментарии", request.Comments);
+
+                changes.Add(new Dictionary<string, object>
+                {
+                    ["number"] = number,
+                    ["addressCount"] = block.Width,
+                    ["addressEnd"] = block.End,
+                    ["addressLabel"] = block.Display,
+                    ["id"] = id,
+                    ["name"] = device.Name,
+                    ["floor"] = floor,
+                    ["bco"] = bco,
+                });
+            }
+
+            result["controller"] = controller == null ? null : new Dictionary<string, object>
+            {
+                ["id"] = RevitIds.IdOf(controller.Id),
+                ["changes"] = PlanController(doc, controller, system, request, floorParam, edits, failures, warnings),
+            };
+
+            List<ElementId> targets = edits.Select(edit => edit.Id).Concat(rackLinks.Keys.Select(device => device.Id)).Distinct().ToList();
+            List<ElementId> inputs = devices.Select(device => device.Id).Concat(existing.Select(item => item.Device.Id)).Append(controller?.Id)
+                .Append(MarkingSettings.ProjectSettingsElement(doc)).Where(id => id != null).Except(targets).ToList();
+            int others = system == "aps" ? existing.Count : OtherDevicesOnLine(doc, system, request, devices, sameSouyeLine);
+            if (others > 0 && system != "aps")
                 warnings.Add($"на этой линии уже размечено устройств вне выбора: {others} — номера могут повториться");
-            }
-            int occupied = devices.Count + others;
-            if (occupied > LineCapacity)
+            long occupied = blocks.Sum(block => (long)block.Width) +
+                (system == "aps" ? existing.Sum(item => (long)item.Block.Width) : others);
+            long lastAddress = blocks.Concat(suffix).Select(block => block.End)
+                .Concat(existing.Take(conflict < 0 ? existing.Count : conflict).Select(item => item.Block.End)).DefaultIfEmpty(0).Max();
+            bool overflow = occupied > LineCapacity || system == "aps" && lastAddress > LineCapacity;
+            if (overflow)
             {
-                warnings.Add($"на линии {occupied} адресов при ёмкости {LineCapacity}");
+                string message = $"Превышена ёмкость {LineCapacity}. Занято адресов: {occupied}, последний адрес: {lastAddress}.";
+                if (system == "aps") failures.Add(message);
+                else warnings.Add(message);
             }
+
+            failures.AddRange(ModelEditAccess.CheckCurrent(doc, inputs));
+            if (request.DryRun)
+                failures.AddRange(ModelEditAccess.Check(doc, targets));
+            else if (failures.Count == 0 && targets.Count > 0)
+                ApplyEdits(doc, targets, inputs, edits, rackLinks, failures);
 
             bool applied = !request.DryRun && failures.Count == 0;
             if (controller == null)
@@ -271,14 +307,17 @@ namespace PluginForRevit2022.Core
                 ["order"] = order,
                 ["lineAddresses"] = occupied,
                 ["lineCapacity"] = LineCapacity,
+                ["requiresRenumber"] = requiresRenumber,
+                ["shifted"] = shifted,
                 ["devices"] = changes,
                 ["failures"] = failures.Distinct().Take(100).ToList(),
                 ["warnings"] = warnings.Distinct().Take(50).ToList(),
                 ["summary"] = failures.Count > 0
-                    ? $"Маркировка не применена: ошибок {failures.Count}. Проверьте параметры семейств."
+                    ? $"Маркировка не применена: ошибок {failures.Count}. Подробности приведены в списке ошибок."
                     : request.DryRun
                         ? $"Предпросмотр: будет размечено устройств: {changes.Count}. Для записи повторите с dryRun=false."
-                        : $"Размечено устройств: {changes.Count}. Отменить можно в Revit через Ctrl+Z.",
+                        : $"Размечено устройств: {changes.Count}. Отменить можно в Revit через Ctrl+Z." +
+                            (overflow ? $" Превышена ёмкость линии {LineCapacity}." : ""),
             })
             {
                 result[pair.Key] = pair.Value;
@@ -291,7 +330,7 @@ namespace PluginForRevit2022.Core
             if (id == null) return null;
             var controller = doc.GetElement(RevitIds.ToElementId(id.Value)) as FamilyInstance
                 ?? throw new ArgumentException($"Прибор id {id} не найден.");
-            if (controller.Category == null || RevitIds.IdOf(controller.Category.Id) != (long)BuiltInCategory.OST_ElectricalEquipment)
+            if (controller.Category == null || RevitIds.IdOf(controller.Category.Id) != (long)DeviceCategories.Controller)
             {
                 throw new ArgumentException($"Элемент id {id} не из категории «Электрооборудование».");
             }
@@ -303,22 +342,100 @@ namespace PluginForRevit2022.Core
         /// «Комментарии», этаж, пустой ARBM_Корпус и ARBM_ПС_Имя изделия (АПС — Корпус.БЦО.Номер, СОТС — ARK.Этаж.Номер,
         /// СОУЭ — БЦО.Номер, если имя пустое). Номер и БЦО берутся из маркировки прибора. Верное имя не меняется.
         /// </summary>
-        private static List<Dictionary<string, object>> FillController(Document doc, FamilyInstance controller, string system,
-            MarkDevicesRequest r, string floorParam, List<string> failures, List<string> warnings)
+        private sealed class ParameterEdit
+        {
+            public ElementId Id;
+            public Parameter Parameter;
+            public string Name;
+            public string Value;
+            public string Context;
+        }
+
+        private static bool StageParameter(List<ParameterEdit> edits, List<string> failures, ElementId id, Parameter parameter,
+            string name, string value, bool controller = false)
+        {
+            string context = (controller ? "прибор id " : "id ") + RevitIds.IdOf(id);
+            string error = ValidateParameter(parameter, name, value);
+            bool sameValue = parameter != null && string.Equals(RevitText.ValueText(parameter) ?? "", value, StringComparison.Ordinal);
+            if (sameValue) return false;
+            if (error != null)
+            {
+                failures.Add($"{context}, {name}: {error}");
+                return false;
+            }
+            edits.Add(new ParameterEdit { Id = id, Parameter = parameter, Name = name, Value = value, Context = context });
+            return true;
+        }
+
+        private static string ValidateParameter(Parameter parameter, string name, string value)
+        {
+            if (parameter == null) return $"параметр «{name}» не найден";
+            if (parameter.IsReadOnly) return $"параметр «{name}» только для чтения";
+            switch (parameter.StorageType)
+            {
+                case StorageType.String:
+                    return null;
+                case StorageType.Integer:
+                    if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out _) ||
+                        new[] { "да", "нет", "yes", "no", "true", "false" }.Contains(value?.Trim(), StringComparer.OrdinalIgnoreCase))
+                        return null;
+                    break;
+                case StorageType.Double:
+                    if ((double.TryParse(value, NumberStyles.Float, CultureInfo.CurrentCulture, out double number) ||
+                        double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number)) &&
+                        !double.IsInfinity(number) && !double.IsNaN(number))
+                        return null;
+                    break;
+                default:
+                    return $"параметр «{name}»: тип {parameter.StorageType} не поддерживается";
+            }
+            return $"параметр «{name}»: недопустимое значение «{value}»";
+        }
+
+        private static void ApplyEdits(Document doc, List<ElementId> targets, List<ElementId> inputs,
+            List<ParameterEdit> edits, Dictionary<FamilyInstance, string> rackLinks, List<string> failures)
+        {
+            try { ModelEditAccess.Require(doc, targets); }
+            catch (InvalidOperationException ex)
+            {
+                failures.Add(ex.Message);
+                return;
+            }
+
+            failures.AddRange(ModelEditAccess.CheckCurrent(doc, inputs));
+            if (failures.Count > 0) return;
+
+            using (var transaction = new Transaction(doc, "AerBIM: маркировка устройств"))
+            {
+                if (transaction.Start() != TransactionStatus.Started)
+                    throw new InvalidOperationException("Revit не начал транзакцию маркировки.");
+                foreach (ParameterEdit edit in edits)
+                {
+                    string error = RevitText.TrySet(edit.Parameter, edit.Name, edit.Value);
+                    if (error != null) failures.Add($"{edit.Context}, {edit.Name}: {error}");
+                }
+                if (failures.Count == 0)
+                {
+                    foreach (var link in rackLinks)
+                        SouyeLineIdentity.LinkRack(link.Key, link.Value);
+                }
+                // Частично размеченная линия не сохраняется.
+                if (failures.Count > 0) transaction.RollBack();
+                else if (transaction.Commit() != TransactionStatus.Committed)
+                    throw new InvalidOperationException("Revit не применил маркировку.");
+            }
+        }
+
+        private static List<Dictionary<string, object>> PlanController(Document doc, FamilyInstance controller, string system,
+            MarkDevicesRequest r, string floorParam, List<ParameterEdit> edits, List<string> failures, List<string> warnings)
         {
             var changes = new List<Dictionary<string, object>>();
             long id = RevitIds.IdOf(controller.Id);
             void Put(string parameterName, Parameter parameter, string value)
             {
-                string old = parameter?.AsString() ?? "";
-                if (old == value) return;
-                string error = RevitText.TrySet(parameter, parameterName, value);
-                if (error != null)
-                {
-                    failures.Add($"прибор id {id}, {parameterName}: {error}");
-                    return;
-                }
-                changes.Add(new Dictionary<string, object> { ["parameter"] = parameterName, ["old"] = old, ["new"] = value });
+                string old = RevitText.ValueText(parameter) ?? "";
+                if (StageParameter(edits, failures, controller.Id, parameter, parameterName, value, controller: true))
+                    changes.Add(new Dictionary<string, object> { ["parameter"] = parameterName, ["old"] = old, ["new"] = value });
             }
 
             string building = r.Building?.Trim();
@@ -388,7 +505,7 @@ namespace PluginForRevit2022.Core
             if (system != "souye")
             {
                 string newName = changes.Where(c => (string)c["parameter"] == ParamProductName).Select(c => (string)c["new"]).FirstOrDefault() ?? name;
-                int same = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_ElectricalEquipment)
+                int same = new FilteredElementCollector(doc).OfCategory(DeviceCategories.Controller)
                     .WhereElementIsNotElementType()
                     .Count(e => e.Id != controller.Id && string.Equals(RevitText.FindParameter(e, ParamProductName)?.AsString()?.Trim(), newName, StringComparison.OrdinalIgnoreCase));
                 if (same > 0)
@@ -502,14 +619,22 @@ namespace PluginForRevit2022.Core
         /// АПС и СОУЭ используют отдельные номера прибора и линии, СОТС использует адрес.
         /// Очищается только заполненный и доступный для записи параметр.
         /// </summary>
-        internal static void ClearForeign(Element device, string system, List<string> failures)
+        private static IEnumerable<(string Name, Parameter Parameter)> WritableForeignParameters(Element device, string system)
         {
             string[] foreign = system == "aps" || system == "souye" ? new[] { ParamAddress }
                 : new[] { ParamController, ParamLine, ParamBuilding };
             foreach (string name in foreign)
             {
                 Parameter parameter = RevitText.FindParameter(device, name);
-                if (parameter == null || parameter.IsReadOnly || string.IsNullOrEmpty(parameter.AsString())) continue;
+                if (parameter != null && !parameter.IsReadOnly && !string.IsNullOrEmpty(parameter.AsString()))
+                    yield return (name, parameter);
+            }
+        }
+
+        internal static void ClearForeign(Element device, string system, List<string> failures)
+        {
+            foreach (var (name, parameter) in WritableForeignParameters(device, system))
+            {
                 string error = RevitText.TrySet(parameter, name, "");
                 if (error != null) failures.Add($"id {RevitIds.IdOf(device.Id)}, {name}: {error}");
             }
@@ -609,8 +734,7 @@ namespace PluginForRevit2022.Core
             bool byGrouping = ofLine.Count > 0;
             if (ofLine.Count == 0 && !string.IsNullOrWhiteSpace(request.Comments))
             {
-                ofLine = lineCables.Where(c => string.Equals(c.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString()?.Trim(),
-                    request.Comments.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+                ofLine = lineCables.Where(c => PluginForRevit2022.Core.CommentsKey.Matches(c, request.Comments)).ToList();
             }
             // Этаж трасс заполняется вручную. Без него уровень пришлось бы угадывать (по высоте или основе),
             // и порядок по кабелю разошёлся бы с журналом — обход не запускается, порядок по графу журнала.
@@ -654,7 +778,7 @@ namespace PluginForRevit2022.Core
             var ordered = new List<FamilyInstance>();
             using (JournalDialog.Capture(messages))
             {
-                var calculator = new RouteLengthCalculator();
+                var calculator = new RouteLengthCalculator { AllowCommonTunnel = false };
                 var group = new ControllerWithLoops
                 {
                     Controller = controller,
@@ -684,7 +808,7 @@ namespace PluginForRevit2022.Core
                 }
 
                 if (calculator.BuildError != null) throw new InvalidOperationException(calculator.BuildError);
-                ordered = TraceRoute(calculator, controller, devices, warnings);
+                ordered = TraceRoute(calculator, controller, devices, warnings, string.Equals(request.System?.Trim(), "aps", StringComparison.OrdinalIgnoreCase));
                 if (ordered.Count == 0)
                 {
                     throw new InvalidOperationException(
@@ -723,25 +847,10 @@ namespace PluginForRevit2022.Core
             return order;
         }
 
-        internal static string ReadGrouping(Element element)
-        {
-            Parameter parameter = RevitText.FindParameter(element, "ADSK_Группирование");
-            return parameter?.StorageType == StorageType.String ? parameter.AsString()?.Trim() : null;
-        }
+        internal static string ReadGrouping(Element element) => LineGrouping.Read(element);
 
         /// <summary>Трасса линии: группирование вида «СПС_АЛС.прибор.линия» — две последние части после точки.</summary>
-        internal static bool IsLineRoute(Element element, string controller, string line)
-        {
-            if (CableWalk.IsTransition(element)) return false;
-            string value = ReadGrouping(element);
-            if (string.IsNullOrWhiteSpace(value)) return false;
-            string[] parts = value.Split('.');
-            if (parts.Length < 3) return false;
-            // Числом, как JournalLevelCheck.LineOf и LineAssignmentOperations.LineOf: «СПС_АЛС.01.2» — прибор 1, линия 2.
-            bool Same(string a, string b) =>
-                int.TryParse(a.Trim(), out int x) && int.TryParse(b.Trim(), out int y) ? x == y : a.Trim() == b.Trim();
-            return Same(parts[parts.Length - 2], controller) && Same(parts[parts.Length - 1], line);
-        }
+        internal static bool IsLineRoute(Element element, string controller, string line) => LineGrouping.Matches(element, controller, line);
 
         /// <summary>
         /// Порядок с минимальной общей длиной кабеля: «прибор → 1 → 2 → … → последнее» по трассам линии.
@@ -752,7 +861,7 @@ namespace PluginForRevit2022.Core
         /// Устройства, до которых от прибора нет пути по трассам, добавляются в конец по близости с предупреждением.
         /// </summary>
         private static List<FamilyInstance> TraceRoute(RouteLengthCalculator calculator, FamilyInstance controller,
-            List<FamilyInstance> devices, List<string> warnings)
+            List<FamilyInstance> devices, List<string> warnings, bool aps)
         {
             var neighbours = new Dictionary<RouteLengthCalculator.Graph.Node, List<KeyValuePair<RouteLengthCalculator.Graph.Node, double>>>();
             void Link(RouteLengthCalculator.Graph.Node a, RouteLengthCalculator.Graph.Node b, double length)
@@ -883,7 +992,9 @@ namespace PluginForRevit2022.Core
                 for (int k = 0; k < r.Count; k++) sum += dist[k == 0 ? 0 : r[k - 1], r[k]];
                 return sum;
             }
-            var marks = reachable.Select(i => int.TryParse(RevitText.FindParameter(pointDevices[i], ParamMark)?.AsString()?.Trim(), out int m) ? m : (int?)null).ToList();
+            var marks = reachable.Select(i => aps
+                ? (ApsAddressBlock.TryRead(pointDevices[i], out ApsAddressBlock block, out _) ? (int?)block.Start : null)
+                : (int.TryParse(RevitText.FindParameter(pointDevices[i], ParamMark)?.AsString()?.Trim(), out int m) ? (int?)m : null)).ToList();
             if (reachable.Count > 1 && marks.All(m => m.HasValue) && marks.Distinct().Count() == marks.Count)
             {
                 List<int> current = reachable.Zip(marks, (i, m) => (i, m: m.Value)).OrderBy(x => x.m).Select(x => x.i).ToList();

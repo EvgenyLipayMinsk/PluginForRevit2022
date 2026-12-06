@@ -56,9 +56,9 @@ namespace PluginForRevit2022.Core
             {
                 using (var transaction = new Transaction(doc, "AerBIM: показать скрытое"))
                 {
-                    transaction.Start();
+                    RevitTransactions.Start(transaction);
                     view.DisableTemporaryViewMode(TemporaryViewMode.TemporaryHideIsolate);
-                    transaction.Commit();
+                    RevitTransactions.CommitOrThrow(transaction);
                 }
                 return new Dictionary<string, object> { ["action"] = mode, ["view"] = view.Name, ["summary"] = "Временное скрытие на виде отменено." };
             }
@@ -81,10 +81,10 @@ namespace PluginForRevit2022.Core
                 case "hide":
                     using (var transaction = new Transaction(doc, "AerBIM: временно " + (mode == "isolate" ? "изолировать" : "скрыть")))
                     {
-                        transaction.Start();
+                        RevitTransactions.Start(transaction);
                         if (mode == "isolate") view.IsolateElementsTemporary(found);
                         else view.HideElementsTemporary(found);
-                        transaction.Commit();
+                        RevitTransactions.CommitOrThrow(transaction);
                     }
                     break;
                 default:

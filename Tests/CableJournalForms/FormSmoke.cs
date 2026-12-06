@@ -1,13 +1,59 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using ARBM.CableJournalExporter.Models;
 using ARBM.CableJournalExporter.Services;
+using ARBM.CableJournalExporter.Systems.Souye;
 
 class FormSmoke
 {
+    private static void ApsRangeLabels(string output, string template, JournalFormExporter legacy)
+    {
+        const string expectedStart = "M2.7.BTH.1.95...98(3.16)";
+        const string expectedEnd = "M2.7.BTH.1.99";
+        var start = new ApsDeviceInfo
+        {
+            BuildingCode = "M2", ControllerNumber = 7, SystemCode = "BTH", LineNumber = 1,
+            DeviceNumberInLine = 95, AddressCount = 4, ZkpsText = "3.16",
+        };
+        var end = new ApsDeviceInfo
+        {
+            BuildingCode = "M2", ControllerNumber = 7, SystemCode = "BTH", LineNumber = 1,
+            DeviceNumberInLine = 99,
+        };
+        var records = new List<CableRecord> { new CableRecord
+        {
+            ColumnMap = new ExcelColumnMap(), StartPoint = start.ToString(), EndPoint = end.ToString(),
+            StartLevel = "3", EndLevel = "3", Length = "12",
+        } };
+        string cable = expectedStart + "-" + expectedEnd;
+        string a3 = Path.Combine(output, "aps-range-a3.xlsx");
+        JournalFormExporter.ExportA3(a3, records);
+        using (var book = new ExcelPackage(new FileInfo(a3)))
+        {
+            var full = book.Workbook.Worksheets["Полный КЖ"];
+            Require(full.Cells["A2"].Text == cable && full.Cells["B2"].Text == expectedStart &&
+                full.Cells["C2"].Text == expectedEnd, "A3 full journal changed the APS label");
+            book.Workbook.Calculate();
+            var print = book.Workbook.Worksheets["КЖ 1"];
+            Require(print.Cells["D8"].Text == cable && print.Cells["I8"].Text == expectedStart &&
+                print.Cells["U8"].Text == expectedEnd, "A3 print sheet changed the APS label");
+        }
+        string aerbim = Path.Combine(output, "aps-range-aerbim.xlsx");
+        legacy.ExportCableRecords(template, aerbim, records, null, open: false);
+        using (var book = new ExcelPackage(new FileInfo(aerbim)))
+        {
+            book.Workbook.Calculate();
+            var sheet = book.Workbook.Worksheets[0];
+            Require(sheet.Cells["B3"].Text == cable && sheet.Cells["D3"].Text == expectedStart &&
+                sheet.Cells["F3"].Text == expectedEnd, "AerBIM journal changed the APS label");
+        }
+        Console.WriteLine("PASS: complete APS range labels and cable designations in both Excel forms");
+    }
     static void Require(bool condition, string message)
     {
         if (!condition) throw new Exception(message);
@@ -141,9 +187,68 @@ class FormSmoke
             var legacy = new JournalFormExporter(CableJournalForm.AerBim);
             string standard = Path.Combine(args[2], "Installer", "templ_kzh.xlsx");
             Require(legacy.Validate(standard, new TemplateStructure()).IsValid, "Legacy template rejected");
+            string legacyNumeric = Path.Combine(args[1], "legacy-length-number.xlsx");
+            var sample = new CableRecord { Length = "12,5", ColumnMap = new ExcelColumnMap(), IsFallbackForLength = true };
+            legacy.ExportCableRecords(standard, legacyNumeric, new List<CableRecord> { sample }, null, open: false);
+            using (var book = new ExcelPackage(new FileInfo(legacyNumeric)))
+            {
+                var cell = book.Workbook.Worksheets[0].Cells[sample.ColumnMap.LengthColumn + "3"];
+                Require(cell.Value is double n && n == 12.5 &&
+                    cell.Style.Fill.BackgroundColor.Rgb.EndsWith("FFFF00"), "Legacy journal length is not numeric or flagged on length");
+            }
+            byte[] previous = File.ReadAllBytes(legacyNumeric);
+            string invalidTemplate = Path.Combine(args[1], "invalid.xlsx");
+            File.WriteAllText(invalidTemplate, "broken");
+            bool failed = false;
+            try { legacy.ExportCableRecords(invalidTemplate, legacyNumeric, new List<CableRecord> { sample }, null, open: false); }
+            catch (Exception) { failed = true; }
+            Require(failed && File.ReadAllBytes(legacyNumeric).SequenceEqual(previous)
+                && !Directory.GetFiles(args[1], ".aerbim-*").Any(), "Invalid template damaged existing journal");
+            Console.WriteLine("PASS: current-form numeric length, flagged cell and safe failure");
             try { legacy.ExportCableRecords(standard, standard, new List<CableRecord>()); throw new Exception("Template overwrite accepted"); }
             catch (IOException) { }
             Console.WriteLine("PASS: existing template validation and overwrite protection");
+            ApsRangeLabels(args[1], standard, legacy);
+
+            var failureType = typeof(CableRecord).Assembly.GetType("PluginForRevit2022.Core.TunnelFailure", true);
+            object failure = Activator.CreateInstance(failureType, true);
+            failureType.GetProperty("FromDeviceId").SetValue(failure, 31L);
+            failureType.GetProperty("ToDeviceId").SetValue(failure, 32L);
+            failureType.GetProperty("Reason").SetValue(failure, "from_has_no_reachable_shaft_port");
+            var side = failureType.GetProperty("Side");
+            side.SetValue(failure, Enum.Parse(side.PropertyType, "From"));
+            var partial = new CableRecord
+            {
+                ColumnMap = new ExcelColumnMap(), StartPoint = "C", EndPoint = "D", Length = "",
+                CableType = "Кабель не подобран", CableCategory = "Расч. не определено",
+            };
+            typeof(CableRecord).GetProperty("RouteFailure", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(partial, failure);
+            var sampleLoop = new SouyeLoopSummary { LoopAddress = 11 };
+            typeof(SouyeLoopSummary).GetProperty("ControllerName", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(sampleLoop, "Тест СОУЭ");
+            var failures = Array.CreateInstance(failureType, 1);
+            failures.SetValue(failure, 0);
+            typeof(SouyeLoopSummary).GetProperty("RouteFailures", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(sampleLoop, failures);
+            string rejected = Path.Combine(args[1], "rejected-partial.xlsx");
+            try
+            {
+                JournalFormExporter.ExportA3(rejected, new List<CableRecord> { partial }, new[] { sampleLoop });
+                throw new Exception("Partial A3 was accepted");
+            }
+            catch (InvalidOperationException e)
+            {
+                Require(!File.Exists(rejected) && e.Message.Contains("Тест СОУЭ") && e.Message.Contains("линия 11") &&
+                    e.Message.Contains("ID 31 → ID 32"), "Partial A3 failed without context or created a file");
+            }
+            string partialPath = Path.Combine(args[1], "partial-aerbim.xlsx");
+            legacy.ExportCableRecords(standard, partialPath, new List<CableRecord> { partial }, null, open: false);
+            using (var book = new ExcelPackage(new FileInfo(partialPath)))
+            {
+                var cell = book.Workbook.Worksheets[0].Cells[partial.ColumnMap.LengthColumn + "3"];
+                Require(cell.Value == null && string.IsNullOrEmpty(cell.Formula), "Partial length cell is not truly empty");
+                Require(cell.Style.Fill.PatternType == ExcelFillStyle.Solid && cell.Comment != null &&
+                    cell.Comment.Text.Contains("подвод шахты недостижим"), "Partial route cause is missing from length cell");
+            }
+            Console.WriteLine("PASS: partial A3 rejected with line details; AerBIM length empty and reason annotated");
             return 0;
         }
         catch (Exception e) { Console.Error.WriteLine(e); return 1; }

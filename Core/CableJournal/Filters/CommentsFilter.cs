@@ -65,14 +65,12 @@ public class CommentsFilter : ISelectionFilter
         var allowedCats = GetAllowedCategories();
 
         // ── Check category ──
-        int? catId = elem.Category?.Id?.IntegerValue;
-        if (catId == null || !allowedCats.Contains((BuiltInCategory)catId.Value))
+        if (elem.Category == null ||
+            !allowedCats.Contains((BuiltInCategory)checked((int)PluginForRevit2022.Core.RevitIds.IdOf(elem.Category.Id))))
             return false;
 
         // ── Read system parameter "Comments" ──
-        string comments = elem
-            .get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
-            ?.AsString();
+        string comments = PluginForRevit2022.Core.CommentsKey.Of(elem);
 
         // ── Must be non-empty ──
         if (string.IsNullOrWhiteSpace(comments))
@@ -80,7 +78,7 @@ public class CommentsFilter : ISelectionFilter
 
         // ── If filter requires specific value — check it ──
         if (_requiredValue != null &&
-            !string.Equals(comments.ToUpper(), _requiredValue, StringComparison.OrdinalIgnoreCase))
+            !PluginForRevit2022.Core.CommentsKey.Same(comments, _requiredValue))
             return false;
 
         return true;

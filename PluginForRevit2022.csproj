@@ -155,6 +155,10 @@
     <Compile Include="Core\SheetLayoutOperations.cs" />
     <Compile Include="Core\SheetOperations.cs" />
     <Compile Include="Core\ViewOperations.cs" />
+    <Compile Include="Core\DeviceCategories.cs" />
+    <Compile Include="Core\CommentsKey.cs" />
+    <Compile Include="Core\ElementLevels.cs" />
+    <Compile Include="Core\LineGrouping.cs" />
     <Compile Include="Core\DeviceMarkingOperations.cs" />
     <Compile Include="Core\LineAssignmentOperations.cs" />
     <Compile Include="Core\PluginLog.cs" />
@@ -167,6 +171,7 @@
     <Compile Include="Core\MepSpacingOperations.cs" />
     <Compile Include="Core\ModelInsightOperations.cs" />
     <Compile Include="Core\OpsCommon.cs" />
+    <Compile Include="Core\RevitTransactions.cs" />
     <Compile Include="Core\ProjectInfoOperations.cs" />
     <Compile Include="Core\ElementQueryOperations.cs" />
     <Compile Include="Core\ElementEditOperations.cs" />
@@ -179,6 +184,7 @@
     <Compile Include="Core\ModelCheckOperations.cs" />
     <Compile Include="Core\DeviceLineOperations.cs" />
     <Compile Include="Core\LineConnectionOrder.cs" />
+    <Compile Include="Core\ApsAddressBlock.cs" />
     <Compile Include="Core\PlanConnectionOrder.cs" />
     <Compile Include="Core\SouyeLineIdentity.cs" />
     <Compile Include="UI\SouyeMarkingSelection.cs" />
@@ -186,9 +192,12 @@
     <Compile Include="UI\LineConnectionWindow.cs" />
     <Compile Include="Core\NestedCommentOperations.cs" />
     <Compile Include="Core\MarkingSettings.cs" />
+    <Compile Include="Core\MarkingSettings.Project.cs" />
+    <Compile Include="Core\ModelEditAccess.cs" />
     <Compile Include="Core\DetectorPlacementOperations.cs" />
     <Compile Include="Core\PluginParameterCheck.cs" />
     <Compile Include="Core\CableJournalOperations.cs" />
+    <Compile Include="Core\SouyeRouteJointDiagnostics.cs" />
     <Compile Include="Core\CableWalk.cs" />
     <Compile Include="Core\JournalLevelCheck.cs" />
     <Compile Include="Core\CableJournal\JournalDialog.cs" />
@@ -267,6 +276,7 @@
     <Compile Include="Core\ProjectCheckOperations.cs" />
     <Compile Include="Core\CableJournal\Models\RouteTraceSegment.cs" />
     <Compile Include="Core\Clashes\ElementIdJournal.cs" />
+    <Compile Include="Core\Clashes\IdJournalText.cs" />
     <Compile Include="Core\Clashes\ClashRevit.cs" />
     <Compile Include="UI\AddSharedParametersWindow.xaml.cs">
       <DependentUpon>AddSharedParametersWindow.xaml</DependentUpon>

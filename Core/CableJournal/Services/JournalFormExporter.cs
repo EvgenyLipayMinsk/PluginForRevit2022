@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Globalization;
 using System.IO;
+using System.Linq;
 using ARBM.CableJournalExporter.Models;
+using ARBM.CableJournalExporter.Systems.Souye;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
+using PluginForRevit2022.Core;
 
 namespace ARBM.CableJournalExporter.Services
 {
@@ -28,7 +30,11 @@ namespace ARBM.CableJournalExporter.Services
                     : TemplateValidationResult.Ok();
         }
 
-        public void ExportCableRecords(string templatePath, string savePath, List<CableRecord> records)
+        public void ExportCableRecords(string templatePath, string savePath, List<CableRecord> records) =>
+            ExportCableRecords(templatePath, savePath, records, null);
+
+        public void ExportCableRecords(string templatePath, string savePath, List<CableRecord> records,
+            IReadOnlyList<SouyeLoopSummary> loopSummaries, bool open = true, bool overwrite = true)
         {
             // Защита шаблона от случайного выбора того же имени в окне сохранения.
             if (_form == CableJournalForm.AerBim &&
@@ -36,19 +42,54 @@ namespace ARBM.CableJournalExporter.Services
                 throw new IOException("Выберите для результата другой файл: перезаписывать шаблон нельзя.");
             if (_form == CableJournalForm.AerBim)
             {
-                new ExcelExporter().ExportCableRecords(templatePath, savePath, records);
+                new ExcelExporter().ExportCableRecords(templatePath, savePath, records, open, overwrite);
                 return;
             }
-            ExportA3(savePath, records);
-            try { Process.Start(new ProcessStartInfo(savePath) { UseShellExecute = true }); }
-            catch (Exception ex) { Debug.WriteLine(ex.Message); }
+            ExportA3(savePath, records, loopSummaries, overwrite);
+            if (open) OpenResult(savePath);
+        }
+
+        internal static void OpenResult(string path)
+        {
+            try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
+            catch (Exception ex) { PluginLog.Warn("journal.open", path + ": " + ex.Message); }
+        }
+
+        internal static void WriteResult(string path, byte[] bytes, bool overwrite)
+        {
+            try { DiagnosticFiles.WriteAtomic(Path.GetFullPath(path), bytes, overwrite); }
+            catch (UnauthorizedAccessException ex)
+            {
+                throw new UnauthorizedAccessException($"Не удалось записать «{path}»: проверьте права доступа. {ex.Message}", ex);
+            }
+            catch (IOException ex)
+            {
+                throw new IOException($"Не удалось записать «{path}». Если файл открыт в Excel, закройте его и повторите. {ex.Message}", ex);
+            }
         }
 
         // Отдельный метод без открытия Excel используется и для проверки формы вне Revit.
-        public static void ExportA3(string savePath, IList<CableRecord> records)
+        public static void ExportA3(string savePath, IList<CableRecord> records) => ExportA3(savePath, records, null);
+
+        public static void ExportA3(string savePath, IList<CableRecord> records, IReadOnlyList<SouyeLoopSummary> loopSummaries, bool overwrite = true)
         {
             if (records == null || records.Count == 0)
                 throw new ArgumentException("Нет записей для выгрузки кабельного журнала.");
+            var failures = new HashSet<TunnelFailure>();
+            var reasons = new List<string>();
+            if (loopSummaries != null)
+                foreach (var loop in loopSummaries.Where(loop => !loop.SectionConfirmed)
+                    .OrderBy(loop => loop.ControllerName, StringComparer.Ordinal).ThenBy(loop => loop.DeviceNumber).ThenBy(loop => loop.LoopAddress))
+                    foreach (var failure in loop.RouteFailures.OrderBy(failure => failure.FromDeviceId).ThenBy(failure => failure.ToDeviceId))
+                    {
+                        failures.Add(failure);
+                        reasons.Add($"Стойка «{loop.ControllerName}», линия {loop.LoopAddress}. {JournalRecordText.DescribeFailure(failure)}");
+                    }
+            foreach (var record in records.Where(record => record.RouteStatus == CableRouteStatus.Unconfirmed))
+                if (failures.Add(record.RouteFailure)) reasons.Add(JournalRecordText.DescribeFailure(record.RouteFailure));
+            if (reasons.Count > 0)
+                throw new InvalidOperationException("Форма А3 требует подтверждённого маршрута для всех строк.\n" +
+                    string.Join("\n", reasons.Take(10)) + (reasons.Count > 10 ? $"\n… и ещё {reasons.Count - 10}." : ""));
             ExcelPackage.License.SetNonCommercialPersonal("ARBM");
             using (var stream = typeof(JournalFormExporter).Assembly.GetManifestResourceStream(ResourceName))
             {
@@ -152,12 +193,7 @@ namespace ARBM.CableJournalExporter.Services
                     output.Workbook.Calculate();
                     output.Workbook.CalcMode = ExcelCalcMode.Automatic;
                     // Сначала формируем весь файл; ошибка в данных не повреждает существующий результат.
-                    byte[] bytes = output.GetAsByteArray();
-                    using (var file = new FileStream(savePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None))
-                    {
-                        file.SetLength(0);
-                        file.Write(bytes, 0, bytes.Length);
-                    }
+                    WriteResult(savePath, output.GetAsByteArray(), overwrite);
                 }
             }
         }
@@ -170,8 +206,7 @@ namespace ARBM.CableJournalExporter.Services
         private static double ParseLength(string text)
         {
             double value;
-            if (!double.TryParse((text ?? "").Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
-                CultureInfo.InvariantCulture, out value) || double.IsNaN(value) || double.IsInfinity(value) || value < 0)
+            if (!JournalRecordText.TryGetLength(text, out value, allowExponent: false))
                 throw new ArgumentException("Некорректная длина кабеля: «" + text + "».");
             return value;
         }

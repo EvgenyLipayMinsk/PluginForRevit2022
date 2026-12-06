@@ -23,6 +23,7 @@ namespace PluginForRevit2022
             public string AutomaticHint;
             public LineConnectionOrder.Suggestion Automatic;
             public bool UsesAutomatic;
+            public List<string> ChangeDetails;
             public List<string> Order;
         }
 
@@ -57,6 +58,13 @@ namespace PluginForRevit2022
                 DockPanel.SetDock(header, Dock.Top);
                 var hint = new TextBlock { Text = line.Hint, TextWrapping = TextWrapping.Wrap };
                 header.Children.Add(hint);
+                if (line.ChangeDetails?.Count > 0)
+                    header.Children.Add(new Expander
+                    {
+                        Header = $"Изменения шлейфа ({line.ChangeDetails.Count})",
+                        Content = new ListBox { ItemsSource = line.ChangeDetails, MaxHeight = 100 },
+                        Margin = new Thickness(0, 4, 0, 0),
+                    });
                 if (!renumber)
                     header.Children.Add(new TextBlock
                     {
@@ -65,7 +73,7 @@ namespace PluginForRevit2022
                     });
                 var addresses = new TextBlock
                 {
-                    Text = string.Join(", ", line.Devices.Select(LineConnectionOrder.Address).OrderBy(n => n)),
+                    Text = string.Join(", ", line.Devices.OrderBy(LineConnectionOrder.Address).Select(LineConnectionOrder.AddressLabel)),
                     TextWrapping = TextWrapping.Wrap,
                 };
                 header.Children.Add(new Expander
@@ -74,18 +82,17 @@ namespace PluginForRevit2022
                     Content = new ScrollViewer { Content = addresses, MaxHeight = 90, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
                     Margin = new Thickness(0, 6, 0, 6),
                 });
-                bool useIds = renumber && (line.Devices.Any(d => LineConnectionOrder.Address(d) <= 0) ||
-                    line.Devices.GroupBy(LineConnectionOrder.Address).Any(g => g.Count() > 1));
+                bool useIds = renumber && !LineConnectionOrder.HasUsableAddresses(line.Devices);
                 string Token(FamilyInstance device) => useIds ? RevitIds.IdOf(device.Id).ToString() : LineConnectionOrder.Address(device).ToString();
                 header.Children.Add(new TextBlock
                 {
-                    Text = useIds ? "В линии повторяются или отсутствуют адреса. Введите порядок по ID устройств." :
-                        "Порядок от прибора. Адреса через запятую или с новой строки.",
+                    Text = useIds ? "В линии некорректные или пересекающиеся адреса. Введите порядок по ID устройств." :
+                        "Порядок от прибора. Начальные адреса через запятую или с новой строки.",
                     TextWrapping = TextWrapping.Wrap,
                 });
                 if (useIds)
                 {
-                    var devices = new ListBox { MaxHeight = 95, ItemsSource = line.Devices.Select(d => $"ID {Token(d)} · адрес {LineConnectionOrder.Address(d)} · {d.Name}").ToList() };
+                    var devices = new ListBox { MaxHeight = 95, ItemsSource = line.Devices.Select(d => $"ID {Token(d)} · адрес {LineConnectionOrder.AddressLabel(d)} · {d.Name}").ToList() };
                     header.Children.Add(devices);
                 }
                 var sequence = new TextBox
@@ -137,15 +144,18 @@ namespace PluginForRevit2022
                         var ordered = LineConnectionOrder.Ordered(line.Devices, line.Order, checkAddresses: !useIds);
                         if (renumber)
                         {
+                            var next = ApsAddressBlock.Pack(1, ordered.Select(device => ApsAddressBlock.Count(device)));
                             rows.AddRange(ordered.Select((d, i) =>
-                                $"ID {RevitIds.IdOf(d.Id)}   {LineConnectionOrder.Address(d)} → {i + 1}{Mark(d)}"));
+                                $"ID {RevitIds.IdOf(d.Id)}   {LineConnectionOrder.AddressLabel(d)} → {next[i].Display}{Mark(d)}"));
+                            if (next.Count > 0 && next[next.Count - 1].End > DeviceMarkingOperations.LineCapacity)
+                                rows.Insert(0, $"Превышена ёмкость линии {DeviceMarkingOperations.LineCapacity}.");
                         }
                         else
                         {
                             string from = line.Controller;
                             foreach (var device in ordered)
                             {
-                                string to = LineConnectionOrder.Address(device).ToString();
+                                string to = LineConnectionOrder.AddressLabel(device);
                                 rows.Add(from + " → " + to + Mark(device));
                                 from = to;
                             }
@@ -157,7 +167,7 @@ namespace PluginForRevit2022
                         }
                         status.Text = "Все устройства указаны по одному разу.";
                     }
-                    catch (ArgumentException ex)
+                    catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
                     {
                         line.Order = null;
                         status.Text = ex.Message;

@@ -592,9 +592,7 @@ namespace PluginForRevit2022.UI
             ClashItem i = Selected;
             if (i == null) return;
             i.Comment = _comment.Text.Trim();
-            i.Status = status;
-            Touch(i);
-            Persist(i);
+            if (!Persist(i, () => i.Status = status)) return;
             if (status == ClashStatus.Fake && i.Comment.Length == 0) _comment.Focus();
             // В фильтре «кроме исправленных» исправленная коллизия уходит из списка — выбирается следующая
             int index = _list.SelectedIndex;
@@ -611,10 +609,8 @@ namespace PluginForRevit2022.UI
         {
             ClashItem i = Selected;
             if (i == null || i.Comment == _comment.Text.Trim()) return;
-            i.Comment = _comment.Text.Trim();
-            Touch(i);
-            Persist(i);
-            UpdateStatusUi(i);
+            string comment = _comment.Text.Trim();
+            if (Persist(i, () => i.Comment = comment)) UpdateStatusUi(i);
         }
 
         private void Touch(ClashItem i)
@@ -623,17 +619,29 @@ namespace PluginForRevit2022.UI
             i.ChangedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
         }
 
-        private void Persist(ClashItem i)
+        private bool Persist(ClashItem i, Action edit)
         {
+            ClashStatus status = i.Status;
+            string comment = i.Comment, by = i.ChangedBy, at = i.ChangedAt;
+            edit();
+            Touch(i);
             try
             {
                 string file = ClashStatusStore.Save(i);
                 if (!file.StartsWith(i.Source, StringComparison.OrdinalIgnoreCase))
                     _state.Text = $"Папка отчёта только для чтения — статусы сохранены в профиле: {file}";
+                return true;
             }
             catch (Exception ex)
             {
+                i.Status = status;
+                i.Comment = comment;
+                i.ChangedBy = by;
+                i.ChangedAt = at;
+                UpdateStatusUi(i);
+                PluginLog.Warn("clash.status.save", ex.Message);
                 MessageBox.Show(this, "Статус не сохранён: " + ex.Message, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
             }
         }
 

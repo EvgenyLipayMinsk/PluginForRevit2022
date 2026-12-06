@@ -36,9 +36,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             switch (standard)
             {
                 case SouyeParameterStandard.Eom:
-                    PowerParameterName = "ЭОМ_Мощность_Номинальная";
-                    FloorParameterName = "О_Этаж";
-                    break;
+                    throw new InvalidOperationException("Стандарт ЭОМ недоступен. В утверждённом ФОП отсутствует GUID параметра «ЭОМ_Мощность_Номинальная».");
 
                 case SouyeParameterStandard.Adsk:
                     PowerParameterName = "ADSK_Номинальная мощность";
@@ -46,9 +44,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                     break;
 
                 default:
-                    PowerParameterName = "ЭОМ_Мощность_Номинальная";
-                    FloorParameterName = "О_Этаж";
-                    break;
+                    throw new ArgumentOutOfRangeException(nameof(standard));
             }
         }
 

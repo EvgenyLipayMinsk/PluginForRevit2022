@@ -201,9 +201,7 @@ namespace ARBM.CableJournalExporter.Commands
                 // Используем null-conditional оператор (?.) для безопасного доступа
                 // EN: Extract the value of "Comments" parameter (Revit system parameter)
                 // Use null-conditional operator (?.) for safe access
-                string paramValue = picked
-                    .get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
-                    ?.AsString();
+                string paramValue = PluginForRevit2022.Core.CommentsKey.Of(picked);
 
                 // Проверяем, что значение Comments непусто
                 // EN: Verify that Comments value is not empty

@@ -132,7 +132,7 @@ namespace PluginForRevit2022
             AddConnectionCommand("Добавить без перенумерации…", AddFixed, "Добавить устройство по фактическому адресу");
             AddConnectionCommand("Исключить без перенумерации…", RemoveFixed, "Исключить адрес из выбранной линии");
             AddConnectionCommand("Обновить маркировку по порядку…", () => EditConnection(true), "Проверить новые адреса и подтвердить перенумерацию");
-            AddConnectionCommand("Режим «По порядку»", SwitchToSequential, "Перевести шлейф в режим последовательной маркировки");
+            AddConnectionCommand("Режим «По адресам»", SwitchToSequential, "Перевести шлейф в режим последовательной маркировки");
             _connectionMenuButton = Action("Действия с АПС…", () => menu.IsOpen = true, "Операции с порядком подключения");
             menu.PlacementTarget = _connectionMenuButton;
             menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Top;
@@ -244,13 +244,13 @@ namespace PluginForRevit2022
                 Dictionary<string, object> preview = DeviceLineOperations.RemoveLines(_doc, keys, true);
                 string names = string.Join("\n", lines.Take(10).Select(l => "• " + l.Title)) + (lines.Count > 10 ? $"\n… и ещё {lines.Count - 10}" : "");
                 string text = $"{names}\n\nМаркировка будет снята с устройств: {preview["removed"]}.\n" +
-                              "Очищаются марка, адрес, номер линии и прибора, БЦО, корпус и «Комментарии» (устройства выйдут из кабельного журнала). " +
-                              "Этаж и ЗКПС остаются, сами элементы не удаляются.\n\nУдалить?";
+                              "Очищаются марка, адрес, номера линии и прибора и корпус. " +
+                              "БЦО, этаж, «Комментарии» и ЗКПС сохраняются.\n\nУдалить?";
                 if (MessageBox.Show(this, text, Title, MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
                 Dictionary<string, object> result = DeviceLineOperations.RemoveLines(_doc, keys, false);
                 PluginLog.Info("lines.remove", string.Join("; ", keys) + " | " + result["summary"]);
                 Reload();
-                MessageBox.Show(this, (string)result["summary"], Title, MessageBoxButton.OK, MessageBoxImage.Information);
+                _summary.Text = (string)result["summary"];
             }
             catch (Exception ex)
             {
@@ -259,43 +259,34 @@ namespace PluginForRevit2022
         }
 
         internal static LineConnectionWindow.Line PrepareConnection(Document doc, string key, List<FamilyInstance> devices,
-            FamilyInstance controller, string controllerName, bool ring, bool estimateFromPlan = true, bool useRouteGrouping = false)
+            FamilyInstance controller, string controllerName, bool ring, bool estimateFromPlan = true, bool useRouteGrouping = false,
+            LineConnectionOrder.Entry saved = null)
         {
             List<FamilyInstance> confirmed = null;
             List<FamilyInstance> retained = null;
             string changeHint = null;
-            if (LineConnectionOrder.Read(doc).TryGetValue(key, out var saved))
+            List<string> changeDetails = null;
+            if (saved == null) LineConnectionOrder.Read(doc).TryGetValue(key, out saved);
+            if (saved != null)
             {
-                try
+                var changes = LineConnectionOrder.Compare(devices, saved);
+                retained = changes.Retained;
+                changeHint = changes.Hint;
+                changeDetails = changes.Details;
+                if (!changes.NeedsReview)
                 {
-                    confirmed = LineConnectionOrder.Ordered(devices, saved.Order);
-                }
-                catch (InvalidOperationException)
-                {
-                    var byId = devices.ToDictionary(device => device.UniqueId);
-                    retained = saved.Order.Distinct().Where(byId.ContainsKey).Select(id => byId[id]).ToList();
-                    var kept = new HashSet<string>(retained.Select(device => device.UniqueId));
-                    var added = devices.Where(device => !kept.Contains(device.UniqueId))
-                        .Select(LineConnectionOrder.Address).OrderBy(address => address).ToList();
-                    int removed = saved.Order.Distinct().Count(id => !byId.ContainsKey(id));
-                    changeHint = $"Состав шлейфа изменился. Добавлено: {added.Count}. Удалено: {removed}.";
-                    if (added.Count > 0)
-                        changeHint += " Новые адреса: " + string.Join(", ", added.Take(12)) + (added.Count > 12 ? "…" : ".");
-                }
-                catch (ArgumentException)
-                {
-                    changeHint = "Адреса изменились. Проверьте порядок подключения.";
+                    try { confirmed = LineConnectionOrder.Ordered(devices, saved.Order); }
+                    catch (ArgumentException) { changeHint = "Адреса требуют проверки. Проверьте порядок подключения."; }
                 }
             }
-
             var automatic = LineConnectionOrder.Suggest(doc, controller, devices, key, retained, estimateFromPlan, useRouteGrouping);
-            string automaticHint = (changeHint == null ? "" : changeHint + " ") + automatic.Hint;
+            string automaticHint = (string.IsNullOrEmpty(changeHint) ? "" : changeHint + " ") + automatic.Hint;
             return new LineConnectionWindow.Line
             {
                 Key = key, Title = controllerName + " / шлейф " + key.Split('|')[3],
                 Controller = controllerName, Ring = ring, Devices = devices, Suggested = confirmed ?? automatic.Devices,
                 Hint = confirmed == null ? automaticHint : "Показан подтверждённый порядок подключения. Сверьте его с трассой.",
-                AutomaticHint = automaticHint, Automatic = automatic, UsesAutomatic = confirmed == null,
+                AutomaticHint = automaticHint, Automatic = automatic, UsesAutomatic = confirmed == null, ChangeDetails = changeDetails,
             };
         }
 
@@ -320,7 +311,7 @@ namespace PluginForRevit2022
         {
             WithLine(line =>
             {
-                if (MessageBox.Show(this, "Сохранённая цепочка будет сброшена. Последующие операции в режиме «По порядку» могут сдвигать адреса. Переключить тип маркировки?",
+                if (MessageBox.Show(this, "Сохранённая цепочка будет сброшена. Последующие операции в режиме «По адресам» могут сдвигать адреса. Переключить тип маркировки?",
                     line.Title, MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
                 DeviceLineOperations.SaveConnectionOrder(_doc, line.Key, null);
                 Reload();
@@ -335,7 +326,7 @@ namespace PluginForRevit2022
                 var selection = _uiDoc.Selection.GetElementIds();
                 string initialId = selection.Count == 1 ? RevitIds.IdOf(selection.First()).ToString() : "";
                 string values = Prompt("Добавить без перенумерации",
-                    "Введите ID нового устройства, фактический адрес и адрес предшественника через запятую. Для вставки сразу после прибора укажите 0.\nТекущий порядок: " + Addresses(devices),
+                    "Введите ID нового устройства, его начальный адрес и начальный адрес предшественника через запятую. Для вставки сразу после прибора укажите 0.\nТекущий порядок: " + Addresses(devices),
                     initialId.Length == 0 ? "" : initialId + ", ");
                 if (values == null) return;
                 string[] parts = values.Split(',');
@@ -343,10 +334,13 @@ namespace PluginForRevit2022
                     !int.TryParse(parts[2], out int predecessor) || predecessor < 0)
                     throw new ArgumentException("Укажите ID, адрес устройства и адрес предшественника через запятую.");
                 long? after = predecessor == 0 ? (long?)null : RevitIds.IdOf(DeviceAt(devices, predecessor).Id);
-                DeviceLineOperations.Add(_doc, line.Key, after, new List<long> { id }, true, fixedAddress: address);
-                var order = devices.Select(LineConnectionOrder.Address).ToList();
-                order.Insert(predecessor == 0 ? 0 : order.IndexOf(predecessor) + 1, address);
-                if (MessageBox.Show(this, "Порядок после добавления:\n" + string.Join(" → ", order), line.Title,
+                var preview = DeviceLineOperations.Add(_doc, line.Key, after, new List<long> { id }, true, fixedAddress: address);
+                var order = devices.Select(LineConnectionOrder.AddressLabel).ToList();
+                order.Insert(predecessor == 0 ? 0 : devices.FindIndex(device => LineConnectionOrder.Address(device) == predecessor) + 1,
+                    (string)preview["numbers"]);
+                string warnings = string.Join("\n", (List<string>)preview["warnings"]);
+                if (MessageBox.Show(this, "Порядок после добавления:\n" + string.Join(" → ", order) +
+                    (warnings.Length == 0 ? "" : "\n\n" + warnings), line.Title,
                     MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                 DeviceLineOperations.Add(_doc, line.Key, after, new List<long> { id }, false, fixedAddress: address);
                 Reload();
@@ -358,7 +352,7 @@ namespace PluginForRevit2022
             WithLine(line =>
             {
                 var devices = ConfirmedDevices(line);
-                string values = Prompt("Исключить без перенумерации", "Введите адреса для исключения через запятую.\nТекущий порядок: " + Addresses(devices), "");
+                string values = Prompt("Исключить без перенумерации", "Введите начальные адреса устройств для исключения через запятую.\nТекущий порядок: " + Addresses(devices), "");
                 if (values == null) return;
                 var removed = new HashSet<int>();
                 foreach (string part in values.Split(','))
@@ -369,7 +363,7 @@ namespace PluginForRevit2022
                 var ids = removed.Select(address => RevitIds.IdOf(DeviceAt(devices, address).Id)).ToList();
                 DeviceLineOperations.Remove(_doc, line.Key, ids, true, preserveAddresses: true);
                 string remaining = Addresses(devices.Where(d => !removed.Contains(LineConnectionOrder.Address(d))));
-                if (MessageBox.Show(this, "Порядок после исключения:\n" + (remaining.Length == 0 ? "Линия станет пустой." : remaining),
+                if (MessageBox.Show(this, "Порядок после исключения:\n" + (remaining.Length == 0 ? "Последние устройства будут исключены. Сохранённый порядок подключения пустого шлейфа будет удалён." : remaining),
                     line.Title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                 DeviceLineOperations.Remove(_doc, line.Key, ids, false, preserveAddresses: true);
                 Reload();
@@ -380,7 +374,11 @@ namespace PluginForRevit2022
         {
             if (!LineConnectionOrder.Read(_doc).TryGetValue(line.Key, out var saved))
                 throw new InvalidOperationException("Сначала подтвердите порядок подключения.");
-            return LineConnectionOrder.Ordered(DeviceLineOperations.DevicesOf(_doc, line.Key), saved.Order);
+            var members = DeviceLineOperations.DevicesOf(_doc, line.Key);
+            var changes = LineConnectionOrder.Compare(members, saved);
+            if (changes.NeedsReview)
+                throw new InvalidOperationException(changes.Hint + " Проверьте его в окне «Порядок подключения».");
+            return LineConnectionOrder.Ordered(members, saved.Order);
         }
 
         private static FamilyInstance DeviceAt(IEnumerable<FamilyInstance> devices, int address) =>
@@ -388,7 +386,7 @@ namespace PluginForRevit2022
             ?? throw new ArgumentException("В линии нет адреса " + address + ".");
 
         private static string Addresses(IEnumerable<FamilyInstance> devices) =>
-            string.Join(" → ", devices.Select(LineConnectionOrder.Address));
+            string.Join(" → ", devices.Select(LineConnectionOrder.AddressLabel));
 
         private void WithLine(Action<LineInfo> action)
         {

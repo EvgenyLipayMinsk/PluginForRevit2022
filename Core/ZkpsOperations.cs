@@ -20,6 +20,7 @@ namespace PluginForRevit2022.Core
 
         public static Dictionary<string, object> Assign(Document doc, string groupContains, double cellMm, bool dryRun, string commentsContains = null)
         {
+            CableWalk.ResetLevels();
             string pattern = string.IsNullOrWhiteSpace(groupContains) ? "ЗК" : groupContains.Trim();
             double cell = (cellMm <= 0 ? 150 : cellMm) / 304.8;
             CableWalk.ResetLevels();
@@ -37,7 +38,7 @@ namespace PluginForRevit2022.Core
                 // Устройства любой категории с нужным текстом в «Комментариях», кроме приборов (электрооборудование)
                 // и трасс (семейства кабеля, «Оборудование») — у трасс тоже бывает «АПС» в комментариях.
                 string needle = commentsContains.Trim();
-                long electrical = (long)BuiltInCategory.OST_ElectricalEquipment, routes = (long)BuiltInCategory.OST_MechanicalEquipment;
+                long electrical = (long)DeviceCategories.Controller, routes = (long)BuiltInCategory.OST_MechanicalEquipment;
                 devices = new FilteredElementCollector(doc).OfClass(typeof(FamilyInstance)).Cast<FamilyInstance>()
                     .Where(d => d.Category != null && RevitIds.IdOf(d.Category.Id) != electrical && RevitIds.IdOf(d.Category.Id) != routes &&
                                 d.Location is LocationPoint && RevitText.FindParameter(d, Param) != null &&
@@ -48,7 +49,7 @@ namespace PluginForRevit2022.Core
             {
                 MarkingSettings settings = MarkingSettings.Load();
                 devices = new FilteredElementCollector(doc)
-                    .WherePasses(new ElementMulticategoryFilter(new List<BuiltInCategory> { BuiltInCategory.OST_FireAlarmDevices, BuiltInCategory.OST_DataDevices }))
+                    .WherePasses(new ElementMulticategoryFilter(DeviceCategories.Aps.Reverse().ToList()))
                     .WhereElementIsNotElementType().OfType<FamilyInstance>()
                     .Where(d => settings.IsInLine(d.Symbol.FamilyName, "aps") && d.Location is LocationPoint)
                     .ToList();
@@ -185,9 +186,12 @@ namespace PluginForRevit2022.Core
             var failures = new List<string>();
             if (!dryRun && (changes.Count > 0 || toClear.Count > 0))
             {
+                var ids = changes.Where(change => RevitText.FindParameter(change.device, Param)?.AsString() != change.value)
+                    .Select(change => change.device.Id).Concat(toClear.Select(device => device.Id));
+                ModelEditAccess.Require(doc, ids);
                 using (var transaction = new Transaction(doc, "AerBIM: ЗКПС устройств"))
                 {
-                    transaction.Start();
+                    RevitTransactions.Start(transaction);
                     foreach (var (device, value, _) in changes)
                     {
                         if (RevitText.FindParameter(device, Param)?.AsString() == value) continue;
@@ -202,7 +206,16 @@ namespace PluginForRevit2022.Core
                         else cleared++;
                     }
                     if (failures.Count > 0) transaction.RollBack();
-                    else transaction.Commit();
+                    else
+                    {
+                        try { RevitTransactions.CommitOrThrow(transaction); }
+                        catch (InvalidOperationException ex) { failures.Add(ex.Message); }
+                    }
+                    if (failures.Count > 0)
+                    {
+                        changed = cleared = 0;
+                        PluginLog.Warn("zkps.assign", string.Join("; ", failures.Take(50)));
+                    }
                 }
             }
 
@@ -223,7 +236,7 @@ namespace PluginForRevit2022.Core
                 ["warnings"] = warnings,
                 ["summary"] = dryRun
                     ? $"Предпросмотр: устройств в зонах ЗКПС: {changes.Count}, вне зон на этих уровнях: {outside} (у {toClear.Count} прежняя ЗКПС будет очищена), в незамкнутых зонах (не меняются): {inOpenZone.Count}; изоляторы и ИПР без ЗКПС: {noZkps.Count} (очистится у {noZkpsToClear.Count}). Для записи повторите с dryRun=false."
-                    : failures.Count > 0 ? $"ЗКПС не записаны: ошибок {failures.Count}." : $"Записано ARBM_ЗКПС: {changed}, очищено вне зон: {cleared}. Отменить можно через Ctrl+Z.",
+                    : failures.Count > 0 ? $"ЗКПС не записаны: {string.Join("; ", failures.Take(5))}." : $"Записано ARBM_ЗКПС: {changed}, очищено вне зон: {cleared}. Отменить можно через Ctrl+Z.",
             };
         }
 
@@ -292,16 +305,8 @@ namespace PluginForRevit2022.Core
             return 0;
         }
 
-        /// <summary>
-        /// Уровень устройства: «Уровень»; у семейств на грани он бывает пуст — уровень основы, иначе по высоте точки.
-        /// </summary>
-        private static ElementId LevelOf(FamilyInstance device)
-        {
-            if (device.LevelId != ElementId.InvalidElementId) return device.LevelId;
-            if (device.Host is Level hostLevel) return hostLevel.Id;
-            if (device.Host != null && device.Host.LevelId != ElementId.InvalidElementId) return device.Host.LevelId;
-            XYZ p = (device.Location as LocationPoint)?.Point;
-            return p == null ? ElementId.InvalidElementId : CableWalk.LevelByZ(device.Document, p)?.Id ?? ElementId.InvalidElementId;
-        }
+        /// <summary>Уровень устройства для графа — общее правило <see cref="ElementLevels"/>, как в журнале.</summary>
+        private static ElementId LevelOf(FamilyInstance device) =>
+            RevitIds.ToElementId(ElementLevels.GraphLevel(device, MarkingSettings.CurrentFloorParameter(), true));
     }
 }

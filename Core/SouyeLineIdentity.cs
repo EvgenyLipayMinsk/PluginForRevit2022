@@ -12,6 +12,13 @@ namespace PluginForRevit2022.Core
         public const string DialogTitle = "Ошибка в раскладке трасс СОУЭ";
 
         public SouyeRouteLayoutException(string message) : base(message) { }
+
+        public SouyeRouteLayoutException(string message, TunnelFailure failure) : base(message)
+        {
+            Failure = failure;
+        }
+
+        internal TunnelFailure Failure { get; }
     }
 
     internal static class SouyeLineIdentity
@@ -52,11 +59,11 @@ namespace PluginForRevit2022.Core
         }
 
         public static bool IsDevice(Element element) =>
-            element.Category != null && RevitIds.IdOf(element.Category.Id) == (long)BuiltInCategory.OST_NurseCallDevices;
+            element.Category != null && RevitIds.IdOf(element.Category.Id) == (long)DeviceCategories.NurseCall;
 
         public static bool IsRack(Element element) =>
             element is FamilyInstance instance && instance.SuperComponent == null &&
-            instance.Category != null && RevitIds.IdOf(instance.Category.Id) == (long)BuiltInCategory.OST_ElectricalEquipment;
+            instance.Category != null && RevitIds.IdOf(instance.Category.Id) == (long)DeviceCategories.Controller;
 
         public static string Read(Element element, string parameter) => RevitText.FindParameter(element, parameter)?.AsString()?.Trim();
 
@@ -94,7 +101,7 @@ namespace PluginForRevit2022.Core
             RackContains(element, rack);
 
         public static IEnumerable<FamilyInstance> Racks(Document doc, string comments = null) =>
-            new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_ElectricalEquipment)
+            new FilteredElementCollector(doc).OfCategory(DeviceCategories.Controller)
                 .WhereElementIsNotElementType().OfType<FamilyInstance>().Where(rack => IsRack(rack) &&
                     (string.IsNullOrWhiteSpace(comments) || DeviceMarkingOperations.HasComment(rack, comments)));
 

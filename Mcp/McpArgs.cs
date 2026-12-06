@@ -21,6 +21,9 @@ namespace PluginForRevit2022.Mcp
 
         private object Raw(string key) => _values.TryGetValue(key, out object value) ? value : null;
 
+        public bool HasValue(string key) => Raw(key) != null;
+        public bool HasKey(string key) => _values.ContainsKey(key);
+
         public string String(string key)
         {
             string value = Raw(key)?.ToString();

@@ -15,9 +15,8 @@ namespace PluginForRevit2022.Core.Clashes
     /// Revit удаляет одни сегменты и создаёт другие, ID из отчёта Navisworks перестаёт существовать.
     /// Пока Revit открыт, запоминаем оси сегментов. Замена записывается, когда ось удалённого сегмента занял другой
     /// (соединение — в той же или в одной из следующих операций) или когда сегмент укоротился, а на освободившейся
-    /// части его оси появился новый (разделение). Замены копятся в памяти и пишутся в файл при сохранении,
-    /// синхронизации, закрытии, показе коллизии и выгрузке — только те, что подтверждает модель (отменённые
-    /// операции отбрасываются). Файл на модель: %AppData%\AerBIM\idmap\&lt;модель&gt;.txt (старый ID, новые ID, когда, кто).
+    /// части его оси появился новый (разделение). В файл попадают замены после успешного сохранения
+    /// или синхронизации. Перед показом коллизии и выгрузкой текущие замены доступны в памяти. Файл на модель: %AppData%\AerBIM\idmap\&lt;модель&gt;.txt (старый ID, новые ID, когда, кто).
     /// Соединительные детали: удалённая деталь заменяется новой деталью того же семейства, подключённой к тем же
     /// лоткам (с учётом их замен), а если связи не помогли — новой деталью того же семейства в пределах 50 мм.
     /// </summary>
@@ -64,11 +63,16 @@ namespace PluginForRevit2022.Core.Clashes
             public Dictionary<long, (Fit fit, int op)> FitGraveyard = new Dictionary<long, (Fit, int)>();
             public HashSet<long> AddedFits = new HashSet<long>();
             public int Op;
+            public int? ClosingId;
         }
 
         private static readonly List<State> States = new List<State>();
         private static readonly Dictionary<string, (DateTime stamp, Dictionary<long, HashSet<long>> map, HashSet<string> users)> Read =
             new Dictionary<string, (DateTime, Dictionary<long, HashSet<long>>, HashSet<string>)>();
+        private static readonly Dictionary<string, List<Change>> SavedToWrite =
+            new Dictionary<string, List<Change>>(StringComparer.OrdinalIgnoreCase);
+        private static volatile Dictionary<string, Change[]> _liveChanges =
+            new Dictionary<string, Change[]>(StringComparer.OrdinalIgnoreCase);
         private static string _user = "";
 
         public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AerBIM", "idmap");
@@ -77,13 +81,23 @@ namespace PluginForRevit2022.Core.Clashes
         {
             app.DocumentOpened += (s, e) => Safe(() => Remember(e.Document));
             app.DocumentCreated += (s, e) => Safe(() => Remember(e.Document));
-            app.DocumentSaving += (s, e) => Safe(() => Flush(e.Document));
-            app.DocumentSavingAs += (s, e) => Safe(() => Flush(e.Document));
-            app.DocumentSynchronizingWithCentral += (s, e) => Safe(() => Flush(e.Document));
+            app.DocumentSaved += (s, e) => Safe(() => { if (e.Status == RevitAPIEventStatus.Succeeded) Saved(e.Document); });
+            app.DocumentSavedAs += (s, e) => Safe(() => { if (e.Status == RevitAPIEventStatus.Succeeded) Saved(e.Document); });
+            app.DocumentSynchronizedWithCentral += (s, e) => Safe(() => { if (e.Status == RevitAPIEventStatus.Succeeded) Saved(e.Document); });
             app.DocumentClosing += (s, e) => Safe(() =>
             {
-                Flush(e.Document);
-                States.RemoveAll(x => Same(x.Doc, e.Document));
+                State state = StateOf(e.Document);
+                if (state != null) state.ClosingId = e.DocumentId;
+            });
+            app.DocumentClosed += (s, e) => Safe(() =>
+            {
+                if (e.Status != RevitAPIEventStatus.Succeeded) return;
+                State state = States.FirstOrDefault(x => x.ClosingId == e.DocumentId);
+                if (state == null) return;
+                int pending = state.Pending.Count + state.FitGraveyard.Count;
+                if (pending > 0) PluginLog.Info("idmap.discard", $"{state.Key} | не сохранено, {pending} замен отброшено");
+                States.Remove(state);
+                FlushAll();
             });
             app.DocumentChanged += (s, e) => Safe(() => Changed(e));
         }
@@ -267,20 +281,47 @@ namespace PluginForRevit2022.Core.Clashes
             return overlap > MinOverlapFt;
         }
 
-        /// <summary>Все открытые проекты (перед показом коллизии и выгрузкой). Только в контексте Revit API.</summary>
+        /// <summary>Обновляет данные для навигатора и Excel. Незаписанные изменения модели доступны только в памяти.</summary>
         public static void FlushAll()
         {
-            foreach (State st in States.ToList()) Safe(() => Flush(st.Doc));
+            FlushSaved();
+            var live = new Dictionary<string, Change[]>(StringComparer.OrdinalIgnoreCase);
+            foreach (State state in States.Where(item => item.Doc.IsValidObject))
+                Safe(() => live[state.Key] = Gather(state, useSavedState: false).ToArray());
+            foreach (var pair in SavedToWrite)
+                live[pair.Key] = pair.Value.Concat(live.TryGetValue(pair.Key, out Change[] current)
+                    ? current : Array.Empty<Change>()).ToArray();
+            _liveChanges = live;
         }
 
-        /// <summary>
-        /// Записывает накопленные замены, которые подтверждает модель: новые ID существуют, а старый удалён
-        /// (или сохранился сам при разделении). Отменённые операции так отсеиваются; повтор (Redo) вернёт те же ID.
-        /// </summary>
-        private static void Flush(Document doc)
+        private static void Saved(Document doc)
         {
-            State st = StateOf(doc);
-            if (st == null || !doc.IsValidObject || (st.Pending.Count == 0 && st.FitGraveyard.Count == 0)) return;
+            State state = StateOf(doc);
+            if (state == null || !doc.IsValidObject) return;
+            state.Key = ModelKey(doc);
+            List<Change> confirmed = Gather(state, useSavedState: true);
+            if (confirmed.Count > 0)
+            {
+                if (!SavedToWrite.TryGetValue(state.Key, out List<Change> saved))
+                    SavedToWrite[state.Key] = saved = new List<Change>();
+                saved.AddRange(confirmed);
+            }
+            FlushAll();
+        }
+
+        private static void FlushSaved()
+        {
+            foreach (var pair in SavedToWrite.ToArray())
+                Safe(() =>
+                {
+                    Write(pair.Key, pair.Value);
+                    SavedToWrite.Remove(pair.Key);
+                });
+        }
+
+        private static List<Change> Gather(State st, bool useSavedState)
+        {
+            Document doc = st.Doc;
             Func<long, bool> exists = id => doc.GetElement(RevitIds.ToElementId(id)) != null;
             var confirmed = new List<Change>();
             foreach (Change c in st.Pending)
@@ -291,17 +332,17 @@ namespace PluginForRevit2022.Core.Clashes
                 if (now.Count == 0 || (now.Count == 1 && now[0] == c.Old)) continue; // разделение отменили
                 confirmed.Add(new Change { Old = c.Old, Now = now, When = c.When, User = c.User });
             }
-            st.Pending.Clear();
-            Write(st.Key, confirmed);
-
-            // Детали — после лотков: их замены уже в журнале
-            Dictionary<long, HashSet<long>> map = MapFor(st.Key);
+            // Детали используют подтверждённые замены лотков, в том числе ещё не записанные.
+            var map = WithChanges(MapFor(st.Key), SavedToWrite.TryGetValue(st.Key, out List<Change> saved)
+                ? saved.Concat(confirmed) : confirmed);
+            var unusedFits = new HashSet<long>(st.AddedFits);
+            var completedFits = new List<long>();
             string when = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
             var fits = new List<Change>();
             foreach (long g in st.FitGraveyard.Keys.ToList())
             {
                 Fit old = st.FitGraveyard[g].fit;
-                if (exists(g)) { st.FitGraveyard.Remove(g); continue; } // удаление отменили
+                if (exists(g)) { completedFits.Add(g); continue; } // удаление отменили
                 // Лотки, к которым была подключена деталь, — какими они стали сейчас
                 var trays = new HashSet<long>();
                 foreach (long tray in old.Trays)
@@ -309,7 +350,7 @@ namespace PluginForRevit2022.Core.Clashes
                     if (exists(tray)) trays.Add(tray);
                     else if (map != null) trays.UnionWith(ResolveIn(map, tray).Where(exists));
                 }
-                var candidates = st.AddedFits.Where(exists)
+                var candidates = unusedFits.Where(exists)
                     .Select(id => (id, fit: FitOf(doc.GetElement(RevitIds.ToElementId(id)))))
                     .Where(x => x.fit != null && x.fit.Category == old.Category && x.fit.Family == old.Family)
                     .ToList();
@@ -322,12 +363,19 @@ namespace PluginForRevit2022.Core.Clashes
                 if (best != null)
                 {
                     fits.Add(new Change { Old = g, Now = new List<long> { best.Value }, When = when, User = _user });
-                    st.AddedFits.Remove(best.Value); // одна новая деталь заменяет одну удалённую
-                    st.FitGraveyard.Remove(g);
+                    unusedFits.Remove(best.Value); // одна новая деталь заменяет одну удалённую
+                    completedFits.Add(g);
                 }
-                else if (st.Op - st.FitGraveyard[g].op > GraveyardOps) st.FitGraveyard.Remove(g);
+                else if (st.Op - st.FitGraveyard[g].op > GraveyardOps) completedFits.Add(g);
             }
-            Write(st.Key, fits);
+            if (useSavedState)
+            {
+                st.Pending.Clear();
+                foreach (long id in completedFits) st.FitGraveyard.Remove(id);
+                st.AddedFits.IntersectWith(unusedFits);
+            }
+            confirmed.AddRange(fits);
+            return confirmed;
         }
 
         private static void Write(string key, List<Change> changes)
@@ -344,13 +392,12 @@ namespace PluginForRevit2022.Core.Clashes
             {
                 try
                 {
-                    using (var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite))
-                        fs.Write(bytes, 0, bytes.Length);
+                    IdJournalText.Append(path, bytes);
                     break;
                 }
                 catch (IOException) when (attempt < 5) { Thread.Sleep(100); }
             }
-            Read.Remove(key); // перечитать при следующем запросе
+            lock (Read) Read.Remove(key); // перечитать при следующем запросе
             PluginLog.Info("idmap.change", key + " | " + string.Join("; ", changes.Select(c => c.Old + "→" + string.Join(",", c.Now))));
         }
 
@@ -360,8 +407,30 @@ namespace PluginForRevit2022.Core.Clashes
         /// </summary>
         public static List<long> Resolve(string reportFile, long id)
         {
-            Dictionary<long, HashSet<long>> map = MapFor(ClashRevit.Normalize(reportFile));
+            string key = ClashRevit.Normalize(reportFile);
+            Dictionary<long, HashSet<long>> map = MapFor(key);
+            var live = _liveChanges;
+            if (!string.IsNullOrEmpty(key))
+            {
+                if (!live.TryGetValue(key, out Change[] changes))
+                    changes = live.Where(pair => string.Equals(key, pair.Key + "_" + _user, StringComparison.OrdinalIgnoreCase))
+                        .Select(pair => pair.Value).FirstOrDefault();
+                if (changes != null && changes.Length > 0) map = WithChanges(map, changes);
+            }
             return map == null ? new List<long>() : ResolveIn(map, id);
+        }
+
+        private static Dictionary<long, HashSet<long>> WithChanges(Dictionary<long, HashSet<long>> baseline, IEnumerable<Change> changes)
+        {
+            var map = baseline?.ToDictionary(pair => pair.Key, pair => new HashSet<long>(pair.Value))
+                ?? new Dictionary<long, HashSet<long>>();
+            foreach (Change change in changes)
+            {
+                if (!map.TryGetValue(change.Old, out HashSet<long> next)) map[change.Old] = next = new HashSet<long>();
+                if (!change.Now.Contains(change.Old)) next.Remove(change.Old);
+                next.UnionWith(change.Now);
+            }
+            return map;
         }
 
         private static List<long> ResolveIn(Dictionary<long, HashSet<long>> map, long id)
@@ -412,14 +481,15 @@ namespace PluginForRevit2022.Core.Clashes
             {
                 if (!File.Exists(path)) return null;
                 DateTime stamp = File.GetLastWriteTimeUtc(path);
-                if (Read.TryGetValue(key, out var cached) && cached.stamp == stamp) return (cached.map, cached.users);
+                lock (Read)
+                    if (Read.TryGetValue(key, out var cached) && cached.stamp == stamp) return (cached.map, cached.users);
                 string text;
                 using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (var reader = new StreamReader(fs, Encoding.UTF8))
                     text = reader.ReadToEnd();
                 var map = new Dictionary<long, HashSet<long>>();
                 var users = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (string line in text.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries))
+                foreach (string line in IdJournalText.CompleteLines(text))
                 {
                     string[] f = line.Split('\t');
                     if (f.Length < 2 || !long.TryParse(f[0], out long old)) continue;
@@ -430,7 +500,7 @@ namespace PluginForRevit2022.Core.Clashes
                     if (!now.Contains(old)) set.Remove(old);
                     set.UnionWith(now);
                 }
-                Read[key] = (stamp, map, users);
+                lock (Read) Read[key] = (stamp, map, users);
                 return (map, users);
             }
             catch (Exception ex)

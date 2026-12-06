@@ -10,6 +10,7 @@ using PluginForRevit2022.Core;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -85,7 +86,7 @@ namespace ARBM.CableJournalExporter.Commands
                     // Фильтр ограничивает выбор только контроллерами СОУЭ (OST_ElectricalEquipment)
                     // EN: Filter restricts selection to only SOUYÉ controllers (OST_ElectricalEquipment)
                     var filter = new CommentsFilter(null,
-                         BuiltInCategory.OST_ElectricalEquipment, BuiltInCategory.OST_NurseCallDevices);
+                         DeviceCategories.Controller, DeviceCategories.NurseCall);
                     
                     var reference = uiDoc.Selection.PickObject(
                         ObjectType.Element,
@@ -96,9 +97,7 @@ namespace ARBM.CableJournalExporter.Commands
                         return Result.Cancelled;
 
                     controllerElement = doc.GetElement(reference);
-                    var commentsValue = controllerElement
-                        .get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
-                        ?.AsString();
+                    var commentsValue = PluginForRevit2022.Core.CommentsKey.Of(controllerElement);
 
                     if (string.IsNullOrWhiteSpace(commentsValue))
                     {
@@ -136,44 +135,24 @@ namespace ARBM.CableJournalExporter.Commands
                 // =================================================================
 
                 var parameterStandardDialog = new TaskDialog("Выбор стандарта параметров");
-                parameterStandardDialog.MainInstruction = "Выберите стандарт именования параметров для элементов СОУЭ:";
+                parameterStandardDialog.MainInstruction = "Для расчёта КЖ СОУЭ доступен стандарт ADSK";
                 string floorParameter = PluginForRevit2022.Core.MarkingSettings.CurrentFloorParameter();
                 parameterStandardDialog.MainContent =
-                    "ЭОМ — мощность из ЭОМ_Мощность_Номинальная\n\n" +
                     "ADSK — мощность из ADSK_Номинальная мощность\n\n" +
+                    "Для стандарта ЭОМ требуется утверждённый GUID параметра «ЭОМ_Мощность_Номинальная».\n\n" +
                     $"Этаж — из «{floorParameter}» (задаётся в «Настройках маркировки» → «Параметр этажа»).";
 
-                parameterStandardDialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "ЭОМ стандарт");
-                parameterStandardDialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink2, "ADSK стандарт");
+                parameterStandardDialog.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "Продолжить со стандартом ADSK");
                 parameterStandardDialog.CommonButtons = TaskDialogCommonButtons.Cancel;
                 parameterStandardDialog.DefaultButton = TaskDialogResult.CommandLink1;
 
                 var standardDialogResult = parameterStandardDialog.Show();
 
-                if (standardDialogResult == TaskDialogResult.Cancel)
+                if (standardDialogResult != TaskDialogResult.CommandLink1)
                     return Result.Cancelled;
 
-                SouyeParameterStandard selectedStandard;
-                if (standardDialogResult == TaskDialogResult.CommandLink1)
-                {
-                    selectedStandard = SouyeParameterStandard.Eom;
-                    ExecutionLogger.Log(
-                        "ExportSouyeCableJournalCommand",
-                        "parameter_standard_selected",
-                        details: "standard=EOM");
-                }
-                else if (standardDialogResult == TaskDialogResult.CommandLink2)
-                {
-                    selectedStandard = SouyeParameterStandard.Adsk;
-                    ExecutionLogger.Log(
-                        "ExportSouyeCableJournalCommand",
-                        "parameter_standard_selected",
-                        details: "standard=ADSK");
-                }
-                else
-                {
-                    return Result.Cancelled;
-                }
+                SouyeParameterStandard selectedStandard = SouyeParameterStandard.Adsk;
+                ExecutionLogger.Log("ExportSouyeCableJournalCommand", "parameter_standard_selected", details: "standard=ADSK");
 
                 // =================================================================
                 // БЛОК 4️⃣: Выбор файла шаблона Excel
@@ -274,7 +253,10 @@ namespace ARBM.CableJournalExporter.Commands
                 var innerCalculator = loggedCalculator.Inner;  // ✓ Получаем доступ к внутреннему объекту
 
                 // Или используем логированный кальулятор напрямую с SouyeCableRecordBuilder
-                var builder = new SouyeCableRecordBuilder(doc, mode, PluginForRevit2022.Core.MarkingSettings.CableFactor("souye"));
+                var builder = new SouyeCableRecordBuilder(doc, mode, PluginForRevit2022.Core.MarkingSettings.CableFactor("souye"))
+                {
+                    AllowPartialResult = PluginForRevit2022.Core.MarkingSettings.CurrentJournal().PartialSouyeJournal,
+                };
 
                 SouyeBuildResult buildResult = null;
                 try
@@ -355,7 +337,14 @@ namespace ARBM.CableJournalExporter.Commands
                 try
                 {
                     PluginForRevit2022.Core.MarkingSettings.ApplyLineReserve(records);
-                    exporter.ExportCableRecords(templatePath, outputPath, records);
+                    exporter.ExportCableRecords(templatePath, outputPath, records, loopSummaries);
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    string reason = $"Не удалось сохранить кабельный журнал «{outputPath}». {ex.Message}";
+                    PluginLog.Warn("journal.СОУЭ.export", reason);
+                    TaskDialog.Show("Кабельный журнал СОУЭ", reason);
+                    return Result.Failed;
                 }
                 finally
                 {
@@ -375,7 +364,7 @@ namespace ARBM.CableJournalExporter.Commands
                 // Останавливаем секундомер
                 stopwatch.Stop();
 
-                ShowSummary(loopSummaries, records.Count, outputPath, stopwatch.Elapsed);
+                ShowSummary(loopSummaries, buildResult.SectionWarnings.ToList(), records.Count, outputPath, stopwatch.Elapsed);
 
                 ExecutionLogger.Log(
                     "ExportSouyeCableJournalCommand",
@@ -437,6 +426,7 @@ namespace ARBM.CableJournalExporter.Commands
         /// </summary>
         private static void ShowSummary(
             List<SouyeLoopSummary> loopSummaries,
+            IReadOnlyList<string> sectionWarnings,
             int totalRecords,
             string outputPath,
             TimeSpan executionTime)
@@ -464,15 +454,18 @@ namespace ARBM.CableJournalExporter.Commands
                     : summary.TotalPower.ToString("F2");
 
                 int lengthInt = (int)Math.Round(summary.TotalLength);
-                string sectionStr = SouyeCableCatalog.FormatCrossSection(summary.CalculatedSection);
-                string cableStr = $"{summary.CableSpec?.CableType} {summary.CableSpec?.CableCategory}";
+                string lengthStr = !summary.SectionConfirmed && summary.UnconfirmedSegmentCount == summary.DeviceCount
+                    ? "не определена" : $"{lengthInt}м";
+                string sectionStr = summary.SectionConfirmed ? SouyeCableCatalog.FormatCrossSection(summary.CalculatedSection) : "не определено";
+                string cableStr = summary.CableSpec == null ? "Кабель не подобран" :
+                    $"{summary.CableSpec.CableType} {summary.CableSpec.CableCategory}";
 
                 dataRows.Add(new[]
                 {
                     summary.DeviceNumber.HasValue ? $"Пр.{summary.DeviceNumber} {prefixes[0]}{summary.LoopAddress}" : $"{prefixes[0]}{summary.LoopAddress}",
                     $"{prefixes[1]}{summary.DeviceCount}",
                     $"{prefixes[2]}{powerStr}",
-                    $"{prefixes[3]}{lengthInt}м",
+                    $"{prefixes[3]}{lengthStr}",
                     $"{prefixes[4]}{sectionStr}",
                     $"{prefixes[5]}{cableStr}"
                 });
@@ -548,7 +541,13 @@ namespace ARBM.CableJournalExporter.Commands
             }
 
             var dialog = new TaskDialog("Экспорт КЖ СОУЭ — Готово");
-            dialog.MainInstruction = "Кабельный журнал СОУЭ успешно сформирован.";
+            dialog.MainInstruction = "Кабельный журнал СОУЭ сохранён.";
+            if (sectionWarnings.Count > 0)
+            {
+                dialog.MainInstruction = $"КЖ СОУЭ сохранён. Кабель не подобран для шлейфов: {sectionWarnings.Count}.";
+                dialog.MainIcon = TaskDialogIcon.TaskDialogIconWarning;
+                dialog.ExpandedContent = string.Join("\n", sectionWarnings);
+            }
             dialog.MainContent = sb.ToString();
             dialog.CommonButtons = TaskDialogCommonButtons.Ok;
             dialog.Show();

@@ -63,14 +63,13 @@ namespace ARBM.CableJournalExporter.Services
                 // Get all APS controllers (OST_ElectricalEquipment) filtered by Comments
                 // =================================================================
                 var allControllers = new FilteredElementCollector(doc)
-                    .OfCategory(BuiltInCategory.OST_ElectricalEquipment)
+                    .OfCategory(DeviceCategories.Controller)
                     .WhereElementIsNotElementType()
                     .OfType<FamilyInstance>()
                     .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
                     .Where(c =>
                     {
-                        string comments = c.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                        return string.Equals(comments?.Trim(), param?.Trim(), StringComparison.OrdinalIgnoreCase);
+                        return PluginForRevit2022.Core.CommentsKey.Matches(c, param);
                     })
                     .ToList();
 
@@ -144,18 +143,18 @@ namespace ARBM.CableJournalExporter.Services
                 // Get APS devices with parameter validation
                 // =================================================================
                 var devices = new FilteredElementCollector(doc)
-                    .OfCategory(BuiltInCategory.OST_DataDevices)
+                    .OfCategory(DeviceCategories.Data)
                     .WhereElementIsNotElementType()
                     .OfType<FamilyInstance>()
                     .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
                     .Where(d =>
                     {
-                        string comments = d.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                        if (!string.Equals(comments?.Trim(), param?.Trim(), StringComparison.OrdinalIgnoreCase))
+                        if (!PluginForRevit2022.Core.CommentsKey.Matches(d, param))
                             return false;
 
                         if (connectionLine != null && PluginForRevit2022.Core.DeviceLineOperations.KeyOf(d) != connectionLine)
                             return false;
+                        if (IsUnmarked(d)) return false;
                         string empty = EmptyDeviceParams(d);
                         if (empty != null) _skipped.Add($"устройство id {d.Id}: не заполнено {empty}");
                         return empty == null;
@@ -164,18 +163,18 @@ namespace ARBM.CableJournalExporter.Services
 
                 // Добавляем устройства из категории OST_FireAlarmDevices
                 var fireAlarmDevices = new FilteredElementCollector(doc)
-                    .OfCategory(BuiltInCategory.OST_FireAlarmDevices)
+                    .OfCategory(DeviceCategories.FireAlarm)
                     .WhereElementIsNotElementType()
                     .OfType<FamilyInstance>()
                     .Where(x => x.SuperComponent == null) // вложенные семейства — часть родителя
                     .Where(d =>
                     {
-                        string comments = d.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString();
-                        if (!string.Equals(comments?.Trim(), param?.Trim(), StringComparison.OrdinalIgnoreCase))
+                        if (!PluginForRevit2022.Core.CommentsKey.Matches(d, param))
                             return false;
 
                         if (connectionLine != null && PluginForRevit2022.Core.DeviceLineOperations.KeyOf(d) != connectionLine)
                             return false;
+                        if (IsUnmarked(d)) return false;
                         string empty = EmptyDeviceParams(d);
                         if (empty != null) _skipped.Add($"устройство id {d.Id}: не заполнено {empty}");
                         return empty == null;
@@ -218,27 +217,6 @@ namespace ARBM.CableJournalExporter.Services
                 // 1.9: Валидировать наличие петель и количество устройств в петле
                 // Validate loops and device count per loop
                 // =================================================================
-                if (connectionLine == null)
-                {
-                    var orders = PluginForRevit2022.Core.LineConnectionOrder.Read(doc);
-                    foreach (var controller in result)
-                    foreach (var loop in controller.Loops)
-                    {
-                        string key = PluginForRevit2022.Core.DeviceLineOperations.KeyOf(loop.Devices[0].BaseInfo.Element);
-                        if (key == null || !orders.TryGetValue(key, out var saved)) continue;
-                        try
-                        {
-                            var byId = loop.Devices.ToDictionary(d => d.BaseInfo.Element.UniqueId);
-                            var order = PluginForRevit2022.Core.LineConnectionOrder.Ordered(loop.Devices.Select(d => (FamilyInstance)d.BaseInfo.Element), saved.Order);
-                            loop.Devices = order.Select(d => byId[d.UniqueId]).ToList();
-                        }
-                        catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
-                        {
-                            TaskDialog.Show("Порядок подключения", $"Прибор {controller.ControllerId}, шлейф {loop.LoopNumber}. {ex.Message}");
-                            return new List<ApsControllerWithLoops>();
-                        }
-                    }
-                }
                 if (!_validator.ValidateApsControllersLoops(result))
                     return new List<ApsControllerWithLoops>();
 
@@ -275,7 +253,7 @@ namespace ARBM.CableJournalExporter.Services
         /// 1. Группирует контроллеры по номеру корпуса (BuildingCode)
         /// 2. Внутри каждой группы сортирует по номеру прибора (DeviceNumber)
         /// 3. Для каждого контроллера находит его устройства
-        /// 4. Проверяет, не превышает ли ARBM_Номер линии MaxObjectLines
+        /// 4. Исключает устройства с недопустимым номером линии АПС
         /// 5. Группирует устройства по объектовым линиям
         /// 6. Создаёт ApsControllerWithLoops с ApsLoopGroup
         /// 
@@ -286,6 +264,11 @@ namespace ARBM.CableJournalExporter.Services
         // Что не попало в журнал и почему — одно сообщение в конце сбора (в MCP — в messages)
         private readonly List<string> _skipped = new List<string>();
         private readonly HashSet<ElementId> _skippedIds = new HashSet<ElementId>();
+
+        private static bool IsUnmarked(Element device) =>
+            new[] { DeviceMarkingOperations.ParamBuilding, DeviceMarkingOperations.ParamController,
+                DeviceMarkingOperations.ParamLine, DeviceMarkingOperations.ParamAddress, DeviceMarkingOperations.ParamMark }
+                .All(name => string.IsNullOrWhiteSpace(RevitText.FindParameter(device, name)?.AsString()));
 
         private string EmptyDeviceParams(FamilyInstance d)
         {
@@ -351,7 +334,16 @@ namespace ARBM.CableJournalExporter.Services
                 var parsedDevices = new List<ApsDeviceInfo>();
                 foreach (var d in controllerDevices)
                 {
-                    if (_parser.ParseDevice(d) is ApsDeviceInfo info) parsedDevices.Add(info);
+                    if (_parser.ParseDevice(d) is ApsDeviceInfo info)
+                    {
+                        if (DeviceMarkingOperations.IsApsLineNumber(info.LineNumber))
+                            parsedDevices.Add(info);
+                        else
+                        {
+                            _skipped.Add($"Прибор {controllerId.DeviceNumber}, линия {info.LineNumber}: допустимы 1..{DeviceMarkingOperations.MaxApsLine} (ID {RevitIds.IdOf(d.Id)}).");
+                            _skippedIds.Add(d.Id);
+                        }
+                    }
                     else
                     {
                         _skipped.Add($"устройство id {d.Id}: «{_parser.FloorParameter}», номер линии или номер в линии не числом");
@@ -361,19 +353,6 @@ namespace ARBM.CableJournalExporter.Services
 
                 if (!parsedDevices.Any())
                     continue;
-
-                // ⛔ КРИТИЧЕСКАЯ ПРОВЕРКА: номер линии превышает MaxObjectLines
-                // Это критическая ошибка — нельзя продолжать выполнение
-                var deviceLinesExceeding = parsedDevices
-                    .Where(d => d.LineNumber > apsController.Capabilities.MaxObjectLines)
-                    .ToList();
-
-                if (deviceLinesExceeding.Any())
-                {
-                    // Показываем ошибку и завершаем вызывающий метод
-                    ShowLineNumberExceedingMessage(deviceLinesExceeding, apsController);
-                    return new List<ApsControllerWithLoops>(); // ⛔ Завершаем метод
-                }
 
                 // Группируем устройства по номерам линий
                 var loopGroups = parsedDevices
@@ -452,30 +431,5 @@ namespace ARBM.CableJournalExporter.Services
             TaskDialog.Show("Ошибка валидации контроллеров", errorMessage);
         }
 
-        /// <summary>
-        /// Показывает сообщение об ошибке для устройств с номером линии, превышающим максимум.
-        /// Это критическая ошибка, требующая исправления данных.
-        /// EN: Shows error message for devices with line number exceeding maximum.
-        /// This is a critical error requiring data correction.
-        /// </summary>
-        private void ShowLineNumberExceedingMessage(List<ApsDeviceInfo> devices, ApsController controller)
-        {
-            var errorMessage = $"⛔ КРИТИЧЕСКАЯ ОШИБКА: Обнаружены устройства с номером линии, превышающим MaxObjectLines\n\n" +
-                             $"Контроллер: {controller.ControllerId}\n" +
-                             $"Максимальное количество линий: {controller.Capabilities.MaxObjectLines}\n\n" +
-                             $"Проблемные устройства:\n";
-
-            foreach (var device in devices)
-            {
-                errorMessage += $"\n  ID элемента: {device.BaseInfo.Element.Id}\n";
-                errorMessage += $"  Имя: {device.BaseInfo.Name}\n";
-                errorMessage += $"  ARBM_Номер линии: {device.LineNumber}\n";
-            }
-
-            errorMessage += $"\n\n⚠️ ВЫПОЛНЕНИЕ КОМАНДЫ ОСТАНОВЛЕНО\n" +
-                           $"Исправьте номера линий в параметре ARBM_Номер линии и повторите операцию.";
-
-            TaskDialog.Show("Критическая ошибка валидации линий", errorMessage);
-        }
     }
 }

@@ -12,7 +12,8 @@ namespace PluginForRevit2022.Mcp
     /// </summary>
     internal sealed class McpEventQueue : IExternalEventHandler
     {
-        private readonly ConcurrentQueue<Action<UIApplication>> _queue = new ConcurrentQueue<Action<UIApplication>>();
+        private readonly ConcurrentQueue<(McpRequest Request, Func<bool> IsCurrent, Action<UIApplication> Run)> _queue =
+            new ConcurrentQueue<(McpRequest Request, Func<bool> IsCurrent, Action<UIApplication> Run)>();
         private readonly ExternalEvent _externalEvent;
 
         public McpEventQueue()
@@ -20,14 +21,9 @@ namespace PluginForRevit2022.Mcp
             _externalEvent = ExternalEvent.Create(this);
         }
 
-        public void Enqueue(Action<UIApplication> action)
+        public void Enqueue(McpRequest request, Func<bool> isCurrent, Action<UIApplication> action)
         {
-            if (action == null)
-            {
-                return;
-            }
-
-            _queue.Enqueue(action);
+            _queue.Enqueue((request, isCurrent, action));
             ExternalEventRequest result = _externalEvent.Raise();
             if (result != ExternalEventRequest.Accepted && result != ExternalEventRequest.Pending)
             {
@@ -37,11 +33,16 @@ namespace PluginForRevit2022.Mcp
 
         public void Execute(UIApplication app)
         {
-            while (_queue.TryDequeue(out Action<UIApplication> action))
+            while (_queue.TryDequeue(out var command))
             {
+                if (!command.IsCurrent())
+                {
+                    Discard(command.Request);
+                    continue;
+                }
                 try
                 {
-                    action(app);
+                    command.Run(app);
                 }
                 catch (Exception ex)
                 {
@@ -49,6 +50,14 @@ namespace PluginForRevit2022.Mcp
                 }
             }
         }
+
+        public void Clear()
+        {
+            while (_queue.TryDequeue(out var command)) Discard(command.Request);
+        }
+
+        private static void Discard(McpRequest request) =>
+            McpLog.Info($"отброшено: {request.CommandName} {request.RequestId}");
 
         public string GetName() => "AerBIM MCP command queue";
     }

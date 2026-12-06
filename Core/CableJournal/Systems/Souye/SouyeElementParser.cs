@@ -1,7 +1,9 @@
 using PluginForRevit2022.Core;
 using ARBM.CableJournalExporter.Systems.Souye.Models;
 using Autodesk.Revit.DB;
-using System.Linq;
+using System;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace ARBM.CableJournalExporter.Systems.Souye
 {
@@ -89,6 +91,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             string loopAddressRaw = legacy ? TryGetStringParam(element, ParamLoopAddress) : line;
             var elementMarkRaw = TryGetStringParam(element, ParamElementMark);
 
+            double? power = TryGetPowerWatts(element, _paramPower, out string powerProblem);
             var device = new SouyeDeviceInfo
             {
                 Element        = element,
@@ -99,7 +102,8 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 RackNumber     = ReadRackNumber(element),
                 UsesLegacyNumber = legacy,
                 ElementMarkRaw = elementMarkRaw,
-                Power          = TryGetDoubleParam(element, _paramPower),
+                Power          = power,
+                PowerProblem   = powerProblem,
             };
 
             // Попытка преобразовать строковые адреса в числа.
@@ -162,73 +166,57 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// Числовое значение параметра, или <c>null</c>, если параметр не найден,
         /// не задан или имеет несовместимый тип хранилища.
         /// </returns>
-        public double? TryGetDoubleParam(Element element, string paramName)
+        internal static double? TryGetPowerWatts(Element element, string paramName, out string problem)
         {
-            // 1. Сначала ищем в параметрах экземпляра
-            var param = RevitText.FindParameter(element, paramName);
-            
-            // 2. Если не нашли, ищем в параметрах типа
-            if (param == null && element.Document != null)
+            var parameter = RevitText.FindParameter(element, paramName);
+            if (parameter == null && element.Document?.GetElement(element.GetTypeId()) is ElementType type)
+                parameter = RevitText.FindParameter(type, paramName);
+
+            if (parameter == null || !parameter.HasValue)
             {
-                var elementType = element.Document.GetElement(element.GetTypeId()) as ElementType;
-                if (elementType != null)
-                {
-                    param = RevitText.FindParameter(elementType, paramName);
-                }
-            }
-
-            if (param == null || !param.HasValue)
-                return null;
-
-            // 3) Если параметр строковый — пробуем извлечь число из AsString()
-            if (param.StorageType == StorageType.String)
-            {
-                var raw = param.AsString();
-                var parsed = ExtractNumber(raw);
-                return parsed;
-            }
-
-            // 4) Если параметр Double — но имеет форматированное значение
-            //    (например "3 Вт"), то AsString() может быть null,
-            //    но AsValueString содержит нужное число.
-            if (param.StorageType == StorageType.Double)
-            {
-                var raw = param.AsValueString(); // "3 Вт"
-                var parsed = ExtractNumber(raw);
-
-                if (parsed != null)
-                    return parsed;
-
-                // fallback — если AsValueString не содержит числа
+                problem = "значение отсутствует";
                 return null;
             }
 
-            return null;
+            problem = null;
+            switch (parameter.StorageType)
+            {
+                case StorageType.String:
+                    string raw = parameter.AsString();
+                    if (ParsePowerText(raw) is double watts) return watts;
+                    problem = $"значение «{raw}»: ожидается одно число в Вт или кВт";
+                    return null;
+                case StorageType.Integer:
+                    return parameter.AsInteger();
+                case StorageType.Double:
+                    ForgeTypeId spec = RevitCompat.DataType(parameter.Definition);
+                    double native = parameter.AsDouble();
+                    if (spec == SpecTypeId.Number) return native;
+                    if (spec == SpecTypeId.ElectricalPower || spec == SpecTypeId.HvacPower)
+                        return UnitUtils.ConvertFromInternalUnits(native, UnitTypeId.Watts);
+                    problem = $"значение «{parameter.AsValueString() ?? native.ToString(CultureInfo.InvariantCulture)}»: тип «{spec?.TypeId}», ожидается мощность";
+                    return null;
+                default:
+                    problem = $"неподдерживаемый тип хранения «{parameter.StorageType}»";
+                    return null;
+            }
         }
-        
-        private double? ExtractNumber(string raw)
+
+        private static readonly Regex PowerText = new Regex(
+            @"\A\s*(?<number>[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+))\s*(?<unit>к\s*вт|k\s*w|вт|w)\s*\z",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        internal static double? ParsePowerText(string raw)
         {
-            if (string.IsNullOrWhiteSpace(raw))
+            Match match = PowerText.Match(raw ?? "");
+            if (!match.Success ||
+                !double.TryParse(match.Groups["number"].Value.Replace(',', '.'), NumberStyles.Float,
+                    CultureInfo.InvariantCulture, out double result))
                 return null;
-
-            // Оставляем только цифры, точку и запятую
-            var cleaned = new string(raw
-                .Where(c => char.IsDigit(c) || c == '.' || c == ',')
-                .ToArray());
-
-            if (string.IsNullOrWhiteSpace(cleaned))
-                return null;
-
-            // Пробуем парсить
-            if (double.TryParse(cleaned.Replace(',', '.'),
-                System.Globalization.NumberStyles.Any,
-                System.Globalization.CultureInfo.InvariantCulture,
-                out double result))
-            {
-                return result;
-            }
-
-            return null;
+            string unit = match.Groups["unit"].Value;
+            if (unit.StartsWith("к", StringComparison.OrdinalIgnoreCase) || unit.StartsWith("k", StringComparison.OrdinalIgnoreCase))
+                result *= 1000;
+            return double.IsNaN(result) || double.IsInfinity(result) ? (double?)null : result;
         }
 
         /// <summary>

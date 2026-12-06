@@ -78,7 +78,7 @@ namespace PluginForRevit2022
             var failures = new List<string>();
             using (var t = new Transaction(doc, "AerBIM: комментарии по рабочим наборам"))
             {
-                t.Start();
+                RevitTransactions.Start(t);
                 foreach (WorksetCommentRow row in rows.Where(r => !string.IsNullOrWhiteSpace(r.Comment)))
                 {
                     string value = row.Comment.Trim();
@@ -97,7 +97,8 @@ namespace PluginForRevit2022
                     }
                 }
                 if (dryRun || failures.Count > 0) t.RollBack();
-                else if (t.Commit() != TransactionStatus.Committed) throw new InvalidOperationException("Revit не применил изменения.");
+                else RevitTransactions.CommitOrThrow(t);
+                if (!dryRun && failures.Count > 0) written = 0;
             }
             return (written, same, other, busy, failures);
         }
@@ -243,7 +244,6 @@ namespace PluginForRevit2022
                               (preview.other > 0 ? $"\nС другим комментарием, не меняются: {preview.other} (включите «Перезаписывать», чтобы заменить)" : "") +
                               (preview.busy > 0 ? $"\nЗаняты другими пользователями, пропущены: {preview.busy}" : "") +
                               (nested ? $"\nВложенным семействам — как у родителя: {nestedCount}{(chosen.Count > 0 ? " (после записи по наборам может стать больше)" : "")}" : "");
-                MarkingSettings.SaveWorksetComments(_doc, _rows.ToDictionary(r => r.Workset, r => r.Comment));
                 if (preview.written == 0 && nestedCount == 0 && chosen.Count == 0)
                 {
                     MessageBox.Show(this, text + "\n\nМенять нечего.", Title);
@@ -252,10 +252,24 @@ namespace PluginForRevit2022
                 if (MessageBox.Show(this, text + "\n\nЗаписать?", Title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
                 var result = WorksetCommentOperations.Apply(_doc, chosen, overwrite, false);
+                if (result.failures.Count > 0)
+                {
+                    string details = string.Join("\n", result.failures.Take(15));
+                    PluginLog.Warn("worksets.comments", details);
+                    MessageBox.Show(this, "Комментарии не записаны:\n" + details, Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                string settingsWarning = "";
+                try { MarkingSettings.SaveWorksetComments(_doc, _rows.ToDictionary(r => r.Workset, r => r.Comment)); }
+                catch (Exception ex)
+                {
+                    settingsWarning = "\nНастройки наборов не сохранены: " + ex.Message;
+                    PluginLog.Warn("worksets.settings", ex.Message);
+                }
                 int nestedWritten = nested ? (int)NestedCommentOperations.Sync(_doc, null, overwrite, false)["changed"] : 0;
                 PluginLog.Info("worksets.comments", string.Join("; ", chosen.Select(r => r.Workset + "=" + r.Comment.Trim())) + $" | по наборам {result.written}, вложенным {nestedWritten}");
                 Reload();
-                MessageBox.Show(this, $"Записано по наборам: {result.written}" + (nested ? $"\nВложенным семействам: {nestedWritten}" : "") + "\n\nОтменить можно через Ctrl+Z.",
+                MessageBox.Show(this, $"Записано по наборам: {result.written}" + (nested ? $"\nВложенным семействам: {nestedWritten}" : "") + settingsWarning + "\n\nОтменить можно через Ctrl+Z.",
                     Title, MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)

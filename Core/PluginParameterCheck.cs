@@ -17,6 +17,7 @@ namespace PluginForRevit2022.Core
         public string Kind;
         public List<BuiltInCategory> RequiredCategories = new List<BuiltInCategory>();
         public List<string> MissingCategoryNames = new List<string>();
+        public List<string> ConflictingGuids = new List<string>();
 
         public bool CanFix => Kind == "missing" || Kind == "categories";
 
@@ -27,7 +28,7 @@ namespace PluginForRevit2022.Core
                 case "missing": return $"• {Name}: нет в проекте";
                 case "categories": return $"• {Name}: не привязан к категориям: {string.Join(", ", MissingCategoryNames)}";
                 case "type_binding": return $"• {Name}: привязан к типу, нужен экземпляр (исправьте вручную)";
-                default: return $"• {Name}: в проекте параметр с этим именем, но другим GUID (исправьте вручную)";
+                default: return $"• {Name}: ожидается GUID {Guid}, в проекте найден одноимённый параметр ({string.Join(", ", ConflictingGuids)}). Исправьте вручную.";
             }
         }
     }
@@ -36,6 +37,8 @@ namespace PluginForRevit2022.Core
     internal static class PluginParameterCheck
     {
         public const string SharedParameterFileName = "ARBM_ФОП_2026_v1.1_КЖ.txt";
+        public const string AddressCountName = "ARBM_SP_AddressCount";
+        internal const string AddressCountGuid = "79278cb1-963e-45ab-8a03-e268207fa96b";
 
         private const BuiltInCategory E = BuiltInCategory.OST_ElectricalEquipment;
         private const BuiltInCategory D = BuiltInCategory.OST_DataDevices;
@@ -57,6 +60,7 @@ namespace PluginForRevit2022.Core
             ("ARBM_Номер линии", "a5f85aa2-4c71-432a-aa66-c2f846bd7bfc", new[] { D, M, F, N }),
             ("ARBM_ЗКПС", "4734826e-02fe-4762-a0e8-d4058fb36926", new[] { D, M, F }),
             ("ARBM_SP_ElementMark", "1984e5cc-9eac-455b-b4c4-51f2bb2f53a6", new[] { D, M, F, C, N }),
+            (AddressCountName, AddressCountGuid, new[] { D, F }),
         };
 
         private static readonly Dictionary<string, Guid> SharedGuidsByName = BuildSharedGuidsByName();
@@ -72,12 +76,16 @@ namespace PluginForRevit2022.Core
             return known;
         }
 
-        internal static bool TryGetSharedGuid(string name, out Guid guid) => SharedGuidsByName.TryGetValue(name, out guid);
+        internal static bool TryGetSharedGuid(string name, out Guid guid) =>
+            SharedGuidsByName.TryGetValue(name ?? string.Empty, out guid);
+
+        internal static bool TryResolveSharedGuid(string reference, out Guid guid) =>
+            TryGetSharedGuid(reference, out guid) || (Guid.TryParse(reference, out guid) && guid != Guid.Empty);
 
         internal static bool IsKnownSharedGuid(Guid guid) => SharedGuidsByName.ContainsValue(guid);
 
         internal static bool IsStandardFloor(string name) =>
-            TryGetSharedGuid(name, out Guid guid) && guid == SharedGuidsByName[MarkingSettings.DefaultFloorParameter];
+            TryResolveSharedGuid(name, out Guid guid) && guid == SharedGuidsByName[MarkingSettings.DefaultFloorParameter];
 
         public static string SharedParameterFilePath =>
             Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), SharedParameterFileName);
@@ -99,8 +107,9 @@ namespace PluginForRevit2022.Core
                 var issue = new ParameterIssue { Name = existing?.Name ?? name, Guid = guid, RequiredCategories = required.ToList() };
                 if (existing == null)
                 {
-                    issue.Kind = parameters.Any(parameter => TryGetSharedGuid(parameter.Name, out Guid namedGuid) && namedGuid == expectedGuid)
-                        ? "other_guid" : "missing";
+                    var conflicts = parameters.Where(parameter => TryGetSharedGuid(parameter.Name, out Guid namedGuid) && namedGuid == expectedGuid).ToList();
+                    issue.Kind = conflicts.Count > 0 ? "other_guid" : "missing";
+                    issue.ConflictingGuids = conflicts.Select(parameter => parameter.Guid?.ToString() ?? "без GUID").Distinct().ToList();
                     issues.Add(issue);
                     continue;
                 }
@@ -169,6 +178,8 @@ namespace PluginForRevit2022.Core
                 ["issues"] = left.Select(i => new Dictionary<string, object>
                 {
                     ["parameter"] = i.Name,
+                    ["expectedGuid"] = i.Guid,
+                    ["conflictingGuids"] = i.ConflictingGuids,
                     ["kind"] = i.Kind,
                     ["missingCategories"] = i.MissingCategoryNames,
                     ["canFix"] = i.CanFix,

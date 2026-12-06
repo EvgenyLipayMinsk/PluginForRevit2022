@@ -3,7 +3,6 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 
 namespace ARBM.CableJournalExporter.Services
@@ -15,122 +14,51 @@ namespace ARBM.CableJournalExporter.Services
         public void ExportCableRecords(
             string templatePath,
             string savePath,
-            List<CableRecord> records)
+            List<CableRecord> records, bool open = true, bool overwrite = true)
         {
             ExcelPackage.License.SetNonCommercialPersonal("ARBM");
 
-            // Проверяем, что файл не открыт и доступен для записи
-            if (!CanAccessFile(savePath))
+            if (string.Equals(Path.GetFullPath(templatePath), Path.GetFullPath(savePath), StringComparison.OrdinalIgnoreCase))
+                throw new IOException("Выберите для результата другой файл: перезаписывать шаблон нельзя.");
+
+            using (var buffer = new MemoryStream())
             {
-                throw new IOException(
-                    $"Не удалось получить доступ к файлу '{Path.GetFileName(savePath)}'.\n\n" +
-                    "Возможные причины:\n" +
-                    "• Файл открыт в другом приложении (Excel, LibreOffice и т.д.)\n" +
-                    "• Файл заблокирован другим процессом\n" +
-                    "• Недостаточно прав доступа\n\n" +
-                    "Решение: Закройте файл и повторите попытку.");
-            }
-
-            try
-            {
-                // 1. Копируем шаблон → создаём новый файл
-                File.Copy(templatePath, savePath, true);
-            }
-            catch (IOException ex)
-            {
-                throw new IOException(
-                    $"Ошибка при создании файла '{Path.GetFileName(savePath)}':\n{ex.Message}\n\n" +
-                    "Убедитесь, что:\n" +
-                    "• Путь доступен для записи\n" +
-                    "• Файл не открыт в другом приложении\n" +
-                    "• Достаточно свободного место на диске",
-                    ex);
-            }
-
-            using (var package = new ExcelPackage(new FileInfo(savePath)))
-            {
-                var ws = package.Workbook.Worksheets[0];
-
-                // 2. Читаем эталонные стили строки 4 (включая A и B)
-                var row2Styles = ReadRowStyles(ws, 4);
-
-                // 3. Читаем эталонные нижние границы строки 244
-                var bottomBorderStyles = ReadBottomBorderStyles(ws, 244);
-
-                // 4. Заполняем строки начиная с 3-й
-                int row = 3;
-                int recordNumber = 1; // Счётчик для автонумерации
-
-                foreach (var rec in records)
+                using (var template = File.OpenRead(templatePath)) template.CopyTo(buffer);
+                buffer.Position = 0;
+                using (var package = new ExcelPackage(buffer))
                 {
-                    // Копируем стиль строки 4 в новую строку (включая A и B)
-                    CopyRowStyle(ws, row, row2Styles);
+                    var ws = package.Workbook.Worksheets[0];
 
-                    // Записываем данные с автонумерацией и формулой
-                    WriteRecord(ws, row, rec, recordNumber);
+                    // 2. Читаем эталонные стили строки 4 (включая A и B)
+                    var row2Styles = ReadRowStyles(ws, 4);
 
-                    row++;
-                    recordNumber++;
-                }
+                    // 3. Читаем эталонные нижние границы строки 244
+                    var bottomBorderStyles = ReadBottomBorderStyles(ws, 244);
 
-                // 5. Применяем нижнюю границу строки 244 к последней строке данных
-                ApplyBottomBorderFromTemplate(ws, row - 1, bottomBorderStyles);
+                    // 4. Заполняем строки начиная с 3-й
+                    int row = 3;
+                    int recordNumber = 1; // Счётчик для автонумерации
 
-                try
-                {
-                    package.Save();
-                }
-                catch (IOException ex)
-                {
-                    throw new IOException(
-                        $"Ошибка при сохранении файла '{Path.GetFileName(savePath)}':\n{ex.Message}",
-                        ex);
+                    foreach (var rec in records)
+                    {
+                        // Копируем стиль строки 4 в новую строку (включая A и B)
+                        CopyRowStyle(ws, row, row2Styles);
+
+                        // Записываем данные с автонумерацией и формулой
+                        WriteRecord(ws, row, rec, recordNumber);
+
+                        row++;
+                        recordNumber++;
+                    }
+
+                    // 5. Применяем нижнюю границу строки 244 к последней строке данных
+                    ApplyBottomBorderFromTemplate(ws, row - 1, bottomBorderStyles);
+
+                    JournalFormExporter.WriteResult(savePath, package.GetAsByteArray(), overwrite);
                 }
             }
 
-            // 6. Открываем итоговый файл
-            try
-            {
-                Process.Start(new ProcessStartInfo(savePath)
-                {
-                    UseShellExecute = true
-                });
-            }
-            catch (Exception ex)
-            {
-                // Файл создан, но не удалось открыть — не критично
-                System.Diagnostics.Debug.WriteLine($"Не удалось открыть файл: {ex.Message}");
-            }
-        }
-
-        /// <summary>
-        /// Проверяет, доступен ли файл для записи (не открыт в других приложениях).
-        /// </summary>
-        private bool CanAccessFile(string filePath)
-        {
-            // Если файл не существует — доступ гарантирован
-            if (!File.Exists(filePath))
-                return true;
-
-            try
-            {
-                // Пытаемся открыть файл в режиме исключительного доступа
-                using (FileStream stream = new FileStream(
-                    filePath,
-                    FileMode.Open,
-                    FileAccess.ReadWrite,
-                    FileShare.None,
-                    1,
-                    FileOptions.RandomAccess))
-                {
-                    return true;
-                }
-            }
-            catch (IOException)
-            {
-                // Файл заблокирован — другое приложение его использует
-                return false;
-            }
+            if (open) JournalFormExporter.OpenResult(savePath);
         }
 
         // --------------------------------------------------------------------
@@ -194,14 +122,30 @@ namespace ARBM.CableJournalExporter.Services
             ws.Cells[$"{rec.ColumnMap.CableTypeColumn}{row}"].Value = rec.CableType;
             ws.Cells[$"{rec.ColumnMap.CableCategoryColumn}{row}"].Value = rec.CableCategory;
             ws.Cells[$"{rec.ColumnMap.PurposeColumn}{row}"].Value = rec.Purpose;
-            ws.Cells[$"{rec.ColumnMap.LengthColumn}{row}"].Value = rec.Length;
+            var length = ws.Cells[$"{rec.ColumnMap.LengthColumn}{row}"];
+            if (rec.RouteStatus == CableRouteStatus.Unconfirmed)
+            {
+                length.Formula = string.Empty;
+                length.Value = null;
+                string text = JournalRecordText.DescribeFailure(rec.RouteFailure);
+                if (length.Comment == null) length.AddComment(text, "AerBIM");
+                else length.Comment.Text = text;
+                Highlight(length);
+            }
+            else if (JournalRecordText.TryGetLength(rec.Length, out double metres)) length.Value = metres;
+            else length.Value = rec.Length;
 
             // 🔥 Подсветка fallback-длин
             if (rec.IsFallbackForLength)
             {
-                ws.Cells[$"K{row}"].Style.Fill.PatternType = ExcelFillStyle.Solid;
-                ws.Cells[$"K{row}"].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.Yellow);
+                Highlight(length);
             }
+        }
+
+        private static void Highlight(ExcelRange cell)
+        {
+            cell.Style.Fill.PatternType = ExcelFillStyle.Solid;
+            cell.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.Yellow);
         }
 
         // --------------------------------------------------------------------

@@ -88,6 +88,44 @@ namespace PluginForRevit2022.Core
     }
 
     /// <summary>Запасы кабеля для кабельного журнала.</summary>
+    internal sealed class FamilySettingPatch
+    {
+        public string Name { get; set; }
+        public string Bco { get; set; }
+        public bool? Aps { get; set; }
+        public bool? Security { get; set; }
+        public bool? Souye { get; set; }
+        public bool? Zkps { get; set; }
+        public bool HasZkps { get; set; }
+
+        public Dictionary<string, object> Apply(MarkingAccount account)
+        {
+            if (string.IsNullOrWhiteSpace(Name))
+                throw new ArgumentException("Укажите имя семейства.");
+            string name = Name.Trim();
+            FamilySetting family = account.Families.FirstOrDefault(item =>
+                string.Equals(item.Name, name, StringComparison.CurrentCultureIgnoreCase));
+            object before = family == null ? null : Snapshot(family);
+            if (family == null)
+            {
+                family = new FamilySetting { Name = name };
+                account.Families.Add(family);
+            }
+            if (Bco != null) family.Bco = Bco;
+            if (Aps.HasValue) family.Aps = Aps.Value;
+            if (Security.HasValue) family.Security = Security.Value;
+            if (Souye.HasValue) family.Souye = Souye.Value;
+            if (HasZkps) family.Zkps = Zkps;
+            return new Dictionary<string, object> { ["name"] = family.Name, ["before"] = before, ["after"] = Snapshot(family) };
+        }
+
+        private static object Snapshot(FamilySetting family) => new
+        {
+            bco = family.Bco, aps = family.Aps, security = family.Security,
+            souye = family.Souye, zkps = family.Zkps, effectiveZkps = family.ZkpsOn,
+        };
+    }
+
     public sealed class JournalSettings
     {
         public double ApsPercent { get; set; } = 30;
@@ -95,9 +133,10 @@ namespace PluginForRevit2022.Core
         public double SouyePercent { get; set; } = 40;
         /// <summary>Добавляется к каждой строке (кабельной линии) журнала, м.</summary>
         public double LineReserveM { get; set; }
-        /// <summary>Имя параметра этажа для маркировки и кабельных журналов.</summary>
+        /// <summary>Имя стандартного общего параметра этажа или GUID другого общего параметра.</summary>
         public string FloorParameter { get; set; } = MarkingSettings.DefaultFloorParameter;
         public bool SouyeFunctionalZones { get; set; }
+        public bool PartialSouyeJournal { get; set; }
 
         public void Validate()
         {
@@ -105,6 +144,7 @@ namespace PluginForRevit2022.Core
             {
                 throw new ArgumentException("Запасы кабеля не могут быть отрицательными.");
             }
+            FloorParameter = MarkingSettings.FloorParameterReference(FloorParameter);
         }
     }
 
@@ -132,7 +172,7 @@ namespace PluginForRevit2022.Core
     }
 
     /// <summary>Профили настроек маркировки: БЦО по семействам, участие в линии, последний формат.</summary>
-    internal sealed class MarkingSettings
+    internal sealed partial class MarkingSettings
     {
         private const string DefaultProfile = "Основной";
         private readonly Dictionary<string, FamilySetting> _families;
@@ -163,12 +203,10 @@ namespace PluginForRevit2022.Core
             if (list.Count == 0)
             {
                 list.Add(new ProfileEntry { Name = DefaultProfile, FilePath = Path.Combine(Folder, "profiles", DefaultProfile + ".json"), IsCurrent = true });
-                WriteIndex(list);
             }
             if (!list.Any(p => p.IsCurrent))
             {
                 list[0].IsCurrent = true;
-                WriteIndex(list);
             }
             return list;
         }
@@ -181,12 +219,26 @@ namespace PluginForRevit2022.Core
 
         public static ProfileEntry Current() => Profiles().First(p => p.IsCurrent);
 
-        public static void Select(string name)
+        public static void Select(string name) => SelectCore(name, false, false);
+
+        internal static Dictionary<string, object> SelectForMcp(Document doc, string name, bool dryRun)
+        {
+            var target = SelectCore(name, dryRun, true);
+            return ProfileChangeResult(doc, dryRun, target.profile, target.familyCount);
+        }
+
+        private static (ProfileEntry profile, int familyCount) SelectCore(string name, bool dryRun, bool parseAccount)
         {
             List<ProfileEntry> list = Profiles();
-            if (!list.Any(p => Same(p.Name, name))) throw new ArgumentException($"Профиль «{name}» не найден.");
-            foreach (ProfileEntry profile in list) profile.IsCurrent = Same(profile.Name, name);
-            WriteIndex(list);
+            var target = list.FirstOrDefault(p => Same(p.Name, name))
+                ?? throw new ArgumentException($"Профиль «{name}» не найден.");
+            int familyCount = parseAccount && File.Exists(target.FilePath) ? Parse(target.FilePath).Families.Count : 0;
+            if (!dryRun)
+            {
+                foreach (ProfileEntry profile in list) profile.IsCurrent = profile == target;
+                WriteIndex(list);
+            }
+            return (target, familyCount);
         }
 
         /// <summary>Новый пустой профиль в указанном файле; он становится текущим.</summary>
@@ -198,21 +250,45 @@ namespace PluginForRevit2022.Core
         }
 
         /// <summary>Подключает полученный файл профиля; он становится текущим.</summary>
-        public static void AddFromFile(string path)
+        public static void AddFromFile(string path) => AddFromFileCore(path, false);
+
+        internal static Dictionary<string, object> ImportForMcp(Document doc, string path, bool dryRun)
+        {
+            var target = AddFromFileCore(path, dryRun);
+            return ProfileChangeResult(doc, dryRun, target.profile, target.familyCount);
+        }
+
+        private static (ProfileEntry profile, int familyCount) AddFromFileCore(string path, bool dryRun)
         {
             if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) throw new ArgumentException($"Файл не найден: {path}");
             MarkingAccount account = Parse(path);
             string name = string.IsNullOrWhiteSpace(account.Name) ? Path.GetFileNameWithoutExtension(path) : account.Name.Trim();
-            AddEntry(name, path);
+            return (AddEntry(name, path, dryRun), account.Families.Count);
         }
 
-        private static void AddEntry(string name, string path)
+        private static Dictionary<string, object> ProfileChangeResult(Document doc, bool dryRun, ProfileEntry target, int familyCount)
+        {
+            var result = dryRun ? new Dictionary<string, object>() : ToResult(doc);
+            result["dryRun"] = dryRun;
+            result["targetProfile"] = target.Name;
+            result["file"] = target.FilePath;
+            result["familyCount"] = familyCount;
+            result["scope"] = HasProjectProfile ? "project" : "local";
+            return result;
+        }
+
+        private static ProfileEntry AddEntry(string name, string path, bool dryRun = false)
         {
             List<ProfileEntry> list = Profiles();
             if (list.Any(p => Same(p.Name, name))) throw new InvalidOperationException($"Профиль «{name}» уже есть в списке.");
-            foreach (ProfileEntry profile in list) profile.IsCurrent = false;
-            list.Add(new ProfileEntry { Name = name, FilePath = Path.GetFullPath(path), IsCurrent = true });
-            WriteIndex(list);
+            var target = new ProfileEntry { Name = name, FilePath = Path.GetFullPath(path), IsCurrent = true };
+            if (!dryRun)
+            {
+                foreach (ProfileEntry profile in list) profile.IsCurrent = false;
+                list.Add(target);
+                WriteIndex(list);
+            }
+            return target;
         }
 
         /// <summary>Убирает профиль из списка. Файл удаляется, только если лежит в папке плагина.</summary>
@@ -234,7 +310,9 @@ namespace PluginForRevit2022.Core
 
         // ===================== Файл профиля =====================
 
-        public static MarkingAccount ReadAccount()
+        public static MarkingAccount ReadAccount() => EffectiveProject?.Account ?? ReadLocalAccount();
+
+        private static MarkingAccount ReadLocalAccount()
         {
             ProfileEntry current = Current();
             return File.Exists(current.FilePath) ? Parse(current.FilePath) : new MarkingAccount { Name = current.Name };
@@ -271,19 +349,36 @@ namespace PluginForRevit2022.Core
             File.WriteAllText(path, new JavaScriptSerializer().Serialize(account));
         }
 
-        public static void Export(string path)
+        private static void StoreAccount(MarkingAccount account)
         {
-            if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Укажите путь к файлу.");
-            WriteFile(path, ReadAccount());
+            if (HasProjectProfile) SaveProject(account);
+            else WriteFile(Current().FilePath, account);
+        }
+
+        public static string Export(string path, bool overwrite = false)
+        {
+            path = DiagnosticFiles.ExportTarget(path, "path", overwrite, ".json");
+            MarkingAccount account = CopyAccount(ReadAccount());
+            if (HasProjectProfile)
+            {
+                string prefix = LevelKey(_scope.Document, "");
+                Dictionary<string, string> ExportKeys(Dictionary<string, string> values) =>
+                    values.ToDictionary(pair => prefix + pair.Key, pair => pair.Value);
+                account.LevelFloors = ExportKeys(account.LevelFloors);
+                account.WorksetComments = ExportKeys(account.WorksetComments);
+            }
+            account.Families = Clean(account.Families);
+            DiagnosticFiles.WriteAtomic(path, System.Text.Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(account)), overwrite);
+            return path;
         }
 
         public static void Save(IEnumerable<FamilySetting> families, JournalSettings journal)
         {
             journal.Validate();
-            MarkingAccount account = ReadAccount();
+            MarkingAccount account = CopyAccount(ReadAccount());
             account.Families = families.ToList();
             account.Journal = journal;
-            WriteFile(Current().FilePath, account);
+            StoreAccount(account);
         }
 
         // ===================== Этажи уровней без номера =====================
@@ -297,6 +392,8 @@ namespace PluginForRevit2022.Core
         /// <summary>Номер этажа, заданный для уровня этого проекта (уровни без номера в имени: «Тех. пространство», «Кровля»).</summary>
         public static string LevelFloor(Document doc, string level)
         {
+            if (_scope?.Document != null && _scope.Document.Equals(doc) && EffectiveProject is ProjectProfile project)
+                return project.Account.LevelFloors.TryGetValue((level ?? "").Trim(), out string projectFloor) ? projectFloor : null;
             string path = Current().FilePath;
             DateTime stamp = File.Exists(path) ? File.GetLastWriteTimeUtc(path) : DateTime.MinValue;
             if (_levelCache.floors == null || _levelCache.path != path || _levelCache.stamp != stamp)
@@ -310,38 +407,39 @@ namespace PluginForRevit2022.Core
         /// <summary>Сохраняет этажи уровней проекта; пустое значение снимает переопределение.</summary>
         public static void SaveLevelFloors(Document doc, Dictionary<string, string> floors)
         {
-            MarkingAccount account = ReadAccount();
+            MarkingAccount account = CopyAccount(ReadAccount());
             foreach (var pair in floors)
             {
-                string key = LevelKey(doc, pair.Key);
+                string key = HasProjectProfile ? pair.Key.Trim() : LevelKey(doc, pair.Key);
                 if (string.IsNullOrWhiteSpace(pair.Value)) account.LevelFloors.Remove(key);
                 else account.LevelFloors[key] = pair.Value.Trim();
             }
-            WriteFile(Current().FilePath, account);
+            StoreAccount(account);
         }
 
         // ===================== Комментарии рабочих наборов =====================
 
         public static string WorksetComment(Document doc, string workset) =>
-            ReadAccount().WorksetComments.TryGetValue(LevelKey(doc, workset), out string c) && !string.IsNullOrWhiteSpace(c) ? c.Trim() : null;
+            ReadAccount().WorksetComments.TryGetValue(HasProjectProfile ? workset.Trim() : LevelKey(doc, workset), out string c) && !string.IsNullOrWhiteSpace(c) ? c.Trim() : null;
 
         public static void SaveWorksetComments(Document doc, Dictionary<string, string> comments)
         {
-            MarkingAccount account = ReadAccount();
+            MarkingAccount account = CopyAccount(ReadAccount());
             foreach (var pair in comments)
             {
-                string key = LevelKey(doc, pair.Key);
+                string key = HasProjectProfile ? pair.Key.Trim() : LevelKey(doc, pair.Key);
                 if (string.IsNullOrWhiteSpace(pair.Value)) account.WorksetComments.Remove(key);
                 else account.WorksetComments[key] = pair.Value.Trim();
             }
-            WriteFile(Current().FilePath, account);
+            StoreAccount(account);
         }
 
         public static void SaveLastMarking(Dictionary<string, string> values)
         {
-            MarkingAccount account = ReadAccount();
+            if (SavePersonal(values)) return;
+            MarkingAccount account = CopyAccount(ReadAccount());
             account.LastMarking = values;
-            WriteFile(Current().FilePath, account);
+            StoreAccount(account);
         }
 
         // ===================== Запасы кабеля =====================
@@ -362,15 +460,20 @@ namespace PluginForRevit2022.Core
         public static JournalSettings CurrentJournal()
         {
             JournalSettings j = ReadAccount().Journal ?? new JournalSettings();
-            return new JournalSettings { ApsPercent = j.ApsPercent, SecurityPercent = j.SecurityPercent, SouyePercent = j.SouyePercent, LineReserveM = j.LineReserveM, FloorParameter = j.FloorParameter, SouyeFunctionalZones = j.SouyeFunctionalZones };
+            return new JournalSettings { ApsPercent = j.ApsPercent, SecurityPercent = j.SecurityPercent, SouyePercent = j.SouyePercent, LineReserveM = j.LineReserveM, FloorParameter = j.FloorParameter, SouyeFunctionalZones = j.SouyeFunctionalZones, PartialSouyeJournal = j.PartialSouyeJournal };
         }
 
         internal const string DefaultFloorParameter = "ADSK_Этаж";
 
-        internal static string CurrentFloorParameter()
+        internal static string CurrentFloorParameter() => FloorParameterReference(CurrentJournal().FloorParameter);
+
+        internal static string FloorParameterReference(string configured)
         {
-            string configured = CurrentJournal().FloorParameter;
-            return string.IsNullOrWhiteSpace(configured) ? DefaultFloorParameter : configured.Trim();
+            if (string.IsNullOrWhiteSpace(configured)) return DefaultFloorParameter;
+            string reference = configured.Trim();
+            if (Guid.TryParse(reference, out Guid guid) && guid != Guid.Empty) return guid.ToString();
+            if (PluginParameterCheck.IsStandardFloor(reference)) return reference;
+            throw new ArgumentException($"Параметр этажа «{reference}» сохранён по имени. Выберите общий параметр этажа в профиле или укажите его GUID.");
         }
 
         /// <summary>Запас на линию из профиля, м (добавляется к каждой строке журнала).</summary>
@@ -383,7 +486,10 @@ namespace PluginForRevit2022.Core
             if (reserve <= 0) return;
             foreach (CableRecord record in records)
             {
-                record.Length = (double.Parse(record.Length) + reserve).ToString("F2");
+                if (record.RouteStatus == CableRouteStatus.Unconfirmed || string.IsNullOrWhiteSpace(record.Length)) continue;
+                if (!JournalRecordText.TryGetLength(record.Length, out double length))
+                    throw new ArgumentException($"Некорректная длина кабеля: «{record.Length}».");
+                record.Length = (length + reserve).ToString("F2");
             }
         }
 
@@ -404,10 +510,11 @@ namespace PluginForRevit2022.Core
             _families.TryGetValue(family ?? "", out FamilySetting setting) && !string.IsNullOrWhiteSpace(setting.Bco) ? setting.Bco.Trim() : null;
 
         /// <summary>Строки настройки: сохранённые значения плюс семейства устройств из открытого проекта.</summary>
-        public static List<FamilySetting> ForDocument(Document doc)
+        public static List<FamilySetting> ForDocument(Document doc) => ForDocument(doc, Load());
+
+        private static List<FamilySetting> ForDocument(Document doc, MarkingSettings saved)
         {
-            MarkingSettings saved = Load();
-            var categories = new List<BuiltInCategory> { BuiltInCategory.OST_DataDevices, BuiltInCategory.OST_FireAlarmDevices, BuiltInCategory.OST_NurseCallDevices };
+            var categories = DeviceCategories.LineDevices.ToList();
             IEnumerable<string> names = new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol))
                 .WherePasses(new ElementMulticategoryFilter(categories)).Cast<FamilySymbol>().Select(s => s.FamilyName);
             return names.Concat(saved.Families.Select(f => f.Name))
@@ -422,11 +529,7 @@ namespace PluginForRevit2022.Core
         /// <summary>Семейства устройств слаботочных категорий, которые маркировка не берёт (с категорией в скобках).</summary>
         public static List<string> OtherCategoryFamilies(Document doc)
         {
-            var categories = new List<BuiltInCategory>
-            {
-                BuiltInCategory.OST_SecurityDevices, BuiltInCategory.OST_CommunicationDevices, BuiltInCategory.OST_TelephoneDevices,
-                BuiltInCategory.OST_LightingDevices, BuiltInCategory.OST_ElectricalFixtures,
-            };
+            var categories = DeviceCategories.UnmarkedLowCurrent.ToList();
             return new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol))
                 .WherePasses(new ElementMulticategoryFilter(categories)).Cast<FamilySymbol>()
                 .Select(s => $"{s.FamilyName} ({s.Category?.Name})")
@@ -434,50 +537,65 @@ namespace PluginForRevit2022.Core
                 .OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
-        /// <summary>Параметры проекта с «этаж» в имени (без учёта регистра): общие/параметры проекта и параметры устройств.</summary>
-        public static List<string> FloorParameters(Document doc)
+        /// <summary>Общие параметры экземпляров с «этаж» в имени и их устойчивые идентификаторы.</summary>
+        public static Dictionary<string, string> FloorParameters(Document doc)
         {
-            var names = new HashSet<string>(StringComparer.CurrentCultureIgnoreCase);
+            var choices = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { [DefaultFloorParameter] = DefaultFloorParameter };
             bool IsFloor(string n) => !string.IsNullOrEmpty(n) && n.IndexOf("этаж", StringComparison.CurrentCultureIgnoreCase) >= 0;
-            var categories = new List<BuiltInCategory> { BuiltInCategory.OST_DataDevices, BuiltInCategory.OST_FireAlarmDevices, BuiltInCategory.OST_NurseCallDevices };
-            var deviceCategories = new HashSet<long>(categories.Select(c => (long)c));
-            DefinitionBindingMapIterator it = doc.ParameterBindings.ForwardIterator();
-            while (it.MoveNext())
+            void AddChoice(string name, Guid guid)
             {
-                // Параметр экземпляра у категорий устройств: в параметр типа или чужой категории этаж не записать
-                if (!IsFloor(it.Key?.Name) || !(it.Current is InstanceBinding binding) || binding.Categories == null) continue;
-                if (binding.Categories.Cast<Category>().Any(c => deviceCategories.Contains(RevitIds.IdOf(c.Id)))) names.Add(it.Key.Name);
+                if (!IsFloor(name) || guid == Guid.Empty) return;
+                if (PluginParameterCheck.IsStandardFloor(name))
+                {
+                    if (PluginParameterCheck.IsStandardFloor(guid.ToString())) choices[name] = name;
+                    return;
+                }
+                choices[$"{name} ({guid})"] = guid.ToString();
+            }
+            var categories = DeviceCategories.LineDevices.ToList();
+            var deviceCategories = new HashSet<long>(categories.Select(c => (long)c));
+            foreach (ProjectParameterInfo parameter in ProjectParameterOperations.List(doc))
+            {
+                if (parameter.IsInstance && parameter.Guid.HasValue &&
+                    parameter.Binding.Categories.Cast<Category>().Any(c => deviceCategories.Contains(RevitIds.IdOf(c.Id))))
+                    AddChoice(parameter.Name, parameter.Guid.Value);
             }
             foreach (Element e in new FilteredElementCollector(doc).WherePasses(new ElementMulticategoryFilter(categories)).WhereElementIsNotElementType().Take(300))
                 foreach (Parameter p in e.Parameters)
-                    if (!p.IsReadOnly && p.StorageType == StorageType.String && IsFloor(p.Definition?.Name)) names.Add(p.Definition.Name);
-            return names.OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList();
+                    if (p.IsShared && !p.IsReadOnly && p.StorageType == StorageType.String) AddChoice(p.Definition?.Name, p.GUID);
+            return choices;
         }
 
-        public static Dictionary<string, object> ToResult(Document doc) => new Dictionary<string, object>
+        public static Dictionary<string, object> ToResult(Document doc) => ToResult(doc, ReadAccount());
+
+        private static Dictionary<string, object> ToResult(Document doc, MarkingAccount account) => new Dictionary<string, object>
         {
-            ["profile"] = Current().Name,
-            ["journal"] = ReadAccount().Journal,
+            ["profile"] = EffectiveProject?.Account.Name ?? Current().Name,
+            ["scope"] = HasProjectProfile ? "project" : "local",
+            ["revision"] = ProjectRevision,
+            ["journal"] = account.Journal,
             ["profiles"] = Profiles().Select(p => new Dictionary<string, object> { ["name"] = p.Name, ["file"] = p.FilePath, ["current"] = p.IsCurrent }).ToList(),
-            ["families"] = ForDocument(doc).Select(f => new Dictionary<string, object> { ["name"] = f.Name, ["bco"] = f.Bco, ["aps"] = f.Aps, ["security"] = f.Security, ["souye"] = f.Souye, ["zkps"] = f.ZkpsOn }).ToList(),
+            ["families"] = ForDocument(doc, new MarkingSettings(account.Families)).Select(f => new Dictionary<string, object> { ["name"] = f.Name, ["bco"] = f.Bco, ["aps"] = f.Aps, ["security"] = f.Security, ["souye"] = f.Souye, ["zkps"] = f.ZkpsOn }).ToList(),
         };
 
         /// <summary>Обновляет только переданные семейства текущего профиля.</summary>
-        public static Dictionary<string, object> Merge(Document doc, IEnumerable<FamilySetting> changes, JournalSettings journal = null)
+        internal static Dictionary<string, object> Merge(Document doc, IEnumerable<FamilySettingPatch> changes, JournalSettings journal = null,
+            bool dryRun = true, int? expectedRevision = null)
         {
-            MarkingAccount account = ReadAccount();
+            if (expectedRevision.HasValue && expectedRevision != ProjectRevision)
+                throw new InvalidOperationException("Редакция общего профиля изменилась. Перечитайте настройки перед записью.");
+            MarkingAccount account = CopyAccount(ReadAccount());
             if (journal != null)
             {
                 journal.Validate();
                 account.Journal = journal;
             }
-            foreach (FamilySetting change in changes)
-            {
-                account.Families.RemoveAll(f => string.Equals(f.Name, change.Name, StringComparison.CurrentCultureIgnoreCase));
-                account.Families.Add(change);
-            }
-            WriteFile(Current().FilePath, account);
-            return ToResult(doc);
+            var familyChanges = changes.Select(change => change.Apply(account)).ToList();
+            if (!dryRun) StoreAccount(account);
+            Dictionary<string, object> result = dryRun ? ToResult(doc, account) : ToResult(doc);
+            result["dryRun"] = dryRun;
+            result["familyChanges"] = familyChanges;
+            return result;
         }
     }
 }

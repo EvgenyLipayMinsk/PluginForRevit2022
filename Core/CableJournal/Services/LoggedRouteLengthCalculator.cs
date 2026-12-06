@@ -234,6 +234,9 @@ namespace ARBM.CableJournalExporter.Services
         /// <summary>Последний расчёт прошёл через «мост» между несвязанными частями трасс.</summary>
         public bool LastRouteBridged => _inner.LastRouteBridged;
 
+        /// <summary>Начало или конец пути дальше предела от трассы: длина приблизительная.</summary>
+        public bool LastRouteFarFromTrace => _inner.LastRouteFarFromTrace;
+
         /// <summary>Ошибка построения графа (null — построен).</summary>
         public string BuildError => _inner.BuildError;
 

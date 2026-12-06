@@ -237,7 +237,7 @@ namespace PluginForRevit2022.Core
             long? id = null;
             using (var transaction = new Transaction(doc, $"AerBIM: фильтр «{request.Name.Trim()}»"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 ParameterFilterElement filter;
                 if (existing != null)
                 {
@@ -411,7 +411,7 @@ namespace PluginForRevit2022.Core
             {
                 using (var transaction = new Transaction(doc, $"AerBIM: графика вида «{view.Name}»"))
                 {
-                    transaction.Start();
+                    RevitTransactions.Start(transaction);
                     OverrideGraphicSettings settings;
                     if (byFilter)
                     {
@@ -470,7 +470,7 @@ namespace PluginForRevit2022.Core
             {
                 using (var transaction = new Transaction(doc, $"AerBIM: убрать фильтр «{filter.Name}»"))
                 {
-                    transaction.Start();
+                    RevitTransactions.Start(transaction);
                     view.RemoveFilter(filter.Id);
                     Commit(transaction, dryRun);
                 }
@@ -553,7 +553,7 @@ namespace PluginForRevit2022.Core
             int changed = 0;
             using (var transaction = new Transaction(doc, remove ? "AerBIM: снять шаблон вида" : $"AerBIM: шаблон «{template.Name}»"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 foreach (View view in views)
                 {
                     string status;
@@ -615,7 +615,7 @@ namespace PluginForRevit2022.Core
             long? id = null;
             using (var transaction = new Transaction(doc, $"AerBIM: шаблон из вида «{view.Name}»"))
             {
-                transaction.Start();
+                RevitTransactions.Start(transaction);
                 View template = view.CreateViewTemplate();
                 template.Name = templateName.Trim();
                 id = RevitIds.IdOf(template.Id);
@@ -744,16 +744,6 @@ namespace PluginForRevit2022.Core
                    ?? throw new ArgumentException($"Тип линии «{name}» не найден (или «solid»).");
         }
 
-        private static void Commit(Transaction transaction, bool dryRun)
-        {
-            if (dryRun)
-            {
-                transaction.RollBack();
-            }
-            else if (transaction.Commit() != TransactionStatus.Committed)
-            {
-                throw new InvalidOperationException("Revit не применил изменения.");
-            }
-        }
+        private static void Commit(Transaction transaction, bool dryRun) => RevitTransactions.Finish(transaction, dryRun);
     }
 }

@@ -122,6 +122,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye.Models
         /// Используется для расчёта суммарной мощности шлейфа и выбора сечения кабеля.
         /// </summary>
         public double? Power { get; set; }
+        internal string PowerProblem { get; set; }
     }
 
     /// <summary>

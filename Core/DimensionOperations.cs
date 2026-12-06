@@ -625,11 +625,11 @@ namespace PluginForRevit2022.Core
             {
                 using (var sub = new SubTransaction(doc))
                 {
-                    sub.Start();
+                    RevitTransactions.Start(sub);
                     Dimension dim = type == null
                         ? doc.Create.NewDimension(view, line, array)
                         : doc.Create.NewDimension(view, line, array, type);
-                    sub.Commit();
+                    RevitTransactions.CommitOrThrow(sub);
                     return dim;
                 }
             }
@@ -731,14 +731,14 @@ namespace PluginForRevit2022.Core
             long setupMs;
             using (var group = new TransactionGroup(doc, title))
             {
-                group.Start();
+                RevitTransactions.Start(group);
                 if (start != null)
                 {
                     using (var setup = new Transaction(doc, title + ": подготовка"))
                     {
-                        setup.Start();
+                        RevitTransactions.Start(setup);
                         start();
-                        setup.Commit();
+                        RevitTransactions.CommitOrThrow(setup);
                     }
                 }
                 setupMs = total.ElapsedMilliseconds;
@@ -749,7 +749,7 @@ namespace PluginForRevit2022.Core
                     using (ViewSession.Open(doc, view)) // открыть план, расставить размеры, закрыть
                     using (var transaction = new Transaction(doc, title + ": " + view.Name))
                     {
-                        transaction.Start();
+                        RevitTransactions.Start(transaction);
                         try
                         {
                             result = work(view);
@@ -770,13 +770,13 @@ namespace PluginForRevit2022.Core
                 {
                     using (var cleanup = new Transaction(doc, title + ": очистка"))
                     {
-                        cleanup.Start();
+                        RevitTransactions.Start(cleanup);
                         end();
-                        cleanup.Commit();
+                        RevitTransactions.CommitOrThrow(cleanup);
                     }
                 }
                 if (dryRun || created == 0) group.RollBack();
-                else if (group.Assimilate() != TransactionStatus.Committed) throw new InvalidOperationException("Revit не применил изменения.");
+                else RevitTransactions.AssimilateOrThrow(group);
             }
 
             if (views.Count == 1)
@@ -798,17 +798,7 @@ namespace PluginForRevit2022.Core
             };
         }
 
-        private static void Finish(Transaction transaction, bool dryRun, int created)
-        {
-            if (dryRun || created == 0)
-            {
-                transaction.RollBack();
-            }
-            else if (transaction.Commit() != TransactionStatus.Committed)
-            {
-                throw new InvalidOperationException("Revit не применил изменения.");
-            }
-        }
+        private static void Finish(Transaction transaction, bool dryRun, int created) => RevitTransactions.Finish(transaction, dryRun || created == 0);
 
         private static string Summary(bool dryRun, int created) =>
             (dryRun ? $"Предпросмотр: будет создано размеров: {created}. Для создания повторите с dryRun=false."

@@ -132,7 +132,7 @@ namespace PluginForRevit2022.Core
             var result = new List<TitleBlockInfo>();
             using (var sub = new SubTransaction(doc))
             {
-                sub.Start();
+                RevitTransactions.Start(sub);
                 foreach (FamilySymbol symbol in symbols)
                 {
                     TitleBlockInfo info = Info(symbol);
@@ -268,11 +268,11 @@ namespace PluginForRevit2022.Core
 
                     using (var sub = new SubTransaction(doc))
                     {
-                        sub.Start();
+                        RevitTransactions.Start(sub);
                         try
                         {
                             ViewSheet sheet = CreateOne(doc, titleBlock, spec, out List<string> warnings);
-                            sub.Commit();
+                            RevitTransactions.CommitOrThrow(sub);
                             taken.Add(sheet.SheetNumber);
                             created++;
                             Dictionary<string, object> item = ItemResult(spec, sheet, "created", null, warnings);

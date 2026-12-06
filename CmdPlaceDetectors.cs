@@ -52,9 +52,9 @@ namespace PluginForRevit2022
                 {
                     using (var transaction = new Transaction(doc, "AerBIM: рабочая плоскость"))
                     {
-                        transaction.Start();
+                        RevitTransactions.Start(transaction);
                         plan.SketchPlane = SketchPlane.Create(doc, Plane.CreateByNormalAndOrigin(XYZ.BasisZ, new XYZ(0, 0, plan.GenLevel.ProjectElevation)));
-                        transaction.Commit();
+                        RevitTransactions.CommitOrThrow(transaction);
                     }
                 }
                 request.Point = uiDoc.Selection.PickPoint(ObjectSnapTypes.None, "Кликните внутри помещения");
@@ -71,7 +71,7 @@ namespace PluginForRevit2022
                 var warnings = (List<string>)preview["warnings"];
                 string text = $"Помещение: {preview["room"]}\nИзвещателей: {preview["count"]}\nВысота потолка: {preview["maxHeightMm"]} мм\nРадиус зоны контроля: {preview["radiusM"]} м" +
                               (warnings.Count > 0 ? "\n\nВнимание:\n" + string.Join("\n", warnings) : "");
-                if (!SessionWindows.Confirm("place-detectors-confirm", "Извещатели", text + "\n\nРазместить?"))
+                if (!SessionWindows.Confirm("place-detectors-confirm", "Извещатели", text + "\n\nРазместить?", hasWarnings: warnings.Count > 0))
                 {
                     return Result.Cancelled;
                 }

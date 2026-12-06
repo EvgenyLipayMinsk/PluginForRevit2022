@@ -19,6 +19,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// <summary>Номер шлейфа.</summary>
         public int LoopAddress { get; set; }
         public int? DeviceNumber { get; set; }
+        internal string ControllerName { get; set; }
 
         /// <summary>Количество оповещателей в шлейфе.</summary>
         public int DeviceCount { get; set; }
@@ -32,17 +33,41 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// <summary>Расчётное сечение кабеля, мм².</summary>
         public double CalculatedSection { get; set; }
 
+        public bool SectionConfirmed => RouteFailures.Count == 0;
+        public int UnconfirmedSegmentCount => RouteFailures.Count;
+        internal IReadOnlyList<TunnelFailure> RouteFailures { get; set; } = Array.Empty<TunnelFailure>();
+
         /// <summary>
         /// Подобранный кабель из справочника <see cref="SouyeCableCatalog"/>.
         /// Используется для заполнения колонок «Марка кабеля» и «Категория» в итоговой таблице.
         /// </summary>
         public SouyeCableSpec CableSpec { get; set; }
+
+        internal string SectionWarning
+        {
+            get
+            {
+                if (!SectionConfirmed)
+                {
+                    string pairs = string.Join("; ", RouteFailures.OrderBy(failure => failure.FromDeviceId)
+                        .ThenBy(failure => failure.ToDeviceId).Select(failure =>
+                            $"ID {failure.FromDeviceId} → ID {failure.ToDeviceId}, сторона: {failure.Side}, причина: {failure.Reason}"));
+                    return $"{ControllerName}, шлейф {LoopAddress}: сечение не определено, " +
+                        $"ход трассы не подтверждён для пар ({UnconfirmedSegmentCount}): {pairs}. Кабель не подобран.";
+                }
+                if (CableSpec != null) return null;
+                string section = SouyeCableCatalog.FormatCrossSection(CalculatedSection);
+                string limit = SouyeCableCatalog.FormatCrossSection(SouyeCableCatalog.MaxAllowedCrossSection);
+                string reason = CalculatedSection > SouyeCableCatalog.MaxAllowedCrossSection ? $" превышает предел {limit} мм²" : "";
+                return $"{ControllerName}, шлейф {LoopAddress}: расчётное сечение {section} мм²{reason}. Кабель не подобран.";
+            }
+        }
     }
 
     /// <summary>
     /// Результат построения записей кабельного журнала СОУЭ.
     /// Содержит либо список готовых записей со сводкой по шлейфам,
-    /// либо сообщение об ошибке (превышение допустимого сечения кабеля).
+    /// либо сообщение об ошибке построения.
     /// </summary>
     public class SouyeBuildResult
     {
@@ -68,13 +93,21 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// <summary>Признак успешного завершения построения.</summary>
         public bool IsSuccess => ErrorMessage == null;
 
+        internal IEnumerable<string> SectionWarnings =>
+            LoopSummaries?.Select(summary => summary.SectionWarning).Where(warning => warning != null) ?? Enumerable.Empty<string>();
+
+        internal IReadOnlyList<TunnelFailure> TunnelFailures => LoopSummaries == null
+            ? Array.Empty<TunnelFailure>()
+            : LoopSummaries.SelectMany(summary => summary.RouteFailures)
+                .GroupBy(failure => (failure.FromDeviceId, failure.ToDeviceId)).Select(group => group.First()).ToArray();
+
         private SouyeBuildResult() { }
 
         /// <summary>Создаёт успешный результат со списком записей и сводкой по шлейфам.</summary>
         public static SouyeBuildResult Success(List<CableRecord> records, List<SouyeLoopSummary> loopSummaries)
             => new SouyeBuildResult { Records = records, LoopSummaries = loopSummaries };
 
-        /// <summary>Создаёт результат с ошибкой превышения сечения.</summary>
+        /// <summary>Создаёт результат с ошибкой построения журнала.</summary>
         public static SouyeBuildResult Failure(string errorMessage)
             => new SouyeBuildResult { ErrorMessage = errorMessage };
     }
@@ -88,7 +121,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
     ///   <item>Рассчитываются длины всех сегментов шлейфа через <see cref="LoggedRouteLengthCalculator"/>.</item>
     ///   <item>По суммарной длине и мощности рассчитывается сечение кабеля по формуле:
     ///     S = (ρ × 2L × P) / (U × U_пад).</item>
-    ///   <item>Если сечение превышает 2,5 мм² — команда завершается с сообщением.</item>
+    ///   <item>Если кабель не подобран, в журнале указывается расчётное сечение, а в сводке — предупреждение.</item>
     ///   <item>По сечению подбирается кабель из <see cref="SouyeCableCatalog"/>.</item>
     ///   <item>Формируются записи КЖ для каждого сегмента шлейфа.</item>
     /// </list>
@@ -103,12 +136,13 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         private readonly LengthMode _mode;
         private readonly double _correctionFactor;
         private CancellationMonitor _currentCancel;
+        internal bool AllowPartialResult { get; set; }
 
         /// <summary>
         /// Вспомогательный класс для хранения результата расчёта длины сегмента.
         /// Содержит саму длину и флаг, указывающий, была ли использована fallback-логика.
         /// </summary>
-        private class SegmentLengthResult
+        internal sealed class SegmentLengthResult
         {
             /// <summary>Длина сегмента в метрах.</summary>
             public double LengthMeters { get; set; }
@@ -121,6 +155,8 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             /// (прямое расстояние вместо маршрута по трассам).
             /// </summary>
             public bool IsFallbackForLength { get; set; }
+            public TunnelFailure RouteFailure { get; set; }
+            public bool IsRouteUnconfirmed => RouteFailure != null;
         }
 
         /// <summary>
@@ -148,7 +184,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// <param name="cancel">Опциональный монитор отмены для поддержки cooperative cancellation.</param>
         /// <returns>
         /// <see cref="SouyeBuildResult.Success"/> со списком записей, или
-        /// <see cref="SouyeBuildResult.Failure"/> с сообщением о превышении сечения.
+        /// <see cref="SouyeBuildResult.Failure"/> с сообщением об ошибке построения.
         /// </returns>
         public SouyeBuildResult Build(IReadOnlyList<SouyeControllerWithLoops> groups, CancellationMonitor cancel = null)
         {
@@ -176,13 +212,10 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             // Save current monitor for inner calls
             _currentCancel = cancel;
 
-            bool Scoped(SouyeLoopGroup group) => data.Controller.RackNumber.HasValue && group.Devices.Exists(device => !device.UsesLegacyNumber);
-            string Comment(SouyeLoopGroup group) => DeviceMarkingOperations.CommentOf(group.Devices[0].Element).ToUpperInvariant();
-
-            var scopes = data.LoopGroups.Where(Scoped).GroupBy(group => (zones: group.FunctionalZones, comment: Comment(group))).ToList();
+            var scopes = data.LoopGroups.Where(group => Scoped(data, group))
+                .GroupBy(group => (zones: group.FunctionalZones, comment: RouteComment(group))).ToList();
             var filters = scopes.ToDictionary(scope => scope.Key,
-                scope => SouyeLineIdentity.RouteScope(_doc, scope.Key.zones ? null : data.Controller.HousingBlock,
-                    data.Controller.RackNumber.Value, scope.Key.comment, scope.Key.zones));
+                scope => ScopedFilter(data, scope.Key.zones, scope.Key.comment));
             _routeCalculator.Inner.ReuseSouyeTopologyFor(scopes.Where(scope => scope.Count() > 1).Select(scope => filters[scope.Key]));
 
             bool legacyGraph = false;
@@ -191,46 +224,106 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 if (cancel?.IsCancellationRequested == true)
                     throw new OperationCanceledException("Cancelled during building records.");
 
-                bool scoped = Scoped(loopGroup);
+                bool scoped = Scoped(data, loopGroup);
                 if (scoped || !legacyGraph)
                 {
-                    var routeData = new SouyeControllerWithLoops
-                    {
-                        Controller = data.Controller,
-                        LoopGroups = scoped ? new List<SouyeLoopGroup> { loopGroup }
-                            : data.LoopGroups.FindAll(group => group.Devices.TrueForAll(device => device.UsesLegacyNumber)),
-                    };
-                    string comment = scoped ? Comment(loopGroup) : param;
+                    string comment = scoped ? RouteComment(loopGroup) : param;
                     Func<Element, bool> filter = scoped ? filters[(loopGroup.FunctionalZones, comment)] : null;
-                    _routeCalculator.BuildGraphsByLevel(_doc, routeData, comment, cancel, filter);
-                    if (_routeCalculator.BuildError != null)
-                        throw new SouyeRouteLayoutException($"Стойка «{data.Controller.ProductName}», линия {loopGroup.LoopAddress}. {_routeCalculator.BuildError}");
+                    BuildLoopGraph(data, loopGroup, comment, filter, cancel, diagnosePair: false);
                     legacyGraph = !scoped;
                 }
-                var loopResult = BuildLoopRecords(data.Controller, loopGroup, _doc, cancel);
+                SouyeBuildResult loopResult;
+                try
+                {
+                    loopResult = BuildLoopRecords(data.Controller, loopGroup, _doc, cancel);
+                }
+                catch (SouyeRouteLayoutException ex) when (ex.Failure != null)
+                {
+                    throw new SouyeRouteLayoutException($"Стойка «{data.Controller.ProductName}», линия {loopGroup.LoopAddress}. {ex.Failure.Message}",
+                        ex.Failure);
+                }
                 if (!loopResult.IsSuccess)
                     return SouyeBuildResult.Failure(loopResult.ErrorMessage);
 
                 records.AddRange(loopResult.Records);
 
-                // Собираем сводку по шлейфу
-                var loopSummary = loopResult.LoopSummaries != null && loopResult.LoopSummaries.Count > 0
-                    ? loopResult.LoopSummaries[0]
-                    : null;
-
-                loopSummaries.Add(new SouyeLoopSummary
-                {
-                    LoopAddress = loopGroup.LoopAddress,
-                    DeviceNumber = data.Controller.RackNumber,
-                    DeviceCount = loopGroup.Devices.Count,
-                    TotalPower = loopGroup.TotalPower,
-                    TotalLength = loopSummary?.TotalLength ?? 0,
-                    CalculatedSection = loopSummary?.CalculatedSection ?? 0,
-                    CableSpec = loopSummary?.CableSpec
-                });
+                loopSummaries.AddRange(loopResult.LoopSummaries);
             }
 
             return SouyeBuildResult.Success(records, loopSummaries);
+        }
+
+        private static bool Scoped(SouyeControllerWithLoops data, SouyeLoopGroup loop) =>
+            data.Controller.RackNumber.HasValue && loop.Devices.Exists(device => !device.UsesLegacyNumber);
+
+        private static string RouteComment(SouyeLoopGroup loop) =>
+            DeviceMarkingOperations.CommentOf(loop.Devices[0].Element).ToUpperInvariant();
+
+        private Func<Element, bool> ScopedFilter(SouyeControllerWithLoops data, bool zones, string comment) =>
+            SouyeLineIdentity.RouteScope(_doc, zones ? null : data.Controller.HousingBlock,
+                data.Controller.RackNumber.Value, comment, zones);
+
+        private void BuildLoopGraph(SouyeControllerWithLoops data, SouyeLoopGroup loop, string comment,
+            Func<Element, bool> filter, CancellationMonitor cancel, bool diagnosePair)
+        {
+            var routeData = new SouyeControllerWithLoops
+            {
+                Controller = data.Controller,
+                LoopGroups = filter != null ? new List<SouyeLoopGroup> { loop }
+                    : data.LoopGroups.FindAll(group => group.Devices.TrueForAll(device => device.UsesLegacyNumber)),
+            };
+            if (cancel?.IsCancellationRequested == true) throw new OperationCanceledException("Cancelled before SOUYE graph build.");
+            _routeCalculator.Inner.ContinueOnTunnelFailure = !diagnosePair && _mode == LengthMode.Route && AllowPartialResult;
+            if (diagnosePair) _routeCalculator.Inner.BuildSouyeDiagnosticGraph(_doc, routeData, comment, filter);
+            else _routeCalculator.BuildGraphsByLevel(_doc, routeData, comment, cancel, filter);
+            if (_routeCalculator.BuildError != null)
+                throw new SouyeRouteLayoutException($"Стойка «{data.Controller.ProductName}», линия {loop.LoopAddress}. {_routeCalculator.BuildError}",
+                    _routeCalculator.Inner.LastFailure);
+        }
+
+        private void BuildDiagnosticLoopGraph(SouyeControllerWithLoops data, SouyeLoopGroup loop, CancellationMonitor cancel)
+        {
+            bool scoped = Scoped(data, loop);
+            string comment = scoped ? RouteComment(loop) : data.Controller.CommentsValue;
+            var filter = scoped ? ScopedFilter(data, loop.FunctionalZones, comment) : null;
+            BuildLoopGraph(data, loop, comment, filter, cancel, diagnosePair: true);
+        }
+
+        internal Dictionary<string, object> DiagnoseJoint(SouyeControllerWithLoops data, SouyeLoopGroup loop,
+            FamilyInstance device, long firstRoute, long secondRoute, long? markerId, CancellationMonitor cancel)
+        {
+            BuildDiagnosticLoopGraph(data, loop, cancel);
+            return _routeCalculator.Inner.DiagnoseRouteJoint(device, firstRoute, secondRoute, markerId);
+        }
+
+        internal SegmentLengthResult ExplainPair(SouyeControllerWithLoops data, SouyeLoopGroup loop,
+            FamilyInstance from, FamilyInstance to, CancellationMonitor cancel, out string routeError,
+            out Dictionary<string, object> shaftDiagnostics)
+        {
+            _currentCancel = cancel;
+            routeError = null;
+            shaftDiagnostics = null;
+            bool graphBuilt = false;
+            try
+            {
+                BuildDiagnosticLoopGraph(data, loop, cancel);
+                graphBuilt = true;
+                if (!_routeCalculator.Inner.ValidateSouyeDiagnosticPair(_doc, from, to))
+                    throw new SouyeRouteLayoutException(_routeCalculator.Inner.TunnelError, _routeCalculator.Inner.LastFailure);
+                return CalculateLengthSmart(from, to, _doc, cancel);
+            }
+            catch (SouyeRouteLayoutException ex)
+            {
+                routeError = ex.Message;
+                shaftDiagnostics = _routeCalculator.Inner.DescribeSouyeTunnelFailure(_doc, from, to, graphBuilt);
+                if (ex.Failure != null)
+                {
+                    shaftDiagnostics["side"] = ex.Failure.Side.ToString();
+                    shaftDiagnostics["relevantHints"] = ex.Failure.RelevantHints;
+                    shaftDiagnostics["candidates"] = ex.Failure.Candidates;
+                }
+                return null;
+            }
         }
 
         // ─── Построение записей одного шлейфа ────────────────────────────────────
@@ -271,33 +364,22 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             }
 
             // ── Шаг 2: рассчитать суммарную длину шлейфа ─────────────────────────
-            double totalLength = 0.0;
-            foreach (var segment in segmentLengths)
-                totalLength += segment.LengthMeters;
+            var routeFailures = segmentLengths.Where(segment => segment.IsRouteUnconfirmed)
+                .Select(segment => segment.RouteFailure).ToList();
+            double totalLength = segmentLengths.Where(segment => !segment.IsRouteUnconfirmed).Sum(segment => segment.LengthMeters);
 
-            // Запас на линию добавляется к каждой строке журнала уже после подбора (ApplyLineReserve),
-            // поэтому сечение подбирается по длине вместе с этим запасом — той, что попадёт в журнал.
-            totalLength += PluginForRevit2022.Core.MarkingSettings.LineReserveM() * segmentLengths.Count;
+            // Запас добавляется только к строкам с длиной. Это та же длина, которая попадёт в журнал.
+            totalLength += MarkingSettings.LineReserveM() * (segmentLengths.Count - routeFailures.Count);
 
             // ── Шаг 3: рассчитать требуемое сечение кабеля ───────────────────────
-            double calculatedSection = SouyeCableCatalog.CalculateCrossSection(
-                loopGroup.TotalPower,
-                totalLength);
-
-            // ── Шаг 4: проверить не превышение допустимого сечения ───────────────
-            if (calculatedSection > SouyeCableCatalog.MaxAllowedCrossSection)
-            {
-                return SouyeBuildResult.Failure(
-                    $"Шлейф {loopGroup.LoopAddress}: суммарная мощность {loopGroup.TotalPower:F1} Вт, " +
-                    $"протяжённость {totalLength:F1} м, " +
-                    $"расчётное сечение {calculatedSection:F3} мм² " +
-                    $"превышает максимально допустимое " +
-                    $"{SouyeCableCatalog.MaxAllowedCrossSection} мм².\n" +
-                    "Необходимо разделить шлейф или пересмотреть схему подключения оповещателей.");
-            }
-
-            // ── Шаг 5: подобрать кабель из справочника ───────────────────────────
-            var cableSpec = SouyeCableCatalog.GetByCrossSection(calculatedSection);
+            bool sectionConfirmed = routeFailures.Count == 0;
+            double calculatedSection = sectionConfirmed
+                ? SouyeCableCatalog.CalculateCrossSection(loopGroup.TotalPower, totalLength) : 0;
+            var cableSpec = !sectionConfirmed || calculatedSection > SouyeCableCatalog.MaxAllowedCrossSection
+                ? null : SouyeCableCatalog.GetByCrossSection(calculatedSection);
+            string cableType = cableSpec?.CableType ?? "Кабель не подобран";
+            string cableCategory = !sectionConfirmed ? "Расч. не определено" :
+                cableSpec?.CableCategory ?? $"Расч. {SouyeCableCatalog.FormatCrossSection(calculatedSection)} мм²";
 
             // ── Шаг 6: сформировать записи КЖ ────────────────────────────────────
             var records = new List<CableRecord>();
@@ -309,14 +391,15 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 StartPoint    = FormatControllerPoint(controller),
                 EndLevel      = devices[0].Floor,
                 EndPoint      = FormatDevicePoint(devices[0]),
-                CableType     = cableSpec.CableType,
-                CableCategory = cableSpec.CableCategory,
+                CableType     = cableType,
+                CableCategory = cableCategory,
                 Purpose       = PurposeValue,
-                Length        = FormatLength(segmentLengths[0].LengthMeters),
+                Length        = segmentLengths[0].IsRouteUnconfirmed ? "" : FormatLength(segmentLengths[0].LengthMeters),
+                RouteFailure = segmentLengths[0].RouteFailure,
                 IsFallbackForLength = segmentLengths[0].IsFallbackForLength,
                 InstallationLengths = segmentLengths[0].InstallationLengths,
-                    RawLengthMeters = segmentLengths[0].RawLengthMeters,
-                    RouteTrace = segmentLengths[0].RouteTrace,
+                RawLengthMeters = segmentLengths[0].IsRouteUnconfirmed ? (double?)null : segmentLengths[0].RawLengthMeters,
+                RouteTrace = segmentLengths[0].RouteTrace,
                 ColumnMap = new ExcelColumnMap()
             });
 
@@ -329,13 +412,14 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                     StartPoint    = FormatDevicePoint(devices[i]),
                     EndLevel      = devices[i + 1].Floor,
                     EndPoint      = FormatDevicePoint(devices[i + 1]),
-                    CableType     = cableSpec.CableType,
-                    CableCategory = cableSpec.CableCategory,
+                    CableType     = cableType,
+                    CableCategory = cableCategory,
                     Purpose       = PurposeValue,
-                    Length        = FormatLength(segmentLengths[i + 1].LengthMeters),
+                    Length        = segmentLengths[i + 1].IsRouteUnconfirmed ? "" : FormatLength(segmentLengths[i + 1].LengthMeters),
+                    RouteFailure = segmentLengths[i + 1].RouteFailure,
                     IsFallbackForLength = segmentLengths[i + 1].IsFallbackForLength,
                     InstallationLengths = segmentLengths[i + 1].InstallationLengths,
-                    RawLengthMeters = segmentLengths[i + 1].RawLengthMeters,
+                    RawLengthMeters = segmentLengths[i + 1].IsRouteUnconfirmed ? (double?)null : segmentLengths[i + 1].RawLengthMeters,
                     RouteTrace = segmentLengths[i + 1].RouteTrace,
                     ColumnMap = new ExcelColumnMap()
                 });
@@ -345,11 +429,14 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             var loopSummary = new SouyeLoopSummary
             {
                 LoopAddress = loopGroup.LoopAddress,
+                DeviceNumber = controller.RackNumber,
+                ControllerName = FormatControllerPoint(controller),
                 DeviceCount = devices.Count,
                 TotalPower = loopGroup.TotalPower,
                 TotalLength = totalLength,
                 CalculatedSection = calculatedSection,
-                CableSpec = cableSpec
+                CableSpec = cableSpec,
+                RouteFailures = routeFailures.AsReadOnly()
             };
 
             // Возвращаем результат с записями И сводкой
@@ -386,7 +473,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
         /// Рассчитывает прямое расстояние между двумя элементами Revit по их центроидам.
         /// </summary>
         /// <returns>Расстояние в метрах.</returns>
-        private double ComputeLength(Element from, Element to)
+        internal static double ComputeLength(Element from, Element to)
         {
             var p1 = (from.Location as LocationPoint)?.Point;
             var p2 = (to.Location as LocationPoint)?.Point;
@@ -431,8 +518,15 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 if (cancel?.IsCancellationRequested == true)
                     throw new OperationCanceledException("Cancelled after route computation.");
 
+                if (_routeCalculator.Inner.ContinueOnTunnelFailure && _routeCalculator.Inner.LastRouteFailure != null)
+                {
+                    result.RouteFailure = _routeCalculator.Inner.LastRouteFailure;
+                    return result;
+                }
+
                 // Если маршрут не найден (бесконечность), используем fallback-логику
-                if (_routeCalculator.Inner.TunnelError != null) throw new SouyeRouteLayoutException(_routeCalculator.Inner.TunnelError);
+                if (_routeCalculator.Inner.TunnelError != null)
+                    throw new SouyeRouteLayoutException(_routeCalculator.Inner.TunnelError, _routeCalculator.Inner.LastRouteFailure);
                 if (double.IsInfinity(lengthFeet))
                 {
                     result.IsFallbackForLength = true;
@@ -447,7 +541,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                     result.RawLengthMeters = lengthFeet * 0.3048;
                     result.RouteTrace = _routeCalculator.Inner.LastRouteTrace;
                     // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
-                    if (_routeCalculator.LastRouteBridged) result.IsFallbackForLength = true;
+                    if (_routeCalculator.LastRouteBridged || _routeCalculator.LastRouteFarFromTrace) result.IsFallbackForLength = true;
                 }
             }
 

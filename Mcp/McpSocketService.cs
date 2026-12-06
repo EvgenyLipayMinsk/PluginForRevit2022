@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Net;
 using System.Net.WebSockets;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -24,6 +25,9 @@ namespace PluginForRevit2022.Mcp
         private HttpListener _listener;
         private CancellationTokenSource _cts;
         private WebSocket _activeSocket;
+        private long _generation;
+        private string TokenPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "AerBIM", "mcp", $"token-{Port}");
         private string _activeRemote;
         private DateTime? _connectedAt;
 
@@ -37,7 +41,7 @@ namespace PluginForRevit2022.Mcp
         public bool IsRunning { get; private set; }
 
         /// <summary>Пришла команда от MCP-сервера. Вызывается в фоновом потоке.</summary>
-        public event Action<McpRequest> CommandReceived;
+        public event Action<McpRequest, long> CommandReceived;
 
         /// <summary>Изменилось состояние подключения. Вызывается в фоновом потоке.</summary>
         public event Action ConnectionChanged;
@@ -75,13 +79,29 @@ namespace PluginForRevit2022.Mcp
                     "Возможно, его использует другая программа или другой экземпляр Revit.", ex);
             }
 
+            string connectionToken;
+            try
+            {
+                byte[] secret = new byte[32];
+                using (var generator = RandomNumberGenerator.Create()) generator.GetBytes(secret);
+                connectionToken = Convert.ToBase64String(secret);
+                Directory.CreateDirectory(Path.GetDirectoryName(TokenPath));
+                File.WriteAllText(TokenPath, connectionToken, new UTF8Encoding(false));
+            }
+            catch (Exception ex)
+            {
+                listener.Close();
+                McpLog.Error("Не удалось создать файл токена MCP", ex);
+                throw new InvalidOperationException("Не удалось создать файл токена MCP: " + ex.Message, ex);
+            }
+
             _listener = listener;
             _cts = new CancellationTokenSource();
             IsRunning = true;
             McpLog.Info($"Сервер запущен на localhost:{Port}");
 
             CancellationToken token = _cts.Token;
-            Task.Run(() => AcceptLoopAsync(listener, token));
+            Task.Run(() => AcceptLoopAsync(listener, connectionToken, token));
         }
 
         /// <summary>Останавливает сервер и закрывает подключение.</summary>
@@ -96,6 +116,8 @@ namespace PluginForRevit2022.Mcp
             try { _cts?.Cancel(); } catch { /* ignore */ }
 
             DropActiveConnection();
+            try { File.Delete(TokenPath); }
+            catch (Exception ex) { McpLog.Error("Не удалось удалить файл токена MCP", ex); }
 
             try { _listener?.Stop(); } catch { /* ignore */ }
             try { _listener?.Close(); } catch { /* ignore */ }
@@ -116,13 +138,17 @@ namespace PluginForRevit2022.Mcp
             Start();
         }
 
-        public async Task SendAsync(McpResponse response)
+        public bool IsCurrent(long generation)
+        {
+            lock (_sync)
+                return _generation == generation && _activeSocket?.State == WebSocketState.Open;
+        }
+
+        public async Task SendAsync(long generation, McpResponse response)
         {
             WebSocket socket;
             lock (_sync)
-            {
-                socket = _activeSocket;
-            }
+                socket = _generation == generation ? _activeSocket : null;
             if (socket == null || socket.State != WebSocketState.Open)
             {
                 McpLog.Info($"Ответ {response.RequestId} не отправлен: нет подключения");
@@ -158,7 +184,7 @@ namespace PluginForRevit2022.Mcp
             }
         }
 
-        private async Task AcceptLoopAsync(HttpListener listener, CancellationToken token)
+        private async Task AcceptLoopAsync(HttpListener listener, string connectionToken, CancellationToken token)
         {
             while (!token.IsCancellationRequested)
             {
@@ -178,7 +204,7 @@ namespace PluginForRevit2022.Mcp
 
                 try
                 {
-                    await HandleContextAsync(context, token).ConfigureAwait(false);
+                    await HandleContextAsync(context, connectionToken, token).ConfigureAwait(false);
                 }
                 catch (Exception ex)
                 {
@@ -187,7 +213,7 @@ namespace PluginForRevit2022.Mcp
             }
         }
 
-        private async Task HandleContextAsync(HttpListenerContext context, CancellationToken token)
+        private async Task HandleContextAsync(HttpListenerContext context, string connectionToken, CancellationToken token)
         {
             if (!context.Request.IsWebSocketRequest)
             {
@@ -202,6 +228,13 @@ namespace PluginForRevit2022.Mcp
                 return;
             }
 
+            if (!TokenEquals(connectionToken, context.Request.Headers["X-AerBIM-Token"]))
+            {
+                McpLog.Info("Отклонено подключение без действительного токена MCP (401)");
+                Reject(context, 401);
+                return;
+            }
+
             lock (_sync)
             {
                 if (_activeSocket != null && _activeSocket.State == WebSocketState.Open)
@@ -213,8 +246,15 @@ namespace PluginForRevit2022.Mcp
 
             HttpListenerWebSocketContext wsContext = await context.AcceptWebSocketAsync(null).ConfigureAwait(false);
             string remote = context.Request.RemoteEndPoint?.ToString();
+            long generation;
             lock (_sync)
             {
+                if (token.IsCancellationRequested)
+                {
+                    wsContext.WebSocket.Dispose();
+                    return;
+                }
+                generation = ++_generation;
                 _activeSocket = wsContext.WebSocket;
                 _activeRemote = remote;
                 _connectedAt = DateTime.Now;
@@ -222,10 +262,18 @@ namespace PluginForRevit2022.Mcp
             McpLog.Info($"MCP-сервер подключён: {remote}");
             ConnectionChanged?.Invoke();
 
-            _ = Task.Run(() => ReceiveLoopAsync(wsContext.WebSocket, token));
+            _ = Task.Run(() => ReceiveLoopAsync(wsContext.WebSocket, generation, token));
         }
 
-        private async Task ReceiveLoopAsync(WebSocket socket, CancellationToken token)
+        private static bool TokenEquals(string expected, string actual)
+        {
+            if (actual == null || actual.Length != expected.Length) return false;
+            int mismatch = 0;
+            for (int i = 0; i < expected.Length; i++) mismatch |= expected[i] ^ actual[i];
+            return mismatch == 0;
+        }
+
+        private async Task ReceiveLoopAsync(WebSocket socket, long generation, CancellationToken token)
         {
             var buffer = new byte[16 * 1024];
             try
@@ -260,13 +308,13 @@ namespace PluginForRevit2022.Mcp
 
                         if (request?.CommandName == null)
                         {
-                            await SendAsync(McpResponse.Fail(request?.RequestId, "Не указано имя команды (CommandName)."))
+                            await SendAsync(generation, McpResponse.Fail(request?.RequestId, "Не указано имя команды (CommandName)."))
                                 .ConfigureAwait(false);
                             continue;
                         }
 
                         McpLog.Info($"Команда {request.CommandName} ({request.RequestId})");
-                        CommandReceived?.Invoke(request);
+                        CommandReceived?.Invoke(request, generation);
                     }
                 }
             }
@@ -289,6 +337,7 @@ namespace PluginForRevit2022.Mcp
                     wasActive = ReferenceEquals(_activeSocket, socket);
                     if (wasActive)
                     {
+                        ++_generation;
                         _activeSocket = null;
                         _activeRemote = null;
                         _connectedAt = null;
@@ -309,6 +358,7 @@ namespace PluginForRevit2022.Mcp
             lock (_sync)
             {
                 socket = _activeSocket;
+                ++_generation;
                 _activeSocket = null;
                 _activeRemote = null;
                 _connectedAt = null;

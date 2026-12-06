@@ -17,9 +17,40 @@ namespace PluginForRevit2022.Core
         public static Parameter FindParameter(Element element, string name)
         {
             if (element == null || string.IsNullOrWhiteSpace(name)) return null;
-            if (PluginParameterCheck.TryGetSharedGuid(name, out Guid guid) || Guid.TryParse(name, out guid))
-                return element.get_Parameter(guid);
+            name = name.Trim();
+            if (PluginParameterCheck.TryResolveSharedGuid(name, out Guid guid))
+            {
+                Parameter parameter = element.get_Parameter(guid);
+                if (parameter != null && PluginParameterCheck.TryGetSharedGuid(parameter.Definition?.Name, out Guid definedGuid) && definedGuid != guid)
+                    throw new InvalidOperationException(SharedIdentityError(element, parameter, definedGuid));
+                if (parameter == null && TryFindConflictingParameter(element, guid, out string conflict))
+                    throw new InvalidOperationException(conflict);
+                return parameter;
+            }
+            if (char.IsLetter(name[0]) && name.IndexOf(',') < 0 &&
+                Enum.TryParse(name, true, out BuiltInParameter builtIn) && builtIn != BuiltInParameter.INVALID &&
+                Enum.IsDefined(typeof(BuiltInParameter), builtIn)) return element.get_Parameter(builtIn);
             return element.LookupParameter(name);
+        }
+
+        private static bool TryFindConflictingParameter(Element element, Guid expectedGuid, out string message)
+        {
+            message = null;
+            if (!PluginParameterCheck.IsKnownSharedGuid(expectedGuid)) return false;
+            foreach (Parameter other in element.Parameters)
+            {
+                string actualName = other.Definition?.Name;
+                if (!PluginParameterCheck.TryGetSharedGuid(actualName, out Guid namedGuid) || namedGuid != expectedGuid) continue;
+                message = SharedIdentityError(element, other, expectedGuid);
+                return true;
+            }
+            return false;
+        }
+
+        private static string SharedIdentityError(Element element, Parameter parameter, Guid expectedGuid)
+        {
+            string actualGuid = parameter.IsShared ? parameter.GUID.ToString() : "без GUID";
+            return $"Элемент ID {element.Id}: параметр «{parameter.Definition?.Name}» ({actualGuid}). Ожидается общий параметр с GUID {expectedGuid}.";
         }
 
         public static string ValueText(Parameter parameter)

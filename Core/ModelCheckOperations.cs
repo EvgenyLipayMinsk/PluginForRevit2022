@@ -111,11 +111,11 @@ namespace PluginForRevit2022.Core
                     long id = RevitIds.IdOf(symbol.Id);
                     using (var sub = new SubTransaction(doc))
                     {
-                        sub.Start();
+                        RevitTransactions.Start(sub);
                         try
                         {
                             doc.Delete(symbol.Id);
-                            sub.Commit();
+                            RevitTransactions.CommitOrThrow(sub);
                             deleted.Add(new Dictionary<string, object> { ["id"] = id, ["type"] = label });
                         }
                         catch (Exception ex)

@@ -155,6 +155,8 @@ namespace ARBM.CableJournalExporter.Models
         /// Parsed from ARBM_SP_ElementMark parameter.
         /// </summary>
         public int DeviceNumberInLine { get; set; }
+        public int AddressCount { get; set; } = 1;
+        public string AddressLabel => PluginForRevit2022.Core.ApsAddressBlock.Label(DeviceNumberInLine, AddressCount);
 
         /// <summary>
         /// Номер Зоны контроля пожарной сигнализации (ЗКПС), к которой принадлежит устройство.
@@ -198,11 +200,11 @@ namespace ARBM.CableJournalExporter.Models
         {
             if (IsHasZkps)
             {
-                return $"{BuildingCode}.{ControllerNumber}.{SystemCode}.{LineNumber}.{DeviceNumberInLine}({ZkpsText ?? ZkpsNumber?.ToString()})";
+                return $"{BuildingCode}.{ControllerNumber}.{SystemCode}.{LineNumber}.{AddressLabel}({ZkpsText ?? ZkpsNumber?.ToString()})";
             }
             else
             {
-                return $"{BuildingCode}.{ControllerNumber}.{SystemCode}.{LineNumber}.{DeviceNumberInLine}";
+                return $"{BuildingCode}.{ControllerNumber}.{SystemCode}.{LineNumber}.{AddressLabel}";
             }
         }
     }
@@ -229,6 +231,7 @@ namespace ARBM.CableJournalExporter.Models
         /// EN: List of devices connected to this line, ordered by device numbers.
         /// </summary>
         public List<ApsDeviceInfo> Devices { get; set; } = new List<ApsDeviceInfo>();
+        internal bool UsesConnectionOrder { get; set; }
 
         /// <summary>
         /// Тип топологии объектовой линии (кольцевая или радиальная).

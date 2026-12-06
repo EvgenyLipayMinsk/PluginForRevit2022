@@ -1,0 +1,6 @@
+[mcp_servers.aerbim-revit]
+command = "node"
+args = ["McpServer/index.js"]
+
+[mcp_servers.aerbim-revit.env]
+AERBIM_MCP_PORT = "8965"

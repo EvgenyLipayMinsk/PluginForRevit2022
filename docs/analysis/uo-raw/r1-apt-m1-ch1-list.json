@@ -1,0 +1,4809 @@
+{
+  "total": 678,
+  "returned": 300,
+  "elements": [
+    {
+      "id": 9319007,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 30",
+      "name": "Сокращение системы, диаметр 30",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 30",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319088,
+      "category": "Марки арматуры трубопроводов",
+      "family": "Марка арматуры трубопроводов",
+      "type": "Обозначение_Однострочный",
+      "name": "Обозначение_Однострочный",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Обозначение_Однострочный",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319089,
+      "category": "Марки арматуры трубопроводов",
+      "family": "_Марка арматуры трубопроводов",
+      "type": "Диаметр, Примечание",
+      "name": "Диаметр, Примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр, Примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319090,
+      "category": "Марки арматуры трубопроводов",
+      "family": "_Марка арматуры трубопроводов",
+      "type": "Диаметр, Примечание",
+      "name": "Диаметр, Примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр, Примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319097,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319099,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319100,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319101,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319102,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319103,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319111,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319112,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319113,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319114,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319115,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319116,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319117,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319118,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319119,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "name": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Подъем - Сокращение системы, комментарий, диаметр 50",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319160,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319161,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319162,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319163,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319164,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319165,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319166,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319168,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319169,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319170,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319171,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319173,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319174,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319175,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319178,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319179,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319180,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319181,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319182,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319183,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319184,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319186,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319187,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319188,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319189,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319195,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319196,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319216,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319217,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319218,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319222,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319223,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319224,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319225,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319226,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319227,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319228,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319229,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319232,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319233,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319236,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319237,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "name": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Подъем - Сокращение системы, комментарий, диаметр 50",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319253,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319254,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319317,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319318,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319322,
+      "category": "Марки арматуры трубопроводов",
+      "family": "Марка арматуры трубопроводов",
+      "type": "Обозначение_Однострочный",
+      "name": "Обозначение_Однострочный",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Обозначение_Однострочный",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319323,
+      "category": "Марки арматуры трубопроводов",
+      "family": "_Марка арматуры трубопроводов",
+      "type": "Диаметр, Примечание",
+      "name": "Диаметр, Примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр, Примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319328,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319329,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319331,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319332,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319333,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319334,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319335,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319336,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319337,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319338,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319339,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319340,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319341,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319342,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319343,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319344,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319345,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319346,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319347,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319348,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319349,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319350,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319351,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319352,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319353,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319354,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319355,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319356,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319357,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319358,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319359,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319360,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319361,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319362,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319363,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319364,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319365,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319366,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319367,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319368,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319369,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319370,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319371,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319372,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319373,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319374,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319375,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319376,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319377,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319378,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319379,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319380,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319381,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319382,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319383,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319384,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319385,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319386,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319387,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319388,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319389,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319390,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319391,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319392,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319393,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319394,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319395,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319396,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319397,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319398,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319399,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319400,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319401,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319402,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319403,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319404,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319405,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319406,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319407,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319408,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319409,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319410,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319413,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319414,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319415,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319416,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319417,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319418,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319419,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319420,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319421,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319422,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319423,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319424,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319425,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319426,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319427,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319428,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319429,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319430,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319431,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319432,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319433,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319434,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319435,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319436,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319437,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319438,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319439,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319440,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319441,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319442,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319443,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319444,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319445,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319446,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319447,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319448,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319449,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319450,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319451,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319452,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319453,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319454,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319455,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319456,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319457,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319458,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319459,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319460,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319461,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319462,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319463,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319464,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319465,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319466,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319467,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319468,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319469,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319470,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319471,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319472,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319473,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319474,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319475,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319476,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319477,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319478,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319479,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319480,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319481,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319482,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319483,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319484,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319485,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319486,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319487,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319488,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319489,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319490,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319491,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319492,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319493,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319494,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319495,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319496,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319497,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319498,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319499,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319500,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319501,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319502,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319503,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319504,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319505,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319506,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319508,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319509,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319510,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319511,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319512,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319513,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319514,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319515,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319516,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319517,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319518,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319519,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319520,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319521,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319522,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319523,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319524,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319525,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319526,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319527,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319528,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319529,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319530,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319531,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319532,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319533,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319534,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319535,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319536,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319537,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319538,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319539,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319540,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319541,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319542,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319543,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319544,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319545,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319546,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319547,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319548,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319549,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319550,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319551,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN",
+      "name": "Диаметр DN",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319552,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319553,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319554,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319555,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319556,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Абсолютная",
+      "name": "Фасад - Вниз - Абсолютная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Абсолютная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319557,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319558,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319559,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319560,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319561,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319562,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319563,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9319564,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм",
+      "name": "Основной 2.5 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "показаны первые 300 из 678: сузьте выбор условиями (where) или категориями"
+  ]
+}

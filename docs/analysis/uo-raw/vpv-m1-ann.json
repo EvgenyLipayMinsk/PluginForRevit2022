@@ -1,0 +1,5605 @@
+{
+  "annotations": [
+    {
+      "id": 10284606,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9893905,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9893940,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        291813.7,
+        34825.1,
+        71400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - DN125,0"
+    },
+    {
+      "id": 10284608,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9893835,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9893870,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        292304.1,
+        36703,
+        43500
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - DN100,0"
+    },
+    {
+      "id": 10317182,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8894306,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "12131c17-9c28-4254-bb0e-681b9cc456d6-0087b762:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317187,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8894306,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "12131c17-9c28-4254-bb0e-681b9cc456d6-0087b762:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317188,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9515358,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "4d450f0f-c8d7-420b-8861-12a8fd0055be-0091315e:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317189,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9515270,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "4d450f0f-c8d7-420b-8861-12a8fd0055be-00913106:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317192,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8275809,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4761:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317208,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9893940,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f834:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317209,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9893610,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f6ea:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317212,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9893940,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f834:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317213,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9902705,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a71:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317214,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9902705,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a71:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317215,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9903160,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971c38:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317216,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9892957,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f45d:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317224,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9894091,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f8cb:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317225,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9530874,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0cfd32cb-87d1-48dd-a34c-cb379050dbc3-00916dfa:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317226,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9530874,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0cfd32cb-87d1-48dd-a34c-cb379050dbc3-00916dfa:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317227,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 10380535,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "24577462-8b30-4d38-bc9f-ad4351debcee-009e64f7:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317231,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 10380535,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "24577462-8b30-4d38-bc9f-ad4351debcee-009e64f7:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317232,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8277833,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b80dc8fd-39b7-4eae-abc1-6c1f91141682-007e4f49:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317233,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8263159,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e15f7:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317234,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9233721,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "aa92503b-1c58-4a04-bf41-80a54f2c372b-008ce539:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317235,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8275809,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4761:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317236,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8263847,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e18a7:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10317237,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8270483,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e4d2b56d-0bb0-4cb7-83d5-8cb4285bbc58-007e3293:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10322882,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 4015,
+      "segments": [
+        {
+          "valueMm": 173.9,
+          "valueText": "170"
+        },
+        {
+          "valueMm": 1404.2,
+          "valueText": "1400"
+        },
+        {
+          "valueMm": 502.5,
+          "valueText": "500"
+        },
+        {
+          "valueMm": 618.3,
+          "valueText": "620"
+        },
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 1096.1,
+          "valueText": "1100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          326150.3,
+          14458.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8277040,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4c30:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2567.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9514965,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Исполнение 2",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "4d450f0f-c8d7-420b-8861-12a8fd0055be-00912fd5:0:INSTANCE:0a11c6be-77cc-4ced-95e6-353a74f6ac4c-006f5570:12:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 14403,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 8048730,
+          "category": "Оборудование",
+          "elementName": "ШПК-320Н-12 DN65",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "35d1dd35-d970-4e94-be9a-c56cbb5a3c08-007ad05a:0:INSTANCE:999d866a-c2a6-49e0-a439-766977b16db9-009ea03a:297:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 1303.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8048730,
+          "category": "Оборудование",
+          "elementName": "ШПК-320Н-12 DN65",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "35d1dd35-d970-4e94-be9a-c56cbb5a3c08-007ad05a:0:INSTANCE:999d866a-c2a6-49e0-a439-766977b16db9-009ea03a:304:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 1303.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9521005,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "6729c810-590f-4f45-a194-a7acc674ea53-0091476d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 567.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9521276,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "6729c810-590f-4f45-a194-a7acc674ea53-0091487c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 573.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 16767996,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:16767996:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10322891,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 1525,
+      "segments": [
+        {
+          "valueMm": 770,
+          "valueText": "770"
+        },
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 315,
+          "valueText": "320"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          326165.2,
+          19889.2,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 7192275,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7060918,
+          "linkName": "СОЮЗ_АР_ENK_R24_OW_Перегородки.rvt : 189 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "fe24abe2-e1ef-4b9d-a12b-5fe1abfd8b27-006bbdb6:0:RVTLINK:7192275:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8275809,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4761:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1780.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8275799,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4757:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1547.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9514268,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "4d450f0f-c8d7-420b-8861-12a8fd0055be-00912d1c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1583.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 11738873,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:11738873:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10322892,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 995.7,
+      "segments": [
+        {
+          "valueMm": 187.8,
+          "valueText": "190"
+        },
+        {
+          "valueMm": 215,
+          "valueText": "210"
+        },
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 153,
+          "valueText": "150"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          328972.2,
+          29789.8,
+          -6100
+        ],
+        "direction": [
+          -5.292218102628337e-15,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8263818,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e188a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 85.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8263847,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e18a7:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 194.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8263952,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e1910:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1607.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8263978,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e192a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1497.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8264008,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bbbae2c4-5877-472a-b5e1-b773a08ce908-007e1948:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1387.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1541123,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8495015,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_OW.rvt : Поз66 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "75e5e45e-2fac-4390-a574-13a6e7eadd25-00819fa7:0:RVTLINK:1541123:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323043,
+      "kind": "tag",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9827179,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9827216,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        306732.8,
+        256928.1,
+        -2800
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "Ст. <варианты> -  ∅125,0"
+    },
+    {
+      "id": 10323049,
+      "kind": "tag",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 7938913,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9826105,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        306699.7,
+        256500.9,
+        16885.4
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "Ст. В2.2... -  ∅100,0"
+    },
+    {
+      "id": 10323058,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9694384,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "44638992-7f0f-4e95-9d5d-e7b32e35f48c-0093ecb0:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323071,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9827718,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9827737,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        295318.5,
+        254197.7,
+        -3400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10323073,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8573329,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8573375,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        294713.4,
+        255784,
+        102700
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10323120,
+      "kind": "tag",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8263952,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8263978,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8264008,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        324623.4,
+        29604.4,
+        -2799.5
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "Ст. <варианты> -  ∅125,0"
+    },
+    {
+      "id": 10323122,
+      "kind": "tag",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8263818,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8263847,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        324558.7,
+        30484.7,
+        56900.1
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "Ст. В2.2... -  ∅100,0"
+    },
+    {
+      "id": 10323125,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 812.6,
+      "segments": [
+        {
+          "valueMm": 247.4,
+          "valueText": "250"
+        },
+        {
+          "valueMm": 200.3,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 199.6,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 165.3,
+          "valueText": "170"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          336891.6,
+          28777.5,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 1674339,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8495015,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_OW.rvt : Поз66 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "75e5e45e-2fac-4390-a574-13a6e7eadd25-00819fa7:0:RVTLINK:1674339:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8277833,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b80dc8fd-39b7-4eae-abc1-6c1f91141682-007e4f49:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2300.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8278164,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b80dc8fd-39b7-4eae-abc1-6c1f91141682-007e5094:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2400.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8277740,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b80dc8fd-39b7-4eae-abc1-6c1f91141682-007e4eec:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2498.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8277924,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b80dc8fd-39b7-4eae-abc1-6c1f91141682-007e4fa4:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2588.4,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323126,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 1530.6,
+      "segments": [
+        {
+          "valueMm": 180.6,
+          "valueText": "180"
+        },
+        {
+          "valueMm": 195,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 0,
+          "valueText": "0"
+        },
+        {
+          "valueMm": 1155,
+          "valueText": "1160"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          334416.2,
+          35375.2,
+          -6100
+        ],
+        "direction": [
+          -2.706328252350014e-16,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8270660,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e4d2b56d-0bb0-4cb7-83d5-8cb4285bbc58-007e3344:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 998.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9230018,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "52cec8e4-b5df-4fd0-8490-24670b7d752f-008cd6c2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1189.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 10380535,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "24577462-8b30-4d38-bc9f-ad4351debcee-009e64f7:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6792.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 7871062,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "dba9643e-6600-4e9a-bda7-29dfb5929063-00781a56:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6849.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8927172,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7060918,
+          "linkName": "СОЮЗ_АР_ENK_R24_OW_Перегородки.rvt : 189 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "fe24abe2-e1ef-4b9d-a12b-5fe1abfd8b27-006bbdb6:0:RVTLINK:8927172:24",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323127,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2622.7,
+      "segments": [
+        {
+          "valueMm": 2405.7,
+          "valueText": "2410"
+        },
+        {
+          "valueMm": 217,
+          "valueText": "220"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          330927.4,
+          33984.1,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 1674865,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8495015,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_OW.rvt : Поз66 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "75e5e45e-2fac-4390-a574-13a6e7eadd25-00819fa7:0:RVTLINK:1674865:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8270483,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e4d2b56d-0bb0-4cb7-83d5-8cb4285bbc58-007e3293:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1708.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9230093,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "52cec8e4-b5df-4fd0-8490-24670b7d752f-008cd70d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1712.4,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323518,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2400.6,
+      "segments": [
+        {
+          "valueMm": 180.6,
+          "valueText": "180"
+        },
+        {
+          "valueMm": 195,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 1825,
+          "valueText": "1830"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          310745.8,
+          35482.2,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9530889,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0cfd32cb-87d1-48dd-a34c-cb379050dbc3-00916e09:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3929.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9530907,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0cfd32cb-87d1-48dd-a34c-cb379050dbc3-00916e1b:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3928.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9530859,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0cfd32cb-87d1-48dd-a34c-cb379050dbc3-00916deb:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3904.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9530874,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0cfd32cb-87d1-48dd-a34c-cb379050dbc3-00916dfa:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3909.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 2192889,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8119654,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_UO.rvt : Поз36 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e66ab38d-e063-4336-b580-252b690836eb-007be566:0:RVTLINK:2192889:24",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323557,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3212.7,
+      "segments": [
+        {
+          "valueMm": 2637.1,
+          "valueText": "2640"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 195,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180.6,
+          "valueText": "180"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          303198.8,
+          36367.3,
+          -6100
+        ],
+        "direction": [
+          -2.890560518215518e-15,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8928582,
+          "category": "Оборудование",
+          "elementName": "ШПК-320Н-12 DN65",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4758de61-054e-4af1-96d9-4faf9ccf1aee-00883d46:0:INSTANCE:999d866a-c2a6-49e0-a439-766977b16db9-009ea03a:293:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 16898.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9893610,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f6ea:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 99.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9893757,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f77d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9893740,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f76c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 66.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9894176,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b5a67f07-edeb-4985-bb6d-b94e7c4c030d-0096f920:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 148.2,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323624,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2480.4,
+      "segments": [
+        {
+          "valueMm": 1903.4,
+          "valueText": "1900"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 197,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180,
+          "valueText": "180"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          288999.3,
+          40471.6,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 2192893,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8119654,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_UO.rvt : Поз36 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e66ab38d-e063-4336-b580-252b690836eb-007be566:0:RVTLINK:2192893:14",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9902705,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a71:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6888.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9902692,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a64:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6989.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9902682,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a5a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 7263.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9902672,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a50:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 7353.7,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323853,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2455.4,
+      "segments": [
+        {
+          "valueMm": 1878.4,
+          "valueText": "1880"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 197,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180,
+          "valueText": "180"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          289179.7,
+          57459.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 20032011,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:20032011:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9902705,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a71:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 10099.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9902692,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a64:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 9998.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9902682,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a5a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 9724.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9902672,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a50:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 9634.4,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323906,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8263159,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9910144,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        337738.2,
+        22280.1,
+        -3300
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10323908,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9233721,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9910159,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        337738.2,
+        21598.4,
+        -3300
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10323911,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8894306,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8894463,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8894544,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        332385.4,
+        10833.3,
+        -3040
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10323952,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8923663,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9892857,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289370.8,
+        63894.4,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10323954,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9892924,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9892957,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        285276.9,
+        63894.4,
+        -3100
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10323967,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9882106,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f8932f74-0814-47ba-9a31-e5228486648d-0096c9fa:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323968,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9882573,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f8932f74-0814-47ba-9a31-e5228486648d-0096cbcd:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323969,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9831513,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f4477dc0-ac01-4918-886b-6cc77de8d091-00960459:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323970,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9831753,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f4477dc0-ac01-4918-886b-6cc77de8d091-00960549:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323971,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9827737,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9433445b-d40d-4a17-a482-e667cf88a9b7-0095f599:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323972,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 1077.5,
+      "segments": [
+        {
+          "valueMm": 477.2,
+          "valueText": "480"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 200.5,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 199.8,
+          "valueText": "200"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          291274.3,
+          254808.1,
+          -6100
+        ],
+        "direction": [
+          6.106226635438369e-16,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 2201116,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8500885,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_OM.rvt : Поз71 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "23be6e00-c155-4fe6-b7aa-6c17fcffe4b9-0081b695:0:RVTLINK:2201116:24",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8573329,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "fda2569b-1908-4dd6-88bc-abe663334c4e-0082d191:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6702.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8573375,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "fda2569b-1908-4dd6-88bc-abe663334c4e-0082d1bf:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6814.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9827718,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9433445b-d40d-4a17-a482-e667cf88a9b7-0095f586:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6892.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9827737,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9433445b-d40d-4a17-a482-e667cf88a9b7-0095f599:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6981.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323973,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 1167.8,
+      "segments": [
+        {
+          "valueMm": 568.4,
+          "valueText": "570"
+        },
+        {
+          "valueMm": 217.7,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 201.8,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180,
+          "valueText": "180"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          291503.5,
+          256307.4,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 2201116,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8500885,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_OM.rvt : Поз71 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "23be6e00-c155-4fe6-b7aa-6c17fcffe4b9-0081b695:0:RVTLINK:2201116:589",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9882488,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f8932f74-0814-47ba-9a31-e5228486648d-0096cb78:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1521,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9882454,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f8932f74-0814-47ba-9a31-e5228486648d-0096cb56:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1621,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9882420,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f8932f74-0814-47ba-9a31-e5228486648d-0096cb34:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1695.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9882390,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f8932f74-0814-47ba-9a31-e5228486648d-0096cb16:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1795.3,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323975,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 1918.1,
+      "segments": [
+        {
+          "valueMm": 320.3,
+          "valueText": "320"
+        },
+        {
+          "valueMm": 198.5,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 220.8,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 1178.5,
+          "valueText": "1180"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          307275.4,
+          255460.2,
+          -6100
+        ],
+        "direction": [
+          6.106226635438369e-16,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9827127,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9433445b-d40d-4a17-a482-e667cf88a9b7-0095f337:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1693.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9827084,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9433445b-d40d-4a17-a482-e667cf88a9b7-0095f30c:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1693.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 7938913,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "d01558af-cd87-408e-b74b-dbdbeb12b8a3-00792361:0:LINEAR/1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1693.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9826105,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9433445b-d40d-4a17-a482-e667cf88a9b7-0095ef39:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1693.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1508589,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8500885,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_OM.rvt : Поз71 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "23be6e00-c155-4fe6-b7aa-6c17fcffe4b9-0081b695:0:RVTLINK:1508589:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323979,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8323296,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b6b3ba79-f421-41c2-8c6e-1546eba3280a-007f00e0:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323980,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8323298,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8916419,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283774.7,
+        247764.4,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - DN100,0"
+    },
+    {
+      "id": 10323981,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8323294,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8323296,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283774.7,
+        246764.4,
+        69300
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - DN125,0"
+    },
+    {
+      "id": 10323989,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8323296,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b6b3ba79-f421-41c2-8c6e-1546eba3280a-007f00e0:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323996,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5863,
+      "segments": [
+        {
+          "valueMm": 196.9,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 199.6,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 199.5,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 5267,
+          "valueText": "5270"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          285012.9,
+          251241.7,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9831753,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f4477dc0-ac01-4918-886b-6cc77de8d091-00960549:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1759.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9831716,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f4477dc0-ac01-4918-886b-6cc77de8d091-00960524:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1659.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9831679,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f4477dc0-ac01-4918-886b-6cc77de8d091-009604ff:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1571.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9831642,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "f4477dc0-ac01-4918-886b-6cc77de8d091-009604da:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1471.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 2958842,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8119654,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_UO.rvt : Поз36 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e66ab38d-e063-4336-b580-252b690836eb-007be566:0:RVTLINK:2958842:18",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10323997,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2030.3,
+      "segments": [
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 199.7,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 1430.6,
+          "valueText": "1430"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          282224.2,
+          239837.3,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8323296,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b6b3ba79-f421-41c2-8c6e-1546eba3280a-007f00e0:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 960.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8323294,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b6b3ba79-f421-41c2-8c6e-1546eba3280a-007f00de:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 960.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8916419,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "313ee81f-dbe0-409c-8b31-78aad5ecaf66-00880dc3:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1136.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8323298,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b6b3ba79-f421-41c2-8c6e-1546eba3280a-007f00e2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1038,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 2958808,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8119654,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_UO.rvt : Поз36 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e66ab38d-e063-4336-b580-252b690836eb-007be566:0:RVTLINK:2958808:21",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324001,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8323296,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b6b3ba79-f421-41c2-8c6e-1546eba3280a-007f00e0:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324002,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8357879,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "cfb5d73f-9112-4932-b3f4-04a70ddd7416-007f87f7:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324016,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9888952,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b66f4235-5b58-4b3b-b1c1-68ef5bcee4a0-0096e4b8:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324019,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8364556,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa20c:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324020,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9888852,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b66f4235-5b58-4b3b-b1c1-68ef5bcee4a0-0096e454:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324029,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 7528,
+      "segments": [
+        {
+          "valueMm": 150,
+          "valueText": "150"
+        },
+        {
+          "valueMm": 4503.5,
+          "valueText": "4500"
+        },
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 1677.7,
+          "valueText": "1680"
+        },
+        {
+          "valueMm": 201.1,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 199.2,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 200.8,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 375.7,
+          "valueText": "380"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          285846,
+          207674.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 7078209,
+          "category": "Оборудование",
+          "elementName": "ШПК-320Н-12 DN65",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "fe24abe2-e1ef-4b9d-a12b-5fe1abfd8b27-006c0141:0:INSTANCE:999d866a-c2a6-49e0-a439-766977b16db9-009ea03a:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1896.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 7078209,
+          "category": "Оборудование",
+          "elementName": "ШПК-320Н-12 DN65",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "fe24abe2-e1ef-4b9d-a12b-5fe1abfd8b27-006c0141:0:INSTANCE:999d866a-c2a6-49e0-a439-766977b16db9-009ea03a:296:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 1896.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8361940,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007f97d4:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 5190.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9899331,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0dfb329c-a249-44ba-a31e-47298d2637c5-00970d43:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 5353,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9888952,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b66f4235-5b58-4b3b-b1c1-68ef5bcee4a0-0096e4b8:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 852.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9888915,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b66f4235-5b58-4b3b-b1c1-68ef5bcee4a0-0096e493:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1066,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9890968,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "d6c26bb2-698d-43fb-8366-dd0376116c36-0096ec98:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1269.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9890929,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "d6c26bb2-698d-43fb-8366-dd0376116c36-0096ec71:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1465.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 2430261,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8119654,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_UO.rvt : Поз36 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e66ab38d-e063-4336-b580-252b690836eb-007be566:0:RVTLINK:2430261:21",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324194,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8357879,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "cfb5d73f-9112-4932-b3f4-04a70ddd7416-007f87f7:9:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324236,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 10169665,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f326ed5-8251-457e-a094-607ac9b3b83d-009b2d41:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324240,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 10169622,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f326ed5-8251-457e-a094-607ac9b3b83d-009b2d16:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324246,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 10169885,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f326ed5-8251-457e-a094-607ac9b3b83d-009b2e1d:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324262,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10169573,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 10169583,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283628.1,
+        215764,
+        121200
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - DN100,0"
+    },
+    {
+      "id": 10324264,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8357879,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 10169563,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283628.1,
+        216550.1,
+        121200
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - DN125,0"
+    },
+    {
+      "id": 10324266,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8323294,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8323296,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283777.2,
+        232523.9,
+        92500
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - DN125,0"
+    },
+    {
+      "id": 10324267,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8323298,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8916419,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283659.6,
+        231884.5,
+        51900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - DN100,0"
+    },
+    {
+      "id": 10324306,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8923663,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9892857,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289290.7,
+        66393.3,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10324307,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9892924,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9892957,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        285569.5,
+        66393.3,
+        -3100
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10324309,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8922834,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8922874,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        288302.2,
+        126804.4,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10324310,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8366726,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8366738,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        291966.6,
+        127159.7,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10324319,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5228,
+      "segments": [
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 2273.7,
+          "valueText": "2270"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 197,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180,
+          "valueText": "180"
+        },
+        {
+          "valueMm": 2157.3,
+          "valueText": "2160"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          287538.2,
+          117095,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8922141,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-0088241d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 14268.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8921495,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-00882197:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 14168.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8922834,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-008826d2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8554.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8922874,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-008826fa:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8580.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8366738,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa92:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8633,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8366726,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa86:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8666.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 3719089,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:3719089:0:723",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324769,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2753.7,
+      "segments": [
+        {
+          "valueMm": 1695.8,
+          "valueText": "1700"
+        },
+        {
+          "valueMm": 1057.9,
+          "valueText": "1060"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          286009.4,
+          60526.3,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9903160,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971c38:1:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 2032.5,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9902705,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "3ae9b4d6-df77-40d0-aa60-6c9c1ca22274-00971a71:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 2032.5,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 20032008,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:20032008:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324886,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8277040,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4c30:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324887,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8277182,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "626e7bd0-8b1b-4855-b17e-546c2328d142-007e4cbe:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10324888,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8894335,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "12131c17-9c28-4254-bb0e-681b9cc456d6-0087b77f:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325315,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": 2727.9,
+      "valueText": "2728",
+      "totalMm": 2727.9,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          289699.4,
+          87029.8,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9892488,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f288:1:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 682.8,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9892384,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f220:1:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 682.8,
+          "offsetPointSource": "referenceGeometry"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325353,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3556.3,
+      "segments": [
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 197,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180,
+          "valueText": "180"
+        },
+        {
+          "valueMm": 2979.3,
+          "valueText": "2980"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          292626.6,
+          91010.4,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8922834,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-008826d2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 17530.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8922874,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-008826fa:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 17504.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8366738,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa92:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 17451.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8366726,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa86:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 17418.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 2254190,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8119654,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_UO.rvt : Поз36 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e66ab38d-e063-4336-b580-252b690836eb-007be566:0:RVTLINK:2254190:21",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325892,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366726,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa86:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325936,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366726,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa86:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325952,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366726,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa86:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325961,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9892488,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f288:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325965,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9892384,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f220:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325977,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9893049,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f4b9:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325981,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8925156,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-00882fe4:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325985,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9892957,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f45d:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10325990,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": 2277,
+      "valueText": "2277",
+      "totalMm": 2277,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          286705.4,
+          81253.3,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8925156,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-00882fe4:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 1336.5,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9893049,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f4b9:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 1336.5,
+          "offsetPointSource": "referenceGeometry"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326005,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9892857,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f3f9:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326010,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2455.4,
+      "segments": [
+        {
+          "valueMm": 1878.4,
+          "valueText": "1880"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 197,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 180,
+          "valueText": "180"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          288965.4,
+          74315.1,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 20031967,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:20031967:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9892957,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f45d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4396.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9892924,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f43c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4394.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8923663,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-00882a0f:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4608.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9892857,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096f3f9:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4608.3,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326087,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8922834,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "66911ea8-9b17-43c4-9edb-bd4a127d114c-008826d2:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326213,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8364556,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8364558,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        288764,
+        202344.9,
+        -3000
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10326214,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8364554,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8364560,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        288764,
+        201639.1,
+        -3000
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10326216,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8367872,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 8367887,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        288397.3,
+        130997.5,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "<варианты> - ∅125,0"
+    },
+    {
+      "id": 10326217,
+      "kind": "tag",
+      "type": "Сокращение системы, диаметр",
+      "family": "Марка труб с поворотом",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8367941,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        },
+        {
+          "elementId": 9891393,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        292290.8,
+        130997.5,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "В2.2... - ∅100,0"
+    },
+    {
+      "id": 10326234,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5228,
+      "segments": [
+        {
+          "valueMm": 220,
+          "valueText": "220"
+        },
+        {
+          "valueMm": 2573.4,
+          "valueText": "2570"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 203,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 160,
+          "valueText": "160"
+        },
+        {
+          "valueMm": 1871.6,
+          "valueText": "1870"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          287613.4,
+          133666.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8390785,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "cf36ab5e-d08c-483e-9642-7271fc2675f0-00800881:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 689.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8390809,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "cf36ab5e-d08c-483e-9642-7271fc2675f0-00800899:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 791.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8367887,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "87531f97-9d67-4679-944d-efa55a3cc545-007faf0f:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4998.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8367872,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "87531f97-9d67-4679-944d-efa55a3cc545-007faf00:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4972.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8367941,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "87531f97-9d67-4679-944d-efa55a3cc545-007faf45:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4934.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9891393,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096ee41:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4891.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 3719113,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:3719113:0:723",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326312,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2434.6,
+      "segments": [
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 203,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 160,
+          "valueText": "160"
+        },
+        {
+          "valueMm": 1871.6,
+          "valueText": "1870"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          290508.7,
+          141925.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          3.6102793592759842e-9,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8367887,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "87531f97-9d67-4679-944d-efa55a3cc545-007faf0f:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3260.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8367872,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "87531f97-9d67-4679-944d-efa55a3cc545-007faf00:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3286.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8367941,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "87531f97-9d67-4679-944d-efa55a3cc545-007faf45:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3324.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9891393,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096ee41:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3367.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 3719121,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:3719121:0:790",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326807,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2017.5,
+      "segments": [
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 202.1,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 1415.3,
+          "valueText": "1420"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          293616.6,
+          192505.5,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8364556,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa20c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3776.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8364558,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa20e:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3777.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8364560,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa210:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3773.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8364554,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa20a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3776.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 3719209,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:3719209:0:730",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326855,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3716.9,
+      "segments": [
+        {
+          "valueMm": 3192.6,
+          "valueText": "3190"
+        },
+        {
+          "valueMm": 524.3,
+          "valueText": "520"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          293476.9,
+          182385.4,
+          -6100
+        ],
+        "direction": [
+          -4.58925820191575e-9,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 6959082,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:6959082:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8365862,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa726:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 966.2,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 8366065,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa7f1:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 966.2,
+          "offsetPointSource": "referenceGeometry"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326867,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": 940.6,
+      "valueText": "941",
+      "totalMm": 940.6,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          293476.9,
+          179296.4,
+          -6100
+        ],
+        "direction": [
+          2.8249685687782816e-8,
+          -0.9999999999999997,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8366065,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa7f1:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 966.2,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 8366065,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa7f1:1:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 966.2,
+          "offsetPointSource": "referenceGeometry"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326874,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3234.6,
+      "segments": [
+        {
+          "valueMm": 200,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 203,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 160,
+          "valueText": "160"
+        },
+        {
+          "valueMm": 2671.6,
+          "valueText": "2670"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          290428.9,
+          175897.3,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8365679,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa66f:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8173.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8365630,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa63e:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8229.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8366257,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa8b1:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8271,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8366199,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa877:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 8346.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 13110501,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9013797,
+          "linkName": "СОЮЗ_АР_ENK_R24_UO_Перегородки.rvt : Поз74 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "c5151148-5715-43ff-99d9-a475637f7493-00898a25:0:RVTLINK:13110501:0:805",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10326905,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9891393,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096ee41:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327002,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8364554,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa20a:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327006,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8364554,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa20a:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327010,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8365862,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa726:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327014,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8365862,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa726:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327018,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366065,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa7f1:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327022,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366199,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa877:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327026,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366199,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "793f15d3-69c9-4285-a3cd-d3ea0d4bce50-007fa877:18:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327030,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366614,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa16:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327034,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 8366614,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "a967ca28-7087-4bac-a6ff-76d9e0f3533e-007faa16:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 10327038,
+      "kind": "dimension",
+      "type": "Фасад - Вниз - Проектная",
+      "viewId": 9821509,
+      "view": "OU_ВПВ Этаж -1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": null,
+      "segments": [],
+      "curve": null,
+      "references": [
+        {
+          "elementId": 9891393,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "84fea421-1526-4f42-bdcd-c1352b91bf5e-0096ee41:13:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "skipped": [
+    {
+      "id": 10323032,
+      "reason": "Элемент не является размером или маркой."
+    },
+    {
+      "id": 10323078,
+      "reason": "Элемент не является размером или маркой."
+    },
+    {
+      "id": 10323079,
+      "reason": "Элемент не является размером или маркой."
+    },
+    {
+      "id": 10323111,
+      "reason": "Элемент не является размером или маркой."
+    }
+  ]
+}

@@ -17,7 +17,7 @@ namespace PluginForRevit2022.Core
 
         public static Dictionary<string, object> List(Document doc) => new Dictionary<string, object>
         {
-            ["schedules"] = All(doc).OrderBy(s => s.Name).Select(s => new Dictionary<string, object>
+            ["schedules"] = All(doc).OrderBy(s => s.Name, NaturalOrder.Instance).Select(s => new Dictionary<string, object>
             {
                 ["id"] = RevitIds.IdOf(s.Id),
                 ["name"] = s.Name,

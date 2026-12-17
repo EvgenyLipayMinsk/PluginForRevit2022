@@ -75,9 +75,10 @@ namespace PluginForRevit2022.Core
                         native = true;
                     }
                 }
-                catch (Autodesk.Revit.Exceptions.InvalidOperationException)
+                catch (Autodesk.Revit.Exceptions.InvalidOperationException repositoryRuleException)
                 {
                     // У отдельных кривых нет единственной нормальной проекции. Показываем ближайший конец и отмечаем это в ответе.
+                    PluginForRevit2022.Core.PluginLog.Warn("SouyeRouteJointDiagnostics.handled", repositoryRuleException.Message);
                 }
 
                 XYZ planPoint = a;

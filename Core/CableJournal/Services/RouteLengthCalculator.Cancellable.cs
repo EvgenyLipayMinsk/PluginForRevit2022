@@ -46,7 +46,7 @@ namespace ARBM.CableJournalExporter.Services
             catch (Exception ex)
             {
                 // Log unexpected error and rethrow
-                try { ExecutionLogger.Log("RouteLengthCalculator.BuildGraphsByLevel", "error", details: ex.ToString()); } catch { }
+                try { ExecutionLogger.Log("RouteLengthCalculator.BuildGraphsByLevel", "error", details: ex.ToString()); } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("RouteLengthCalculator.Cancellable.handled", repositoryRuleException.Message); }
                 throw;
             }
             finally
@@ -86,7 +86,7 @@ namespace ARBM.CableJournalExporter.Services
             catch (Exception ex)
             {
                 // Log unexpected error and rethrow
-                try { ExecutionLogger.Log("RouteLengthCalculator.BuildGraphsByLevel", "error", details: ex.ToString()); } catch { }
+                try { ExecutionLogger.Log("RouteLengthCalculator.BuildGraphsByLevel", "error", details: ex.ToString()); } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("RouteLengthCalculator.Cancellable.handled", repositoryRuleException.Message); }
                 throw;
             }
             finally
@@ -123,7 +123,7 @@ namespace ARBM.CableJournalExporter.Services
             }
             catch (Exception ex)
             {
-                try { ExecutionLogger.Log("RouteLengthCalculator.ComputeShortestRouteBetweenDevices", "error", details: ex.ToString()); } catch { }
+                try { ExecutionLogger.Log("RouteLengthCalculator.ComputeShortestRouteBetweenDevices", "error", details: ex.ToString()); } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("RouteLengthCalculator.Cancellable.handled", repositoryRuleException.Message); }
                 throw;
             }
             finally

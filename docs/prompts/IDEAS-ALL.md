@@ -17,11 +17,11 @@
 
 ## Когда и в каком порядке
 
-**После завершения всей серии аудита** (`CODEX-ALL.md`, пункты 1–10, 09a–09d), в той же рабочей копии, последовательно, одним исполнителем:
+Серия аудита завершена (коммит f313242 в `fix/critical-issues`, отчёт `docs/report-2026-12-06.md`, ревью `docs/review-2026-12-06.md`). Промты сверены с кодом после аудита 2026-12-06 вечером. Запускать в той же рабочей копии, последовательно, одним исполнителем:
 
 **04 (вместе с codex-04, если тот ещё не сделан) → 01 → 06 → 02 → 05 → 07 → 08 → 03.**
 
-- 04 первым, если codex-04 ещё не запускался: выполнять вместе с ним. Если уже выполнен — доработка.
+- 04 первым: доработка готового `Core/RevitTransactions.cs` (тип ошибки `RevitTransactionException` + `using`-обёртка).
 - 01 раньше 08 (08 заполняет поля рядом с `Rounding`).
 - 05 после 04 (ловит исключение «не зафиксировано» из `RevitTransactions`).
 - 03 последним: правила R5/R6 проверяют результат 04 и 01.
@@ -69,9 +69,7 @@
 
 ## Связь с аудитом
 
-Основная работа — `docs/prompts/codex-04-transaction-status.md` (общая обёртка `Core/RevitTransactions.cs`, проверка `Start`/`Commit`, честные отчёты). Это дополнение:
-- если `Core/RevitTransactions.cs` ещё нет — выполни codex-04 и это дополнение одной задачей;
-- если уже есть — доработай существующий файл, не ломая его API и места вызова.
+`codex-04` аудита выполнен (коммит f313242): `Core/RevitTransactions.cs` — статический класс с `Start(...)`, `CommitOrThrow(...)`, `AssimilateOrThrow(...)`, `Finish(transaction, dryRun, failures)`; ошибки — обычный `InvalidOperationException` («Revit не начал транзакцию / не применил изменения: статус X»). Это дополнение дорабатывает существующий файл, **не ломая его API и места вызова**.
 
 ## Образец
 
@@ -79,7 +77,8 @@
 
 ## Требуемое поведение
 
-1. В `Core/RevitTransactions.cs` — `IDisposable`-обёртка (например `ModelTransaction`): `using (var t = ModelTransaction.Start(doc, "Имя")) { …; t.Commit(); }`. Не дошли до `Commit` (исключение, return, отмена) — откат в `Dispose`.
+0. Отдельный тип ошибки: `RevitTransactionException : InvalidOperationException` со свойством `Status` (наследование сохраняет все существующие `catch (InvalidOperationException)`). `RequireStarted`/`RequireCommitted` бросают его, тексты не меняются. Нужен ideas-05 (команда отличает «Revit не применил» от сбоя).
+1. В `Core/RevitTransactions.cs` — `IDisposable`-обёртка поверх существующих `Start`/`CommitOrThrow` (например `ModelTransaction`): `using (var t = ModelTransaction.Start(doc, "Имя")) { …; t.Commit(); }`. Не дошли до `Commit` (исключение, return, отмена) — откат в `Dispose`.
 2. Лог: `PluginLog.Info("transaction.commit", имя)`; откат по исключению — `PluginLog.Info("transaction.rollback", имя)`; неудачный Start/Commit — исключение с текстом «Revit не применил изменения: статус X», запись в лог делает тот, кто ловит (не дублировать).
 3. Переведи на эту обёртку места, где сейчас ручной `try { Start … Commit } catch { RollBack }`, если перевод не меняет поведение. Логику маркировки «всё или ничего» (`DeviceMarkingOperations.cs` ~387–419) — только без изменения поведения.
 4. Помощники `Finish(…, dryRun, failures)` из codex-04 остаются: dryRun → откат, failures → откат + исключение.
@@ -90,7 +89,8 @@
 
 ## Приёмка
 
-- Как в codex-04, плюс: исключение внутри `using` до `Commit` оставляет модель без изменений и без «висящей» транзакции (следующая команда стартует нормально); в логе `transaction.rollback`.
+- Существующие вызовы `RevitTransactions.*` компилируются без изменений; `rg -n "\.Commit\(\);"` по-прежнему находит только `RouteLengthCalculator.cs`.
+- Исключение внутри `using` до `Commit` оставляет модель без изменений и без «висящей» транзакции (следующая команда стартует нормально); в логе `transaction.rollback`.
 
 ## Подготовка
 
@@ -139,7 +139,7 @@
 
 1. Длина: вверх до целого метра с допуском 1 мкм — одинаково в АПС, СОТС, СОУЭ. Коэффициент запаса умножается до округления.
 2. Сечение СОУЭ: остаётся округление **вверх** до 0,01 (запас), но с тем же приёмом допуска: ровно 1,1 не превращается в 1,11.
-3. Формат строки `Length` (`ToString("F2")`) не менять: это пункт 5 аудита (длина числом в Excel).
+3. Формат строки `Length` (`ToString("F2")`) не менять: после аудита 5 Excel получает длину числом через разбор этой строки (`CableRecord.TryGetLength`), формат — часть контракта.
 
 ## Требуемое поведение
 
@@ -205,8 +205,8 @@
 
 1. Новый `Core/NaturalOrder.cs`: `internal sealed class NaturalOrder : IComparer<string>`, `NaturalOrder.Instance`. Без `Regex` и `long.Parse`.
 2. Заменить `RenameOperations.NaturalComparer` (удалить класс), места `:266, :271–272`.
-3. Найди через `rg` сортировки **человекочитаемых обозначений**: марки устройств, ключи/имена линий («прибор.линия»), номера и имена листов и видов, имена стоек/контроллеров в КЖ (`JournalFormExporter.cs:64` `ControllerName`), списки в окнах диспетчера линий и маркировки, MCP-выдача списков линий (`list_marked_lines`). Переведи на `NaturalOrder.Instance`.
-4. **Не** менять сортировки служебных ключей: `UniqueId` (`DeviceLineOperations.cs:392`, это детерминированный выбор), GUID, пути файлов, словари. Имена семейств (`MarkingSettings.cs:446, 465`) — перевести (это тоже список для человека).
+3. Найди через `rg` сортировки **человекочитаемых обозначений**: марки устройств, ключи/имена линий («прибор.линия»), номера и имена листов и видов, имена стоек/контроллеров в КЖ (`JournalFormExporter.cs:82` `ControllerName`), списки в окнах диспетчера линий и маркировки, MCP-выдача списков линий (`list_marked_lines`). Переведи на `NaturalOrder.Instance`.
+4. **Не** менять сортировки служебных ключей: `UniqueId` (`DeviceLineOperations.cs:392`, это детерминированный выбор), GUID, пути файлов, словари. Имена семейств (`MarkingSettings.cs:522, 537`) — перевести (это тоже список для человека).
 5. Если сортировка влияет на порядок строк журнала или нумерацию — перечисли в отчёте, что меняется в выходе.
 
 ## Тесты
@@ -313,7 +313,7 @@ Revit не читает `.config` надстройки, поэтому `bindingR
    - `Succeeded` → `command.end | Succeeded | N мс` (как сейчас);
    - `Cancelled` (вернула команда или поймана отмена Revit/.NET, включая `CancellationMonitor` КЖ, если он бросает своё исключение — проверь) → `PluginLog.Info("command.cancel", "<имя> | N мс")`, вернуть `Result.Cancelled`, **без** `throw`;
    - `Failed` → `PluginLog.Warn("command.failed", "<имя> | <message>")`;
-   - исключение «Revit не применил изменения» из `Core/RevitTransactions.cs` (после аудита 04) → Warn `command.notcommitted`, `Cancelled`;
+   - `RevitTransactionException` из `Core/RevitTransactions.cs` (вводится в ideas-04) → Warn `command.notcommitted`, `Cancelled`;
    - остальные исключения → как сейчас: `command.crash` с исключением и `throw` (Revit показывает окно). Поведение для пользователя не менять.
 2. Найди команды, которые **не** идут через `GuardedCommand` (по `App.cs`: `CmdClashNavigator`, `CmdInstructions`, `CmdSaveLog`, `CmdMcpToggle`, `CmdMcpReset` и др.) и решите одно из двух: обернуть в тот же механизм (лёгкий базовый класс без `MarkingSettings.ModelScope`, если он им не нужен) или оставить с обоснованием в отчёте. Цель — у каждой кнопки ленты в логе есть start и один из исходов.
 3. Внутри команд найди `catch (Autodesk.Revit.Exceptions.OperationCanceledException)` / `catch (OperationCanceledException)`, которые сейчас возвращают `Succeeded` или пишут ошибку, — приведи к `Cancelled`, если это не меняет UX (перечисли в отчёте).
@@ -361,7 +361,7 @@ Revit не читает `.config` надстройки, поэтому `bindingR
 
 ## Что есть (перепроверено 2026-12-06)
 
-- Локальный профиль: `Core/MarkingSettings.cs:247–267` `Parse`. Нет `Families` → исключение «Файл профиля не прочитан»; `LastMarking`, `Journal`, `LevelFloors`, `WorksetComments` при `null` молча заменяются пустыми/умолчаниями. Поля внутри `JournalSettings` (`ApsPercent`=30, `SecurityPercent`=30, `SouyePercent`=40, `LineReserveM`, `FloorParameter`, …) при отсутствии в JSON тоже молча берут умолчания `JavaScriptSerializer`.
+- Локальный профиль: `Core/MarkingSettings.cs:321–342` `Parse` (после аудита 6/7 файл вырос; сверь, что `Merge`/`Select`/`Export` из аудита не теряют новое поле `SchemaVersion`). Нет `Families` → исключение «Файл профиля не прочитан»; `LastMarking`, `Journal`, `LevelFloors`, `WorksetComments` при `null` молча заменяются пустыми/умолчаниями. Поля внутри `JournalSettings` (`ApsPercent`=30, `SecurityPercent`=30, `SouyePercent`=40, `LineReserveM`, `FloorParameter`, …) при отсутствии в JSON тоже молча берут умолчания `JavaScriptSerializer`.
 - Проектный профиль: `Core/MarkingSettings.Project.cs:68–87` `ReadProject` (Extensible Storage, поле `Settings` JSON + `Revision`). Повреждённый → `InvalidOperationException`, два профиля → исключение с ID.
 - Версии схемы JSON нет.
 
@@ -430,12 +430,12 @@ Revit не читает `.config` надстройки, поэтому `bindingR
 
 - `Core/CableJournal/Models/CableRecord.cs`: `Length` (строка), `RawLengthMeters`, `InstallationLengths`, `RouteTrace`, `IsFallbackForLength`, `RouteStatus`.
 - `explain_souye_pair_length` (`Core/CableJournalOperations.cs:337–415`) уже отдаёт `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundedLengthM`, `lineReserveM`, `finalLengthM`, `fallbackKind` (`direct`/`bridge`).
-- `explain_cable_length` (найди через `rg "explain_cable_length"`, вероятно `JournalReviewOperations.cs`) — сверь, что он отдаёт для АПС и СОТС.
+- `explain_cable_length` = `JournalReviewOperations.Explain` (`Core/JournalReviewOperations.cs:27–61`, регистрация `Mcp/McpCommandExecutor.cs:24`). Уже отдаёт `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundingM`, `beforeLineReserveM`, `lineReserveM`, `finalLengthM`, `fallback`. Нет только правила, а имена расходятся с СОУЭ (`roundedLengthM` против `roundingM`/`beforeLineReserveM`).
 
 ## Требуемое поведение
 
 1. В `CableRecord` добавить `LengthRule` (enum или строка: `Route` — по трассе, `Bridge` — трасса с перемычкой/fallback, `Direct` — по прямой, `Manual` если есть) и `CorrectionFactor` (double). Заполнять во всех трёх сборщиках (АПС, СОТС, СОУЭ) в одном месте рядом с вызовом `Rounding.CableLengthM` (после ideas-01).
-2. `explain_cable_length` для АПС и СОТС отдаёт тот же набор полей, что `explain_souye_pair_length`: `rule`, `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundedLengthM`, `lineReserveM`, `finalLengthM`. Имена полей — одинаковые для всех систем. Обновить `tools.json` (описание выдачи) и `McpServer/DIAGNOSTICS.md`, если там описан формат.
+2. Оба `explain_*` отдают `rule` и одинаковый набор: `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundedLengthM` (= `beforeLineReserveM`), `lineReserveM`, `finalLengthM`. Существующие поля (`roundingM`, `beforeLineReserveM`, `fallbackKind`) **не удалять** — только добавить недостающие. `roundingM` считать от `Rounding` (ideas-01), а не вычитанием, если это проще и даёт то же. Обновить `tools.json` и `McpServer/DIAGNOSTICS.md` (там описан формат).
 3. В Excel ничего не добавлять (решение по столбцам — отдельно).
 
 ## Что НЕ трогать
@@ -489,13 +489,14 @@ Revit не читает `.config` надстройки, поэтому `bindingR
 1. Новая папка `Tests\RepositoryRules\`: `run-smoke.ps1` + `README.md` (коротко: что проверяет, как добавить исключение). Реализация на PowerShell или на C# через `csc`, как `Tests\CableJournalForms\run-smoke.ps1`, — но **без** собранного плагина и без Revit.
 2. Область: все `*.cs` репозитория, кроме `Archive/**`, `obj/**`, `bin/**`, `packages/**`, `Tests/**`.
 3. Правила:
-   - R1 `ElementId`: нет `.IntegerValue`, `ElementId`-овского `.Value` (`Id.Value`, `ElementId…​.Value`), `new ElementId(` с числом — кроме `Core/RevitIds.cs` и `Core/RevitCompat.cs`. Подбери регулярки так, чтобы `Nullable.Value`/`KeyValuePair.Value` не давали ложных срабатываний; ложные — в исключения.
-   - R2 `#if`/`#elif` с `REVIT`/версией — только в `Core/RevitCompat.cs`.
+   - R1 `ElementId`: нет `.IntegerValue`, `ElementId`-овского `.Value` (`Id.Value`, `ElementId…​.Value`), `new ElementId(` с числом — кроме `Core/RevitIds.cs` и `Core/RevitCompat.cs`. **Известные нарушения после аудита:** 7 мест `IntegerValue` в `RouteLengthCalculator.cs` (~575–710, функции уровней, под `#if REVIT2021 || REVIT2022 || REVIT2023`) — перевести на `RevitIds.IdOf`, `#if` убрать; поведение не менять, прогнать `Tests\CableJournalForms\run-smoke.ps1` (GraphSmoke вырезает куски RLC регулярками — проверь скрипт). Подбери регулярки так, чтобы `Nullable.Value`/`KeyValuePair.Value` не давали ложных срабатываний; ложные — в исключения.
+   - R2 `#if`/`#elif` с `REVIT`/версией — только в `Core/RevitCompat.cs` и `Core/RevitIds.cs`.
    - R3 каждый `*.cs` из области есть в `<Compile Include>` `PluginForRevit2022.csproj`, и каждый `Compile Include` существует на диске.
    - R4 множество имён MCP-инструментов в `Mcp/McpCommandExecutor.cs` (`Register(...)`) совпадает с `McpServer/tools.json` (`name`), разница печатается в обе стороны.
-   - R5 нет `.Commit();` / `.Assimilate();` без проверки статуса вне `Core/RevitTransactions.cs` (после аудита 04 и ideas-04).
+   - R5 нет `.Commit();` / `.Assimilate();` без проверки статуса вне `Core/RevitTransactions.cs`. **Известные нарушения:** `RouteLengthCalculator.cs` ~2641, ~2982, ~4181 — отладочные `VisualizeGap`, `VisualizeGraph`, `VisualizeGraphWithCircles` и `TestVisualizeFullGraph`. Аудит подтвердил, что это мёртвый код (не вызывается). Удалить эти четыре метода (проверь `rg` по всему репозиторию, включая `Tests/`), а не вносить в исключения.
    - R6 нет `Math.Ceiling`/`Math.Round` в `Core/CableJournal/**` и в `*Journal*`/`*Cable*` вне `Core/Rounding.cs` (после ideas-01). `Math.Round` где угодно — только с явным `MidpointRounding`.
    - R7 нет пустого `catch { }` / `catch (Exception) { }` без записи в лог или `throw` (учти комментарии внутри как «пусто», если нет кода). Существующие обоснованные места (`PluginLog.Write`, `PluginLog.Cleanup`) — в исключения.
+   - R8 (только предупреждение, код возврата не меняет): повтор правил, вынесенных аудитом в одно место — разбор «прибор.линия» вне `Core/LineGrouping.cs`, сравнение «Комментариев» (`Trim`/`ToUpper` рядом с `Комментари`) вне `Core/CommentsKey.cs`, списки категорий устройств систем вне `Core/DeviceCategories.cs`, `ProjectElevation`/`Level.Elevation` для «этажа устройства» вне `Core/ElementLevels.cs` и RLC. Печатать как «проверь вручную».
 4. Исключения: `Tests\RepositoryRules\exceptions.txt`, строка `правило | путь | причина`. Без причины строка — ошибка. Не использовать исключения, чтобы спрятать настоящие нарушения: нарушения, найденные при первом прогоне, **исправить в этой задаче**; в исключения — только ложные срабатывания и крупные переделки (каждую перечислить в отчёте с оценкой объёма).
 5. Код возврата 0 / 1, вывод на русском, итог «нарушений: N». Время работы — секунды.
 6. Добавить строку в таблицу «Тесты и сборка» `docs/architecture.md` и в раздел «Сборка и проверки» `CLAUDE.md` (одна строка, CLAUDE.md держать минимальным).

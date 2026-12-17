@@ -378,7 +378,7 @@ namespace ARBM.CableJournalExporter.Commands
             {
                 // Отключаем watchdog таймер
                 // EN: Disable watchdog timer
-                try { watchdog?.Dispose(); } catch { }
+                try { watchdog?.Dispose(); } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("ExportSouyeCableJournalCommand.handled", repositoryRuleException.Message); }
             }
         }
 
@@ -453,7 +453,7 @@ namespace ARBM.CableJournalExporter.Commands
                     ? ((int)summary.TotalPower).ToString()
                     : summary.TotalPower.ToString("F2");
 
-                int lengthInt = (int)Math.Round(summary.TotalLength);
+                int lengthInt = Rounding.CableSummaryMetres(summary.TotalLength);
                 string lengthStr = !summary.SectionConfirmed && summary.UnconfirmedSegmentCount == summary.DeviceCount
                     ? "не определена" : $"{lengthInt}м";
                 string sectionStr = summary.SectionConfirmed ? SouyeCableCatalog.FormatCrossSection(summary.CalculatedSection) : "не определено";

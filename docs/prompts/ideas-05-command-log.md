@@ -14,7 +14,7 @@
    - `Succeeded` → `command.end | Succeeded | N мс` (как сейчас);
    - `Cancelled` (вернула команда или поймана отмена Revit/.NET, включая `CancellationMonitor` КЖ, если он бросает своё исключение — проверь) → `PluginLog.Info("command.cancel", "<имя> | N мс")`, вернуть `Result.Cancelled`, **без** `throw`;
    - `Failed` → `PluginLog.Warn("command.failed", "<имя> | <message>")`;
-   - исключение «Revit не применил изменения» из `Core/RevitTransactions.cs` (после аудита 04) → Warn `command.notcommitted`, `Cancelled`;
+   - `RevitTransactionException` из `Core/RevitTransactions.cs` (вводится в ideas-04) → Warn `command.notcommitted`, `Cancelled`;
    - остальные исключения → как сейчас: `command.crash` с исключением и `throw` (Revit показывает окно). Поведение для пользователя не менять.
 2. Найди команды, которые **не** идут через `GuardedCommand` (по `App.cs`: `CmdClashNavigator`, `CmdInstructions`, `CmdSaveLog`, `CmdMcpToggle`, `CmdMcpReset` и др.) и решите одно из двух: обернуть в тот же механизм (лёгкий базовый класс без `MarkingSettings.ModelScope`, если он им не нужен) или оставить с обоснованием в отчёте. Цель — у каждой кнопки ленты в логе есть start и один из исходов.
 3. Внутри команд найди `catch (Autodesk.Revit.Exceptions.OperationCanceledException)` / `catch (OperationCanceledException)`, которые сейчас возвращают `Succeeded` или пишут ошибку, — приведи к `Cancelled`, если это не меняет UX (перечисли в отчёте).

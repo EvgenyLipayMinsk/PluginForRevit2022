@@ -41,4 +41,5 @@
 - Конфигурации: `Release R2021` … `Release R2024`, выход: `bin\<Configuration>\`.
 - `MSBuild PluginForRevit2022.csproj "/p:Configuration=Release R2022" /p:Platform=AnyCPU /t:Rebuild /v:m`
 - Smoke-тесты лежат в `Tests\CableJournalForms\run-smoke.ps1`, `Tests\McpDiagnostics\run-smoke.ps1` и `schema-smoke.mjs`.
+- Правила исходников без Revit и сборки: `Tests\RepositoryRules\run-smoke.ps1`.
 - MSI собирается через `Installer\build-installer.ps1`, только по команде.

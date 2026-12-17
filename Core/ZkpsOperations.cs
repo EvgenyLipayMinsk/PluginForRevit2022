@@ -144,7 +144,7 @@ namespace PluginForRevit2022.Core
                     {
                         ["label"] = zones[z].text,
                         ["value"] = ValueOf(zones[z].text),
-                        ["areaM2"] = Math.Round(filled * cell * cell * 0.092903, 1),
+                        ["areaM2"] = Math.Round(filled * cell * cell * 0.092903, 1, System.MidpointRounding.ToEven),
                         ["open"] = leaked || seed == null,
                     });
                     if (seed == null) warnings.Add($"зона «{zones[z].text}» ({group.Name}): в её области уже есть другая подпись или подпись вне области — зона не используется");

@@ -20,9 +20,7 @@ namespace PluginForRevit2022.Core
             string kind = (format ?? "").Trim().ToLowerInvariant();
             if (kind != "pdf" && kind != "dwg") throw new ArgumentException("format: pdf или dwg.");
             if (string.IsNullOrWhiteSpace(folder)) throw new ArgumentException("Укажите folder.");
-#if REVIT2021
-            if (kind == "pdf") throw new NotSupportedException("В Revit 2021 нет API экспорта в PDF. Используйте печать или DWG.");
-#endif
+            if (kind == "pdf") RevitCompat.RequirePdfExport();
             List<ViewSheet> selected = ResolveSheets(doc, sheets);
             var files = selected.Select(s => SafeFileName($"{s.SheetNumber} - {s.Name}") + "." + kind).ToList();
             if (kind == "pdf" && combine) files = new List<string> { SafeFileName(doc.Title) + ".pdf" };
@@ -31,7 +29,7 @@ namespace PluginForRevit2022.Core
             {
                 Directory.CreateDirectory(folder);
                 if (kind == "dwg") ExportDwg(doc, selected, folder, dwgSetup);
-                else ExportPdf(doc, selected, folder, combine);
+                else RevitCompat.ExportPdf(doc, selected, folder, combine, SafeFileName);
             }
 
             return new Dictionary<string, object>
@@ -50,7 +48,7 @@ namespace PluginForRevit2022.Core
         private static List<ViewSheet> ResolveSheets(Document doc, List<string> values)
         {
             List<ViewSheet> all = new FilteredElementCollector(doc).OfClass(typeof(ViewSheet)).Cast<ViewSheet>()
-                .Where(s => !s.IsPlaceholder).OrderBy(s => s.SheetNumber).ToList();
+                .Where(s => !s.IsPlaceholder).OrderBy(s => s.SheetNumber, NaturalOrder.Instance).ToList();
             if (values == null || values.Count == 0) throw new ArgumentException("Укажите sheets — номера листов, или [\"*\"] для всех.");
             if (values.Count == 1 && values[0].Trim() == "*") return all;
             var result = new List<ViewSheet>();
@@ -77,23 +75,5 @@ namespace PluginForRevit2022.Core
             }
         }
 
-        private static void ExportPdf(Document doc, List<ViewSheet> sheets, string folder, bool combine)
-        {
-#if REVIT2021
-            throw new NotSupportedException("В Revit 2021 нет API экспорта в PDF.");
-#else
-            if (combine)
-            {
-                var options = new PDFExportOptions { Combine = true, FileName = SafeFileName(doc.Title) };
-                if (!doc.Export(folder, sheets.Select(s => s.Id).ToList(), options)) throw new InvalidOperationException("Revit не выгрузил PDF.");
-                return;
-            }
-            foreach (ViewSheet sheet in sheets)
-            {
-                var options = new PDFExportOptions { Combine = true, FileName = SafeFileName($"{sheet.SheetNumber} - {sheet.Name}") };
-                if (!doc.Export(folder, new List<ElementId> { sheet.Id }, options)) throw new InvalidOperationException($"Revit не выгрузил лист {sheet.SheetNumber}.");
-            }
-#endif
-        }
     }
 }

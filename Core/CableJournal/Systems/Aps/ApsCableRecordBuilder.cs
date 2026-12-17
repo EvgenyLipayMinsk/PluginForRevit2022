@@ -26,6 +26,7 @@ namespace ARBM.CableJournalExporter.Services
         private readonly double _correctionFactor;
         private CableInstallationLengths _lastInstallation;
         private double _lastRawLengthM;
+        private CableLengthRule _lastLengthRule;
         private List<RouteTraceSegment> _lastTrace;
 
         // Current cancellation monitor for this Build execution (set in Build and used by ComputeLengthSmart)
@@ -187,10 +188,12 @@ namespace ARBM.CableJournalExporter.Services
                 CableType = "КСРЭВнг(А)-FRLS",
                 CableCategory = "1х2х1,13",
                 Purpose = "Шлейф АПС",
-                Length = Math.Ceiling(lengthMeters).ToString("F2"),
+                Length = Rounding.CableLengthM(lengthMeters).ToString("F2"),
                 IsFallbackForLength = isFallbackForLength,
                 InstallationLengths = _lastInstallation,
                 RawLengthMeters = _lastRawLengthM,
+                LengthRule = _lastLengthRule,
+                CorrectionFactor = correctionFactor,
                 RouteTrace = _lastTrace,
                 ColumnMap = new ExcelColumnMap()
             };
@@ -229,10 +232,12 @@ namespace ARBM.CableJournalExporter.Services
                 CableType = "КСРЭВнг(А)-FRLS",
                 CableCategory = "1х2х1,13",
                 Purpose = "Шлейф АПС",
-                Length = Math.Ceiling(lengthMeters).ToString("F2"),
+                Length = Rounding.CableLengthM(lengthMeters).ToString("F2"),
                 IsFallbackForLength = isFallbackForLength,
                 InstallationLengths = _lastInstallation,
                 RawLengthMeters = _lastRawLengthM,
+                LengthRule = _lastLengthRule,
+                CorrectionFactor = correctionFactor,
                 RouteTrace = _lastTrace,
                 ColumnMap = new ExcelColumnMap()
             };
@@ -271,10 +276,12 @@ namespace ARBM.CableJournalExporter.Services
                 CableType = "КСРЭВнг(А)-FRLS",
                 CableCategory = "1х2х1,13",
                 Purpose = "Шлейф АПС",
-                Length = Math.Ceiling(lengthMeters).ToString("F2"),
+                Length = Rounding.CableLengthM(lengthMeters).ToString("F2"),
                 IsFallbackForLength = isFallbackForLength,
                 InstallationLengths = _lastInstallation,
                 RawLengthMeters = _lastRawLengthM,
+                LengthRule = _lastLengthRule,
+                CorrectionFactor = correctionFactor,
                 RouteTrace = _lastTrace,
                 ColumnMap = new ExcelColumnMap()
             };
@@ -305,6 +312,7 @@ namespace ARBM.CableJournalExporter.Services
             isFallbackForLength = false;
             _lastInstallation = null;
             _lastRawLengthM = 0;
+            _lastLengthRule = CableLengthRule.Route;
             _lastTrace = null;
             double feet;
 
@@ -313,6 +321,7 @@ namespace ARBM.CableJournalExporter.Services
 
             if (_mode == LengthMode.Direct)
             {
+                _lastLengthRule = CableLengthRule.Direct;
                 feet = ComputeLength(start, end);
                 return _lastRawLengthM = feet * 0.3048;
             }
@@ -331,6 +340,7 @@ namespace ARBM.CableJournalExporter.Services
                 if (double.IsInfinity(feet))
                 {
                     isFallbackForLength = true;
+                    _lastLengthRule = CableLengthRule.Direct;
                     double directFeet = ComputeLength(start, end);
                     return _lastRawLengthM = directFeet * 0.3048;
                 }
@@ -339,6 +349,7 @@ namespace ARBM.CableJournalExporter.Services
                 _lastTrace = _routeCalc.Inner.LastRouteTrace;
 
                 // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
+                if (_routeCalc.LastRouteBridged) _lastLengthRule = CableLengthRule.Bridge;
                 if (_routeCalc.LastRouteBridged || _routeCalc.LastRouteFarFromTrace) isFallbackForLength = true;
                 return _lastRawLengthM = feet * 0.3048;
             }

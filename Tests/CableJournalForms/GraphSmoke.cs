@@ -593,6 +593,49 @@ class GraphSmoke
         Console.WriteLine("PASS: shaft divergence identifies first floor and formats transit offsets or physical gaps");
     }
 
+    static void CableRounding()
+    {
+        Check(Rounding.CableLengthM(50 * 1.1) == 55, "Cable length, 10% reserve");
+        Check(Rounding.CableLengthM(50 * 1.3) == 65, "Cable length, 30% reserve");
+        Check(Rounding.CableLengthM(55.0001) == 56, "A real increment must round up");
+        Check(Rounding.CableLengthM(0) == 0, "Zero cable length");
+        Check(BitConverter.DoubleToInt64Bits(Rounding.CableLengthM(-0.0)) == 0, "Positive zero cable length");
+        foreach (double bad in new[] { double.NaN, double.PositiveInfinity, -1.0 })
+        {
+            bool invalid = false;
+            try { Rounding.CableLengthM(bad); }
+            catch (ArgumentOutOfRangeException) { invalid = true; }
+            Check(invalid, "Invalid cable length");
+        }
+
+        Check(Rounding.CrossSectionUp(1.1) == 1.1, "Exact cross-section");
+        Check(Rounding.CrossSectionUp(0.076) == 0.08, "Cross-section rounds up");
+        Check(Rounding.CrossSectionUp(0.005) == 0.01, "Half-hundredth cross-section");
+        Check(Rounding.CrossSectionUp(0.0700000001) == 0.07, "Tolerate floating-point noise in cross-section");
+        Console.WriteLine("PASS: common upward cable length and cross-section rounding");
+    }
+
+    static void NaturalMarks()
+    {
+        var order = NaturalOrder.Instance;
+        Check(order.Compare("ТД8.1.1.2", "ТД8.1.1.10") < 0, "Natural multi-part device mark");
+        Check(order.Compare("АР-2", "АР-10") < 0, "Natural sheet number");
+        Check(order.Compare("АР-01", "АР-1") < 0, "Ordinal tie for leading zeros");
+        Check(order.Compare("X" + new string('9', 29), "X1" + new string('0', 29)) < 0, "No integer overflow");
+        string[] input = { null, "", "АР-10", "ар-2", "АР-2", "ТД8.1.1.10", "ТД8.1.1.2", "АР-1", "АР-01" };
+        var sorted = input.OrderBy(item => item, order).ToArray();
+        Check(sorted.Skip(2).Take(3).SequenceEqual(new[] { "АР-2", "ар-2", "АР-10" }), "Case variants stay adjacent");
+        Check(sorted.Skip(sorted.Length - 2).All(string.IsNullOrEmpty), "Empty labels last");
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("tr-TR");
+            Check(sorted.SequenceEqual(input.Reverse().OrderBy(item => item, order)), "Culture-independent order");
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = previous; }
+        Console.WriteLine("PASS: natural mark order, ordinal ties, long numbers and culture independence");
+    }
+
     static int Main()
     {
         try
@@ -642,6 +685,8 @@ class GraphSmoke
             Console.WriteLine("PASS: shortest path installation lengths, reverse, split, alternate path, disconnected, bridge");
             TunnelRoutes();
             ApsAddresses();
+            CableRounding();
+            NaturalMarks();
             CommonFeedRoutes();
             NearestOpenJoint();
             OrderedSouyeShaft();

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
@@ -179,6 +179,11 @@ namespace PluginForRevit2022.Mcp
             }));
 
             // Настройки маркировки текущего пользователя
+            Register("get_branch_sizing", (app, args) => Core.Piping.BranchSizing.Get(ActiveProject(app)));
+            Register("set_branch_sizing", (app, args) => Core.Piping.BranchSizing.Set(ActiveProject(app),
+                Core.Piping.BranchSizing.ParseRows(args.HasValue("rows") ? args.ObjectList("rows").Select(r =>
+                    ((int?)r.Int("from"), (int?)r.Int("to"), r.Double("minLengthMm"), r.Double("maxLengthMm"), r.Double("dnMm"), r.String("gost"), r.String("pipeType"))) : null),
+                args.Bool("useTemplate") ?? false, args.Int("expectedRevision"), args.Bool("dryRun") ?? true));
             Register("get_marking_settings", (app, args) => MarkingSettings.ToResult(ActiveProject(app)));
             Register("set_marking_settings", (app, args) => MarkingSettings.Merge(ActiveProject(app),
                 args.ObjectList("families").Select(f => new FamilySettingPatch
@@ -263,16 +268,34 @@ namespace PluginForRevit2022.Mcp
             });
             Register("measure_between_elements", (app, args) => ElementQueryOperations.Measure(ActiveProject(app),
                 args.Long("firstId") ?? throw new ArgumentException("Укажите firstId."), args.Long("secondId") ?? throw new ArgumentException("Укажите secondId.")));
-            Register("clash_detection", (app, args) => ClashOperations.Find(ActiveProject(app), new ClashRequest
+            Register("get_clash_profile", (app, args) => Core.Clashes.ClashProfile.Get(ActiveProject(app)));
+            Register("set_clash_profile", (app, args) => Core.Clashes.ClashProfile.Set(ActiveProject(app),
+                args.Raw("patch") as IDictionary<string, object>, args.Int("expectedRevision"),
+                args.Bool("useDefaults") ?? false, args.Bool("dryRun") ?? true));
+            Register("clash_detection", (app, args) =>
             {
-                CategoriesA = args.StringList("categoriesA"),
-                CategoriesB = args.StringList("categoriesB"),
-                View = args.String("view"),
-                IncludeLinks = args.Bool("includeLinks") ?? true,
-                Links = args.StringList("links"),
-                MinVolumeCm3 = args.Double("minVolumeCm3") ?? 50,
-                Limit = args.Int("limit") ?? 300,
-            }));
+                UIDocument ui = ActiveUIDocument(app);
+                bool profile = args.Bool("profile") ?? false;
+                bool clear = args.Bool("clear") ?? false;
+                bool highlight = args.Bool("highlight") ?? false;
+                int maxElements = args.Int("maxElements") ?? OperationBudget.DefaultMaxElements;
+                double timeLimitSec = args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec;
+                if (profile || clear || highlight)
+                    return Core.ClashProfileDetection.Run(ui, args.String("view"), highlight, clear, maxElements, timeLimitSec);
+                return ClashOperations.Find(ui.Document, new ClashRequest
+                {
+                    CategoriesA = args.StringList("categoriesA"),
+                    CategoriesB = args.StringList("categoriesB"),
+                    View = args.String("view"),
+                    Selection = ui.Selection.GetElementIds(),
+                    IncludeLinks = args.Bool("includeLinks") ?? true,
+                    Links = args.StringList("links"),
+                    MinVolumeCm3 = args.Double("minVolumeCm3") ?? 50,
+                    Limit = args.Int("limit") ?? 300,
+                    MaxElements = maxElements,
+                    TimeLimitSec = timeLimitSec,
+                });
+            });
             Register("export_elements_data", (app, args) => ElementQueryOperations.ExportCsv(ActiveProject(app), FilterArgs(args), args.StringList("parameters"), args.String("path"), args.Bool("overwrite") ?? false));
 
             // Материалы
@@ -306,7 +329,68 @@ namespace PluginForRevit2022.Mcp
                 args.DoubleArray("pointsMm"), args.String("type"), args.Bool("dryRun") ?? true));
             Register("manage_revisions", (app, args) => AnnotationOperations.Revisions(ActiveProject(app), args.String("action"), args.String("description"),
                 args.String("date"), args.String("issuedBy"), args.String("issuedTo"), args.String("revision"), args.StringList("sheets"), args.Bool("dryRun") ?? true));
-            Register("tag_equipment", (app, args) => AnnotationOperations.TagElements(ActiveProject(app), args.String("view"), args.StringList("categories"),
+            Register("inspect_annotations", (app, args) => AnnotationInspection.Inspect(ActiveUIDocument(app),
+                args.HasValue("ids") ? Ids(args, "ids") : null));
+            Register("get_annotation_profiles", (app, args) => Core.Annotations.AnnotationProfiles.Get(ActiveProject(app)));
+            Register("set_annotation_profile", (app, args) => Core.Annotations.AnnotationProfiles.Set(ActiveProject(app), args));
+            Register("arrange_annotations", (app, args) => ArrangeAnnotationsOperations.Arrange(ActiveUIDocument(app), args.Long("viewId"),
+                args.HasValue("ids") ? Ids(args, "ids") : null, args.StringList("categories"), args.Bool("onlyPlaced") ?? false,
+                args.Double("maxShiftMm") ?? ArrangeAnnotationsOperations.MaxShiftMm,
+                args.Double("noLeaderShiftMm") ?? ArrangeAnnotationsOperations.NoLeaderShiftMm,
+                args.Int("batchSize") ?? ArrangeAnnotationsOperations.BatchSize, args.Bool("dryRun") ?? true,
+                args.String("mode"), args.String("profile"), args.StringMap("systemMap"), args.Int("maxItems") ?? 200));
+            Register("dimension_pipes", (app, args) => DimensionOperations.DimensionPipes(ActiveProject(app), args.String("view"),
+                ActiveUIDocument(app).Selection.GetElementIds(), args.StringList("systems"), args.String("anchor"), args.String("dimensionType"),
+                args.Double("minLengthMm") ?? 1000, args.Double("minDnMm") ?? 25, args.Double("parallelMaxMm") ?? 1000,
+                args.Double("groupGapMm") ?? 1000, args.Double("anchorMaxMm") ?? 3000, args.Double("offsetPaperMm") ?? 4,
+                args.Bool("dryRun") ?? true, args.Bool("arrange") ?? true, args.Bool("moveTextNotes") ?? true,
+                args.String("profile"), args.StringMap("systemMap"), args.Int("maxSegments"), args.String("targets")));
+            Register("elevate_pipes", (app, args) => DimensionOperations.ElevatePipes(ActiveProject(app), args.String("view"),
+                ActiveUIDocument(app).Selection.GetElementIds(), args.StringList("systems"), args.String("profile"),
+                args.StringMap("systemMap"), args.Double("minLengthMm") ?? 0, args.Double("minDnMm") ?? 0,
+                args.Double("parallelMaxMm") ?? 1000, args.Bool("dryRun") ?? true, args.Bool("arrange") ?? true,
+                args.Bool("moveTextNotes") ?? true));
+            Register("tag_pipes", (app, args) => Core.Piping.PipeTagOperations.TagPipes(ActiveProject(app), args.String("view"),
+                ActiveUIDocument(app).Selection.GetElementIds(), args.StringList("systems"), args.String("tagType"), args.String("riserTagType"),
+                args.Double("minLengthMm") ?? 1000, args.Double("minDnMm") ?? 25, args.Double("tagGroupMaxMm") ?? 1000,
+                args.Double("tagGroupHeightMm") ?? 100, args.Double("offsetPaperMm") ?? 5, args.Double("distancePaperMm") ?? 12,
+                args.Double("maxDistancePaperMm") ?? 40, args.Bool("allowOverlap") ?? true, args.Bool("dryRun") ?? true,
+                args.Bool("arrange") ?? true, args.Bool("moveTextNotes") ?? true, args.Bool("tagRisers") ?? false,
+                args.String("profile"), args.StringMap("systemMap")));
+            Register("analyze_connection_obstacles", (app, args) => Core.Piping.SprinklerPatternAnalysis.RunObstacles(ActiveUIDocument(app),
+                args.String("view"), args.Double("mainMinDnMm") ?? 80, args.Double("clearanceMm") ?? 30, args.StringList("disciplines"),
+                args.Int("maxExamples") ?? 5, args.Double("timeLimitSec") ?? args.Double("maxSeconds") ?? OperationBudget.DefaultTimeLimitSec, args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
+            Register("analyze_sprinkler_patterns", (app, args) => Core.Piping.SprinklerPatternAnalysis.Run(ActiveUIDocument(app), args.String("view"),
+                args.Double("mainMinDnMm") ?? 80, args.Int("maxExamples") ?? 5,
+                args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
+            Register("diagnose_pipe_connections", (app, args) => Core.Piping.PipeConnectionOperations.Diagnose(ActiveUIDocument(app), args.String("view"),
+                args.StringList("systems"), args.Double("searchMm") ?? 1500, args.Int("maxItems") ?? 300,
+                args.Double("stubMaxMm") ?? 300, args.Double("levelToleranceMm") ?? 10, args.Double("mainMinDnMm") ?? 80,
+                args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
+            Register("connect_pipes", (app, args) => Core.Piping.PipeConnectionOperations.ConnectPipes(ActiveUIDocument(app), args.String("view"),
+                args.StringList("systems"), args.String("pipeType"), new Core.Piping.PipeConnectParams
+                {
+                    PipeGapMm = args.Double("pipeGapMm") ?? 300, CornerMaxMm = args.Double("cornerMaxMm") ?? 1000,
+                    LevelToleranceMm = args.Double("levelToleranceMm") ?? 10, JogMaxMm = args.Double("jogMaxMm") ?? 300, HeightMaxMm = args.Double("heightMaxMm") ?? 1500,
+                    MaxConnections = args.Int("maxConnections") ?? 100,
+                }, args.Bool("dryRun") ?? true, args.Bool("selectSkipped") ?? false, ConnectionClashes(args),
+                args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Bool("verbose") ?? false,
+                args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
+            Register("connect_sprinklers", (app, args) => Core.Piping.PipeConnectionOperations.ConnectSprinklers(ActiveUIDocument(app), args.String("view"),
+                args.StringList("systems"), args.String("pipeType"), new Core.Piping.SprinklerConnectParams
+                {
+                    SearchMm = args.Double("sprinklerSearchMm") ?? 1500, AlignMm = args.Double("alignToleranceMm") ?? 50,
+                    ShiftMaxMm = args.Double("shiftMaxMm") ?? 150, StubMaxMm = args.Double("stubMaxMm") ?? 300,
+                    MainMinDnMm = args.Double("mainMinDnMm") ?? 80,
+                    BranchDnMm = args.Double("branchDnMm") ?? 25, ConfirmBranches = args.Bool("confirmBranches") ?? false,
+                    TapMode = args.String("tapMode") ?? "perpendicular", TapType = args.String("tapType"),
+                    UprightDropMm = args.Double("uprightDropMm") ?? 150, BranchRiseMinMm = args.Double("branchRiseMinMm") ?? 60,
+                    BranchLegMinMm = args.Double("branchLegMinMm") ?? 200, SlantMaxDeg = args.Double("slantMaxDeg") ?? 15, OwnTapMaxMm = args.Double("ownTapMaxMm") ?? 600, OffsetMaxMm = args.Double("offsetMaxMm") ?? 600,
+                    MaxConnections = args.Int("maxConnections") ?? 100,
+                }, args.Bool("dryRun") ?? true, args.Bool("selectSkipped") ?? false, ConnectionClashes(args),
+                args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Bool("verbose") ?? false,
+                args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
+            Register("tag_equipment",(app, args) => AnnotationOperations.TagElements(ActiveProject(app), args.String("view"), args.StringList("categories"),
                 args.String("tagType"), args.Double("offsetMm") ?? 300, args.Bool("leader") ?? false, args.Bool("dryRun") ?? true));
 
             // Переименование и очистка
@@ -548,6 +632,30 @@ namespace PluginForRevit2022.Mcp
 
         private static Document ActiveDocument(UIApplication app) =>
             app.ActiveUIDocument?.Document ?? throw new InvalidOperationException("В Revit нет открытого документа.");
+
+        private static Core.ClashExecutionOptions ConnectionClashes(McpArgs args)
+        {
+            object walls = args.Raw("allowWallCrossing");
+            var wallIds = new HashSet<long>();
+            if (walls != null && !(walls is bool))
+            {
+                if (!(walls is System.Collections.IEnumerable entries) || walls is string)
+                    throw new ArgumentException("allowWallCrossing: укажите true, false или массив ID стен.");
+                foreach (object entry in entries)
+                {
+                    if (!long.TryParse(entry?.ToString(), out long id) || id <= 0)
+                        throw new ArgumentException("allowWallCrossing: все ID стен должны быть положительными целыми числами.");
+                    wallIds.Add(id);
+                }
+            }
+            return new Core.ClashExecutionOptions
+            {
+                AvoidClashes = args.Bool("avoidClashes") ?? true,
+                Highlight = args.Bool("highlight") ?? true,
+                AllowAllWalls = walls is bool allowed && allowed,
+                AllowedWallIds = wallIds,
+            };
+        }
 
         private static List<long> Ids(McpArgs args, string key) => args.StringList(key).Select(long.Parse).ToList();
 

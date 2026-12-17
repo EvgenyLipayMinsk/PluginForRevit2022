@@ -19,7 +19,7 @@ namespace PluginForRevit2022.Mcp
             _values = values ?? new Dictionary<string, object>();
         }
 
-        private object Raw(string key) => _values.TryGetValue(key, out object value) ? value : null;
+        internal object Raw(string key) => _values.TryGetValue(key, out object value) ? value : null;
 
         public bool HasValue(string key) => Raw(key) != null;
         public bool HasKey(string key) => _values.ContainsKey(key);

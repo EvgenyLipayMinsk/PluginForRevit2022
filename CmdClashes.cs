@@ -10,9 +10,9 @@ namespace PluginForRevit2022
     /// Без GuardedCommand: параметры плагина (ФОП) для коллизий не нужны; в модели меняется только свой 3D-вид.
     /// </summary>
     [Transaction(TransactionMode.Manual)]
-    public class CmdClashNavigator : IExternalCommand
+    public class CmdClashNavigator : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             Document doc = commandData.Application.ActiveUIDocument?.Document;
             if (doc == null || doc.IsFamilyDocument)
@@ -22,7 +22,7 @@ namespace PluginForRevit2022
             }
             try
             {
-                Core.PluginLog.Info("command.start", $"{nameof(CmdClashNavigator)} | {doc.Title}");
+
                 UI.ClashNavigatorWindow.Open(commandData.Application);
                 return Result.Succeeded;
             }

@@ -333,7 +333,7 @@ namespace ARBM.CableJournalExporter.Commands
             finally
             {
                 // Отключаем сторожевой таймер
-                try { watchdog?.Dispose(); } catch { }
+                try { watchdog?.Dispose(); } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("ExportApsCableJournalCommand.handled", repositoryRuleException.Message); }
             }
         }
 

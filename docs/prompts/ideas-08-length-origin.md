@@ -8,12 +8,12 @@
 
 - `Core/CableJournal/Models/CableRecord.cs`: `Length` (строка), `RawLengthMeters`, `InstallationLengths`, `RouteTrace`, `IsFallbackForLength`, `RouteStatus`.
 - `explain_souye_pair_length` (`Core/CableJournalOperations.cs:337–415`) уже отдаёт `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundedLengthM`, `lineReserveM`, `finalLengthM`, `fallbackKind` (`direct`/`bridge`).
-- `explain_cable_length` (найди через `rg "explain_cable_length"`, вероятно `JournalReviewOperations.cs`) — сверь, что он отдаёт для АПС и СОТС.
+- `explain_cable_length` = `JournalReviewOperations.Explain` (`Core/JournalReviewOperations.cs:27–61`, регистрация `Mcp/McpCommandExecutor.cs:24`). Уже отдаёт `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundingM`, `beforeLineReserveM`, `lineReserveM`, `finalLengthM`, `fallback`. Нет только правила, а имена расходятся с СОУЭ (`roundedLengthM` против `roundingM`/`beforeLineReserveM`).
 
 ## Требуемое поведение
 
 1. В `CableRecord` добавить `LengthRule` (enum или строка: `Route` — по трассе, `Bridge` — трасса с перемычкой/fallback, `Direct` — по прямой, `Manual` если есть) и `CorrectionFactor` (double). Заполнять во всех трёх сборщиках (АПС, СОТС, СОУЭ) в одном месте рядом с вызовом `Rounding.CableLengthM` (после ideas-01).
-2. `explain_cable_length` для АПС и СОТС отдаёт тот же набор полей, что `explain_souye_pair_length`: `rule`, `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundedLengthM`, `lineReserveM`, `finalLengthM`. Имена полей — одинаковые для всех систем. Обновить `tools.json` (описание выдачи) и `McpServer/DIAGNOSTICS.md`, если там описан формат.
+2. Оба `explain_*` отдают `rule` и одинаковый набор: `rawLengthM`, `correctionFactor`, `afterCoefficientM`, `roundedLengthM` (= `beforeLineReserveM`), `lineReserveM`, `finalLengthM`. Существующие поля (`roundingM`, `beforeLineReserveM`, `fallbackKind`) **не удалять** — только добавить недостающие. `roundingM` считать от `Rounding` (ideas-01), а не вычитанием, если это проще и даёт то же. Обновить `tools.json` и `McpServer/DIAGNOSTICS.md` (там описан формат).
 3. В Excel ничего не добавлять (решение по столбцам — отдельно).
 
 ## Что НЕ трогать

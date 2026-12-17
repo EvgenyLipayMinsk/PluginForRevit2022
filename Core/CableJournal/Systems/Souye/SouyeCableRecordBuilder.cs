@@ -148,6 +148,8 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             public double LengthMeters { get; set; }
             public CableInstallationLengths InstallationLengths { get; set; }
             public double RawLengthMeters { get; set; }
+            public CableLengthRule? LengthRule { get; set; }
+            public double CorrectionFactor { get; set; }
             public List<RouteTraceSegment> RouteTrace { get; set; }
 
             /// <summary>
@@ -399,6 +401,8 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 IsFallbackForLength = segmentLengths[0].IsFallbackForLength,
                 InstallationLengths = segmentLengths[0].InstallationLengths,
                 RawLengthMeters = segmentLengths[0].IsRouteUnconfirmed ? (double?)null : segmentLengths[0].RawLengthMeters,
+                LengthRule = segmentLengths[0].LengthRule,
+                CorrectionFactor = segmentLengths[0].CorrectionFactor,
                 RouteTrace = segmentLengths[0].RouteTrace,
                 ColumnMap = new ExcelColumnMap()
             });
@@ -420,6 +424,8 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                     IsFallbackForLength = segmentLengths[i + 1].IsFallbackForLength,
                     InstallationLengths = segmentLengths[i + 1].InstallationLengths,
                     RawLengthMeters = segmentLengths[i + 1].IsRouteUnconfirmed ? (double?)null : segmentLengths[i + 1].RawLengthMeters,
+                    LengthRule = segmentLengths[i + 1].LengthRule,
+                    CorrectionFactor = segmentLengths[i + 1].CorrectionFactor,
                     RouteTrace = segmentLengths[i + 1].RouteTrace,
                     ColumnMap = new ExcelColumnMap()
                 });
@@ -501,12 +507,13 @@ namespace ARBM.CableJournalExporter.Systems.Souye
             if (cancel?.IsCancellationRequested == true)
                 throw new OperationCanceledException("Cancelled before CalculateLengthSmart.");
 
-            var result = new SegmentLengthResult { IsFallbackForLength = false };
+            var result = new SegmentLengthResult { CorrectionFactor = _correctionFactor };
 
             if (_mode == LengthMode.Direct)
             {
+                result.LengthRule = CableLengthRule.Direct;
                 result.RawLengthMeters = ComputeLength(from, to);
-                result.LengthMeters = Math.Ceiling(result.RawLengthMeters * _correctionFactor);
+                result.LengthMeters = Rounding.CableLengthM(result.RawLengthMeters * _correctionFactor);
                 return result;
             }
 
@@ -530,17 +537,19 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                 if (double.IsInfinity(lengthFeet))
                 {
                     result.IsFallbackForLength = true;
+                    result.LengthRule = CableLengthRule.Direct;
                     result.RawLengthMeters = ComputeLength(from, to);
-                result.LengthMeters = Math.Ceiling(result.RawLengthMeters * _correctionFactor);
+                    result.LengthMeters = Rounding.CableLengthM(result.RawLengthMeters * _correctionFactor);
                 }
                 else
                 {
                     // Преобразуем из футов в метры, умножаем на коэффициент корректировки и округляем в большую сторону
-                    result.LengthMeters = Math.Ceiling(lengthFeet * 0.3048 * _correctionFactor);
+                    result.LengthMeters = Rounding.CableLengthM(lengthFeet * 0.3048 * _correctionFactor);
                     result.InstallationLengths = _routeCalculator.Inner.LastRouteInstallation;
                     result.RawLengthMeters = lengthFeet * 0.3048;
                     result.RouteTrace = _routeCalculator.Inner.LastRouteTrace;
                     // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
+                    result.LengthRule = _routeCalculator.LastRouteBridged ? CableLengthRule.Bridge : CableLengthRule.Route;
                     if (_routeCalculator.LastRouteBridged || _routeCalculator.LastRouteFarFromTrace) result.IsFallbackForLength = true;
                 }
             }

@@ -79,7 +79,7 @@ namespace ARBM.CableJournalExporter.Services
             var reasons = new List<string>();
             if (loopSummaries != null)
                 foreach (var loop in loopSummaries.Where(loop => !loop.SectionConfirmed)
-                    .OrderBy(loop => loop.ControllerName, StringComparer.Ordinal).ThenBy(loop => loop.DeviceNumber).ThenBy(loop => loop.LoopAddress))
+                    .OrderBy(loop => loop.ControllerName, NaturalOrder.Instance).ThenBy(loop => loop.DeviceNumber).ThenBy(loop => loop.LoopAddress))
                     foreach (var failure in loop.RouteFailures.OrderBy(failure => failure.FromDeviceId).ThenBy(failure => failure.ToDeviceId))
                     {
                         failures.Add(failure);

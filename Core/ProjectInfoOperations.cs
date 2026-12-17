@@ -64,7 +64,7 @@ namespace PluginForRevit2022.Core
                 ["workshared"] = true,
                 ["worksets"] = new FilteredWorksetCollector(doc).OfKind(WorksetKind.UserWorkset).Select(w => new Dictionary<string, object>
                 {
-                    ["id"] = w.Id.IntegerValue,
+                    ["id"] = RevitCompat.WorksetNumber(w.Id),
                     ["name"] = w.Name,
                     ["open"] = w.IsOpen,
                     ["editable"] = w.IsEditable,
@@ -248,7 +248,7 @@ namespace PluginForRevit2022.Core
         {
             try
             {
-                return string.IsNullOrEmpty(doc.PathName) || !File.Exists(doc.PathName) ? (double?)null : Math.Round(new FileInfo(doc.PathName).Length / 1048576.0, 1);
+                return string.IsNullOrEmpty(doc.PathName) || !File.Exists(doc.PathName) ? (double?)null : Math.Round(new FileInfo(doc.PathName).Length / 1048576.0, 1, System.MidpointRounding.ToEven);
             }
             catch (Exception)
             {

@@ -272,31 +272,31 @@ namespace PluginForRevit2022
     }
 
     [Transaction(TransactionMode.ReadOnly)]
-    public class CmdInstructionAps : IExternalCommand
+    public class CmdInstructionAps : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            PluginLog.Info("command.start", "Инструкция АПС");
+
             JournalInstructions.Show(commandData.Application, "Кабельный журнал АПС: что сделать по порядку", JournalInstructions.Aps);
             return Result.Succeeded;
         }
     }
 
     [Transaction(TransactionMode.ReadOnly)]
-    public class CmdInstructionSecurity : IExternalCommand
+    public class CmdInstructionSecurity : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            PluginLog.Info("command.start", "Инструкция СОТС");
+
             JournalInstructions.Show(commandData.Application, "Кабельный журнал СОТС: что сделать по порядку", JournalInstructions.Security);
             return Result.Succeeded;
         }
     }
 
     [Transaction(TransactionMode.ReadOnly)]
-    public class CmdInstructionClashes : IExternalCommand
+    public class CmdInstructionClashes : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             JournalInstructions.Show(commandData.Application, "Коллизии Navisworks: что сделать по порядку", JournalInstructions.Clashes);
             return Result.Succeeded;
@@ -304,11 +304,11 @@ namespace PluginForRevit2022
     }
 
     [Transaction(TransactionMode.ReadOnly)]
-    public class CmdInstructionSouye : IExternalCommand
+    public class CmdInstructionSouye : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            PluginLog.Info("command.start", "Инструкция СОУЭ");
+
             JournalInstructions.Show(commandData.Application, "Кабельный журнал СОУЭ: что сделать по порядку", JournalInstructions.Souye);
             return Result.Succeeded;
         }

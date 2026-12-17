@@ -9,9 +9,9 @@ namespace PluginForRevit2022
     /// <summary>Кнопка «MCP вкл/выкл»: открывает или закрывает порт для MCP-сервера.</summary>
     [Transaction(TransactionMode.Manual)]
     [Regeneration(RegenerationOption.Manual)]
-    public class CmdMcpToggle : IExternalCommand
+    public class CmdMcpToggle : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             try
             {
@@ -41,9 +41,9 @@ namespace PluginForRevit2022
     /// </summary>
     [Transaction(TransactionMode.Manual)]
     [Regeneration(RegenerationOption.Manual)]
-    public class CmdMcpReset : IExternalCommand
+    public class CmdMcpReset : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             try
             {

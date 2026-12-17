@@ -6,6 +6,7 @@
     using PluginForRevit2022.Core;
 
     public enum CableRouteStatus { Confirmed, Fallback, Unconfirmed }
+    public enum CableLengthRule { Route, Bridge, Direct, Manual }
 
     internal static class JournalRecordText
     {
@@ -99,6 +100,8 @@
 
         public CableInstallationLengths InstallationLengths { get; set; }
         public double? RawLengthMeters { get; set; }
+        public CableLengthRule? LengthRule { get; set; }
+        public double CorrectionFactor { get; set; } = 1;
         public System.Collections.Generic.List<RouteTraceSegment> RouteTrace { get; set; }
 
         /// <summary>

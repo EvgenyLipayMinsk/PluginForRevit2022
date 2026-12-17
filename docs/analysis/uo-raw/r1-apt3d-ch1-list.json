@@ -1,0 +1,4809 @@
+{
+  "total": 433,
+  "returned": 300,
+  "elements": [
+    {
+      "id": 8928456,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928470,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928478,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928479,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928480,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928484,
+      "category": "Марки арматуры трубопроводов",
+      "family": "Марка арматуры трубопроводов",
+      "type": "Обозначение_Однострочный",
+      "name": "Обозначение_Однострочный",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Обозначение_Однострочный",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928486,
+      "category": "Марки арматуры трубопроводов",
+      "family": "Марка арматуры трубопроводов",
+      "type": "Диаметр, Примечание",
+      "name": "Диаметр, Примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр, Примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928505,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928507,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "name": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Подъем - Сокращение системы, комментарий, диаметр 50",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928534,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "name": "Подъем - Сокращение системы, комментарий, диаметр 50",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Подъем - Сокращение системы, комментарий, диаметр 50",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928618,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928630,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928632,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928727,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр / Комментарий, примечание",
+      "name": "Сокращение системы, диаметр / Комментарий, примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр / Комментарий, примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8928755,
+      "category": "Марки арматуры трубопроводов",
+      "family": "Марка арматуры трубопроводов",
+      "type": "Диаметр, Примечание",
+      "name": "Диаметр, Примечание",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр, Примечание",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935324,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935325,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935326,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935327,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935328,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935335,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935337,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935357,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935361,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935363,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935375,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935389,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935445,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935447,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935457,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935469,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935471,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935481,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935551,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935565,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935567,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935569,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 8935571,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр 25",
+      "name": "Сокращение системы, диаметр 25",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр 25",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231884,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231891,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231899,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231903,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231907,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231909,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231918,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231922,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231924,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231926,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231932,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231936,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231938,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231942,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231946,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231948,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231952,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231956,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231970,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231974,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231976,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231982,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231988,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9231992,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232002,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232004,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232006,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232008,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232010,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232018,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232022,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232028,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232030,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232034,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232036,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232038,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232039,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232040,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232041,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232045,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232047,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232075,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232077,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232079,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232081,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232083,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232091,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232093,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232095,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232097,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232101,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232103,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232107,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232113,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232117,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232141,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232143,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232147,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232149,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232153,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232155,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232160,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232166,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232173,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232177,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232181,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232185,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232189,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232195,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232199,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232209,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232212,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232214,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232216,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232218,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232224,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232226,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232228,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232230,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232265,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232267,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232269,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232271,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232273,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232275,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232277,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232281,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232283,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232285,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232287,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232295,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232297,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232299,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232301,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232303,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232305,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232309,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232311,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232313,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232315,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232317,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232319,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232321,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232323,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232325,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232329,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232331,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232335,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232342,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232355,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232359,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232363,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232365,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232369,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232373,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232377,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232379,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232383,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232391,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232397,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232401,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232405,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232409,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232411,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232422,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232424,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232441,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232458,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232460,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232462,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232464,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232466,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232470,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232484,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232486,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232488,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232490,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232512,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232514,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232516,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232519,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232527,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232531,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232537,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232539,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232540,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232541,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232547,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232551,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232553,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232557,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232561,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232565,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232571,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232574,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232576,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232580,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232584,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232588,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232590,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232594,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232598,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232610,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232614,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232616,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232618,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232620,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232629,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232631,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232633,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232641,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232646,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232648,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232684,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232688,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232692,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232697,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232701,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232705,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232711,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232715,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232723,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232727,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232737,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232741,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232744,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232747,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232751,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232757,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232763,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232767,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232785,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232789,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232793,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232795,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232797,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232801,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232803,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232810,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232814,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232818,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232822,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232825,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232828,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232830,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232834,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232838,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232842,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232846,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232852,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232862,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232866,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232870,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232881,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232915,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232919,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232923,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232941,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232945,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232949,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232955,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232959,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232961,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232965,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232969,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232975,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232977,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232981,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232983,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232987,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9232989,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233023,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233025,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233027,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233031,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233035,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233039,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233043,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233045,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233047,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233051,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233063,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233088,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233089,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233092,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233096,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233098,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233101,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233106,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233119,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233123,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233125,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233129,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233131,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233138,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233140,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233142,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233144,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233150,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233152,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233154,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 9233171,
+      "category": "Марки труб",
+      "family": "Марка труб_Поворот с компонентом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "показаны первые 300 из 433: сузьте выбор условиями (where) или категориями"
+  ]
+}

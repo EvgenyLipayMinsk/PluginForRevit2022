@@ -1,0 +1,4445 @@
+{
+  "annotations": [
+    {
+      "id": 10283147,
+      "kind": "tag",
+      "type": "Обозначение_Однострочный",
+      "family": "Марка арматуры трубопроводов",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8661144,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Арматура трубопроводов"
+        }
+      ],
+      "headMm": [
+        335719.2,
+        6513.7,
+        -3000
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "BFV-01W/DN150"
+    },
+    {
+      "id": 10283170,
+      "kind": "tag",
+      "type": "Тип / Комментарий 15",
+      "family": "Марка оборудования",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9995228,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Оборудование"
+        }
+      ],
+      "headMm": [
+        335324.9,
+        7573.5,
+        -2936.1
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": "DN150СПЖ 1.1"
+    },
+    {
+      "id": 10283213,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10243636,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        280922.6,
+        12369.8,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10283218,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240441,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        280932.6,
+        14358,
+        -3382.4
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283222,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240386,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        280988.6,
+        16958,
+        -3570
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283256,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8921014,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        287644.7,
+        17481.4,
+        -2900
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10283872,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10246899,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        314126.5,
+        9421,
+        -2500
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283875,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10247318,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        314782.1,
+        12458,
+        -2700
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10283876,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10247673,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        321440.6,
+        13980,
+        -2550
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10283881,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9532829,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308470.6,
+        11949.8,
+        -2950
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10283885,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9903369,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        296824.7,
+        11949.8,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10283887,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245588,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300705,
+        10554.8,
+        -3150
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283888,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245789,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        304105,
+        10503.4,
+        -3150
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283889,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10247240,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        307105,
+        10580.6,
+        -3130.6
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10283893,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10248516,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        306866,
+        12010,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10283906,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10246683,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        297705,
+        10379.9,
+        -2807.3
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283908,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10246258,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        295105,
+        7453,
+        -2790
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283910,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10244516,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        292303.2,
+        6861.7,
+        -3500
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283912,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245042,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289203.2,
+        6521.7,
+        -2850
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10283914,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245403,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        288064,
+        2259.5,
+        -2850
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10283915,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245286,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        288019.7,
+        5059.5,
+        -2850
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10283964,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245250,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290030.1,
+        4059.5,
+        -2850
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10283967,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10245397,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290193.3,
+        1519.3,
+        -2850
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10283969,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10243926,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        286203.6,
+        9488.1,
+        -3150
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283971,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10243896,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283203.6,
+        9576.8,
+        -3200
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283973,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10243834,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        280207,
+        9473.4,
+        -3400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283974,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10243462,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        277607,
+        9369.9,
+        -3400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283978,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240417,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290251.6,
+        14358,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283979,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240362,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290383.3,
+        16958,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283982,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240245,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301592.9,
+        17840,
+        -3100
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10283986,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240227,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308777.4,
+        17840,
+        -3600
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283987,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240287,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308335.8,
+        14658,
+        -3200
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10283988,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10240305,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300163.9,
+        14358,
+        -3200
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285115,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10239276,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290064.3,
+        19926.9,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285116,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10238596,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290064.3,
+        22769.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285118,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10237297,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        25346.7,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285119,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10237257,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        28230.2,
+        -3150
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285120,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10235811,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        31166.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285122,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10248988,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        33727.2,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285123,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10249407,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        36688.8,
+        -3150
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285124,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10249562,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        39566.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285125,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10249648,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289829.7,
+        42224.9,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285126,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10250679,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290201.2,
+        45152.7,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285127,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234730,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290201.2,
+        48310.6,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285129,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234637,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290435.8,
+        51318.1,
+        -3100
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285130,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10233977,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290005.7,
+        54149.7,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285131,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234289,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290201.2,
+        56369.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285136,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10214699,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290201.2,
+        58989.4,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285137,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10215321,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290364.2,
+        61819.3,
+        -3100
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285139,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10216089,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        290211.2,
+        64763.6,
+        -3041.7
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285141,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10157814,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283460.9,
+        63976.9,
+        -3550
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285142,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10157791,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283741.7,
+        61443.6,
+        -3150
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285143,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10214065,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283933.9,
+        58989.4,
+        -3191.4
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285144,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10157879,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283741.7,
+        56369.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285145,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10158456,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283933.9,
+        54149.7,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10285146,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10154251,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283741.7,
+        51318.1,
+        -3138.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285148,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10158555,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283751.7,
+        48310.6,
+        -3208.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285205,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10154620,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283922.7,
+        45152.7,
+        -3208.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285206,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10249629,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283612.3,
+        42224.9,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285207,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10249543,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283602.3,
+        39566.3,
+        -3207.9
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10285209,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10249395,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283730.5,
+        36688.8,
+        -3150
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10285211,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10248969,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283730.5,
+        33727.2,
+        -3207.9
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10285212,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10158818,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283730.5,
+        31166.3,
+        -3207.9
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10285213,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10158899,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283730.5,
+        28230.2,
+        -3150
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10285214,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10238372,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283834,
+        25346.7,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285215,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10238627,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        283834,
+        22769.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10285216,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10239305,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        284157.8,
+        19926.9,
+        -3100
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290266,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9564868,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        326913.2,
+        -2258.4,
+        -3119.4
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290267,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9565409,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        328996.1,
+        -2891,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290270,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9565190,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        328996.1,
+        83.2,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290273,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9565604,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333019.2,
+        -654.8,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290274,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9565277,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        332867,
+        -3677.5,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290277,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8415628,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        327348.9,
+        2548,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290279,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10398058,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        327906,
+        5811,
+        -3700
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290282,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10398774,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333363,
+        2530.1,
+        -3018.6
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290288,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8416983,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333469.9,
+        5811,
+        -3400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290297,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8418296,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333363,
+        8906,
+        -3400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290320,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8418666,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333469.9,
+        11491,
+        -3409.4
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290339,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9566773,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        331208.8,
+        14636.3,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290341,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8911608,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333469.9,
+        14636.3,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290342,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8904548,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        330868.3,
+        17635,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10290348,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9975972,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        327427.4,
+        18097.1,
+        -2430
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290349,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10207581,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        328998,
+        20766,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290351,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10206686,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        331995.1,
+        20766,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290365,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8425127,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        329615.3,
+        30187,
+        -2400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290366,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8426914,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        328579.5,
+        30965.9,
+        -2400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290367,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8426639,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        331616,
+        31237.9,
+        -2400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290373,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9972536,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        321200.4,
+        34419.7,
+        -2087.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290413,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10217670,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        296883.4,
+        64768.1,
+        -3670
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10290417,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10216253,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300441.6,
+        64768.1,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290422,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10215766,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299857.7,
+        61837,
+        -3300
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290423,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10214650,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299857.7,
+        58917,
+        -3300
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290425,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10233829,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299857.7,
+        56368,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290426,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10233965,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299857.7,
+        54188,
+        -3300
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290428,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234867,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299857.7,
+        51249.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290430,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234969,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299857.7,
+        48399,
+        -3300
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290432,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252002,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299398.7,
+        45660,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290447,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252830,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299245.7,
+        42931,
+        -3308.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290452,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251423,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299398.7,
+        40131,
+        -3308.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290454,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252187,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299398.7,
+        38239,
+        -3290
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290455,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251521,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299235.7,
+        36354.2,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290456,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251117,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299388.7,
+        33697.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290457,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10235747,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299388.7,
+        31140.6,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290458,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10237395,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299388.7,
+        28211.1,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290459,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236885,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299510.3,
+        25390.2,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290460,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236969,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299388.7,
+        22755.4,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290463,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10239584,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        299510.3,
+        19907,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290636,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10239566,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308633.3,
+        19907,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290638,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236951,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308439.5,
+        22755.4,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290639,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236867,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308633.3,
+        25390.2,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290640,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10237377,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308540.3,
+        28255.5,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290641,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10235710,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308461.9,
+        31187,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290642,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251099,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308391.6,
+        33697.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290649,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9536023,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        321123.9,
+        39665.8,
+        -2100
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290672,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8467830,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333227.2,
+        57071.4,
+        -1750
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290678,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9969669,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333635.7,
+        54398.3,
+        -1550
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290681,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10203007,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        332314.2,
+        54474.4,
+        -1750
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290686,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9969758,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        333349.5,
+        51997.9,
+        -1550
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290689,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10203916,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        330459.8,
+        52331.9,
+        -1750
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290690,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10204345,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        328685.9,
+        52239.7,
+        -1750
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10290691,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9534138,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        326503,
+        51715.2,
+        -2850
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10290717,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10377284,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        321866.2,
+        58867.9,
+        -2400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290722,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10216923,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        314876.2,
+        64304.8,
+        -3266.9
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290731,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10215590,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312001.7,
+        61837,
+        -3250
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290732,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10212903,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312452.1,
+        58917,
+        -3250
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290733,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10233791,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312661.2,
+        56378.4,
+        -3250
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290734,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10233917,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312809.1,
+        54148.8,
+        -3250
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290735,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234830,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        313060.4,
+        51278.1,
+        -3250
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290736,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10234922,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312661.2,
+        48443.3,
+        -3250
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290737,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10235242,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312439.5,
+        45672.6,
+        -3350
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10290738,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252853,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312276.9,
+        42969.4,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290740,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251763,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        312276.9,
+        40199,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290741,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252156,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308461.9,
+        38312.2,
+        -3550
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290742,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251508,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        308461.9,
+        36375.6,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN40,0"
+    },
+    {
+      "id": 10290761,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10207133,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        328998,
+        24445.9,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290762,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10206851,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        331995.1,
+        24445.9,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10290763,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10206628,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        329501,
+        21843.6,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN50,0"
+    },
+    {
+      "id": 10292268,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8434415,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        334930.3,
+        59661.5,
+        -2237.5
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10292269,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9967175,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        338780.6,
+        63835,
+        -2450
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10292274,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9967022,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        337693.9,
+        64812.3,
+        -2450
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN32,0"
+    },
+    {
+      "id": 10292277,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9968290,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        336944.8,
+        62418.3,
+        -3780
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10294948,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9908330,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        296376,
+        26412,
+        -2900
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10294949,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9518616,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        323401.5,
+        45017.8,
+        -1792.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10294960,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9533981,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        324995.5,
+        59727.1,
+        -1600
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN100,0"
+    },
+    {
+      "id": 10294961,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8934937,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        324872,
+        52171.7,
+        -1750
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN100,0"
+    },
+    {
+      "id": 10294964,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9967836,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        335889.7,
+        65218.5,
+        -3780
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10295335,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8426773,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        331469.3,
+        29202.9,
+        -2399.9
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10295337,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8427108,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        329024.1,
+        29611.8,
+        -2400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10295345,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9564949,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        325302.1,
+        143.4,
+        -3200
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10295348,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9564612,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        317180.6,
+        -1202.2,
+        -3400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10295350,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9564601,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        314001.9,
+        -1096.6,
+        -3400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10295351,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8412189,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        320792.8,
+        -1457.8,
+        -3400
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10295363,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8888590,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        310733.6,
+        7258,
+        -3650
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10295366,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8888275,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        310657.1,
+        4670.5,
+        -3650
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10295367,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8413889,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        310719,
+        1625.6,
+        -3390.6
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10295372,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8412691,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        310719,
+        -145.4,
+        -3400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN20,0"
+    },
+    {
+      "id": 10295378,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10248207,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        310733.6,
+        9421,
+        -3657.3
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10295387,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10248586,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        309926,
+        12544.4,
+        -3632.8
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10310851,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9962247,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        336020.9,
+        62608.3,
+        -2850
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310854,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8056605,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        332935.6,
+        57021.6,
+        -2000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310857,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9960783,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        332952.5,
+        52516.7,
+        -1750
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310917,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9903401,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        289410.7,
+        11957.6,
+        -2900
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310920,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9532757,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        304321.7,
+        16047.7,
+        -2950
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310922,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8887558,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        311453,
+        8288.9,
+        -2400
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310934,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9526300,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        314483.9,
+        18803,
+        -2350
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10310936,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9525433,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        319464.7,
+        17379,
+        -2000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10311209,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8387635,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        306620,
+        62593.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10311240,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9971619,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        326261.3,
+        24713.2,
+        -2300
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10311244,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9526405,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        310511.9,
+        22221,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10312058,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8999822,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        296416,
+        57424.5,
+        -3350
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10312059,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9903912,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        304325.3,
+        57198,
+        -3000
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10312080,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9903199,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        287563.6,
+        59839.3,
+        -3200
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10312227,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 8921014,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        287591.8,
+        37618.9,
+        -2900
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10312235,
+      "kind": "tag",
+      "type": "Диаметр DN_Без полки",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 9908435,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        296387.6,
+        37079.8,
+        -3100
+      ],
+      "hasLeader": false,
+      "orientation": "Horizontal",
+      "text": " DN150,0"
+    },
+    {
+      "id": 10314887,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10239602,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300876.6,
+        20165.3,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314888,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236995,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301254.3,
+        23593,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314889,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236911,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301142.4,
+        25623.1,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314890,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10237419,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301138.7,
+        28444.6,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314891,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10236544,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301185.1,
+        31518,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314892,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251141,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301155.9,
+        33997.9,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314893,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251541,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300988.6,
+        36799.5,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314894,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252204,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301256.7,
+        38700.5,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314895,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10251622,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        301145.3,
+        40644.4,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314896,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252839,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300874.4,
+        43212,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    },
+    {
+      "id": 10314897,
+      "kind": "tag",
+      "type": "Диаметр DN_С полкой",
+      "family": "Марка труб с поворотом",
+      "viewId": 10255998,
+      "view": "OU_АПТ Этаж -1",
+      "taggedElements": [
+        {
+          "elementId": 10252019,
+          "linkInstanceId": null,
+          "linkName": null,
+          "category": "Трубы"
+        }
+      ],
+      "headMm": [
+        300922.3,
+        46060.7,
+        -3757
+      ],
+      "hasLeader": true,
+      "orientation": "Horizontal",
+      "text": " DN25,0"
+    }
+  ],
+  "skipped": []
+}

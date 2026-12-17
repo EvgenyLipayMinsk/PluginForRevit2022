@@ -94,7 +94,7 @@ namespace PluginForRevit2022.Core
                         ["id"] = RevitIds.IdOf(device.Id),
                         ["family"] = device.Symbol.FamilyName,
                         ["chosen"] = line,
-                        ["candidates"] = near.Select(p => $"{p.Key} ({Math.Round(p.Value * 304.8)} мм)").ToList(),
+                        ["candidates"] = near.Select(p => $"{p.Key} ({Math.Round(p.Value * 304.8, System.MidpointRounding.ToEven)} мм)").ToList(),
                     });
                 }
             }
@@ -118,7 +118,7 @@ namespace PluginForRevit2022.Core
                     ["controllerBuilding"] = controller == null ? null : Read(controller, DeviceMarkingOperations.ParamBuilding),
                     ["cables"] = cablesPerLine[line],
                     ["devices"] = members.Count,
-                    ["maxDistanceMm"] = members.Count == 0 ? 0 : Math.Round(members.Max(d => distances[RevitIds.IdOf(d.Id)]) * 304.8),
+                    ["maxDistanceMm"] = members.Count == 0 ? 0 : Math.Round(members.Max(d => distances[RevitIds.IdOf(d.Id)]) * 304.8, System.MidpointRounding.ToEven),
                     ["byFamily"] = members.GroupBy(d => d.Symbol.FamilyName).ToDictionary(g => g.Key, g => g.Count()),
                     ["currentMarking"] = current,
                     ["deviceIds"] = members.Select(d => RevitIds.IdOf(d.Id)).ToList(),

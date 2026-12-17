@@ -236,7 +236,7 @@ namespace ARBM.CableJournalExporter.Services
                 if (ex is OperationCanceledException)
                 {
                     // cooperative cancel — log and rethrow so caller can handle
-                    try { ExecutionLogger.Log("CollectApsControllers", "cancelled", details: "operation cancelled by monitor"); } catch { }
+                    try { ExecutionLogger.Log("CollectApsControllers", "cancelled", details: "operation cancelled by monitor"); } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("ApsDataCollector.handled", repositoryRuleException.Message); }
                     throw;
                 }
 

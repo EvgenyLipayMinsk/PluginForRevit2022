@@ -9,36 +9,72 @@ using PluginForRevit2022.Core;
 
 namespace PluginForRevit2022
 {
-    /// <summary>Журналирование ручных команд и контекст переключения видов.</summary>
-    public abstract class GuardedCommand<TCommand> : IExternalCommand where TCommand : IExternalCommand, new()
+    /// <summary>Единый журнал запуска и результата команд ленты.</summary>
+    public abstract class RibbonCommand : IExternalCommand
     {
+        protected virtual string CommandName => GetType().Name;
+
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            string name = typeof(TCommand).Name;
+            string name = CommandName;
             string document = commandData.Application.ActiveUIDocument?.Document?.Title ?? "нет документа";
             var timer = System.Diagnostics.Stopwatch.StartNew();
             PluginLog.Info("command.start", $"{name} | {document}");
             try
             {
-
-                Result result;
-                ViewSession.Ui = commandData.Application.ActiveUIDocument; // команды на нескольких видах открывают их по очереди
-                try
+                Result result = ExecuteCommand(commandData, ref message, elements);
+                switch (result)
                 {
-                    using (MarkingSettings.ModelScope(commandData.Application.ActiveUIDocument?.Document))
-                        result = new TCommand().Execute(commandData, ref message, elements);
+                    case Result.Succeeded:
+                        PluginLog.Info("command.end", $"{name} | Succeeded | {timer.ElapsedMilliseconds} мс" +
+                            (string.IsNullOrEmpty(message) ? "" : " | " + message));
+                        break;
+                    case Result.Cancelled:
+                        PluginLog.Info("command.cancel", $"{name} | {timer.ElapsedMilliseconds} мс");
+                        break;
+                    default:
+                        PluginLog.Warn("command.failed", $"{name} | {message}");
+                        break;
                 }
-                finally
-                {
-                    ViewSession.Ui = null;
-                }
-                PluginLog.Info("command.end", $"{name} | {result} | {timer.ElapsedMilliseconds} мс" + (string.IsNullOrEmpty(message) ? "" : " | " + message));
                 return result;
+            }
+            catch (Exception ex) when (ex is Autodesk.Revit.Exceptions.OperationCanceledException || ex is OperationCanceledException)
+            {
+                PluginLog.Info("command.cancel", $"{name} | {timer.ElapsedMilliseconds} мс");
+                return Result.Cancelled;
+            }
+            catch (RevitTransactionException ex)
+            {
+                PluginLog.Warn("command.notcommitted", $"{name} | {timer.ElapsedMilliseconds} мс | {ex.Message}");
+                return Result.Cancelled;
             }
             catch (Exception ex)
             {
                 PluginLog.Error("command.crash", ex, $"{name} | {timer.ElapsedMilliseconds} мс");
                 throw;
+            }
+        }
+
+        protected abstract Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements);
+    }
+
+    /// <summary>Дополняет журналирование контекстом проекта и переключения видов.</summary>
+    public abstract class GuardedCommand<TCommand> : RibbonCommand where TCommand : IExternalCommand, new()
+    {
+        protected override string CommandName => typeof(TCommand).Name;
+
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
+        {
+            UIDocument ui = commandData.Application.ActiveUIDocument;
+            ViewSession.Ui = ui; // команды на нескольких видах открывают их по очереди
+            try
+            {
+                using (MarkingSettings.ModelScope(ui?.Document))
+                    return new TCommand().Execute(commandData, ref message, elements);
+            }
+            finally
+            {
+                ViewSession.Ui = null;
             }
         }
     }

@@ -21,10 +21,6 @@ namespace PluginForRevit2022.Core
         public bool ByConnection { get; set; }
         public string MarkingType => ByConnection ? "По подключению" : "По адресам";
         public string Occupied => $"{AddressCount} из {DeviceMarkingOperations.LineCapacity}";
-        /// <summary>Номера прибора и линии числом — для сортировки (1, 3, 10, а не 1, 10, 3).</summary>
-        public int ControllerOrder => NumberOrder(Controller);
-        public int LineOrder => NumberOrder(Line);
-        internal static int NumberOrder(string value) => int.TryParse((value ?? "").Trim(), out int n) ? n : int.MaxValue;
         /// <summary>Диапазон номеров «1–24».</summary>
         public string Numbers { get; set; }
         /// <summary>Пропуски и повторы номеров, «нет», если номера идут подряд.</summary>
@@ -114,8 +110,8 @@ namespace PluginForRevit2022.Core
                     Floors = floors.Count == 0 ? "—" : string.Join(", ", floors),
                     HasIssues = problems.Count > 0,
                 };
-            }).OrderBy(l => l.System).ThenBy(l => l.Building)
-              .ThenBy(l => l.ControllerOrder).ThenBy(l => l.Controller).ThenBy(l => l.LineOrder).ThenBy(l => l.Line).ToList();
+            }).OrderBy(l => l.System, NaturalOrder.Instance).ThenBy(l => l.Building, NaturalOrder.Instance)
+              .ThenBy(l => l.Controller, NaturalOrder.Instance).ThenBy(l => l.Line, NaturalOrder.Instance).ToList();
         }
 
         public static Dictionary<string, object> ListLinesResult(Document doc) => new Dictionary<string, object>

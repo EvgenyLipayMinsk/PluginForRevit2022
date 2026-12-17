@@ -2,9 +2,7 @@
 
 ## Связь с аудитом
 
-Основная работа — `docs/prompts/codex-04-transaction-status.md` (общая обёртка `Core/RevitTransactions.cs`, проверка `Start`/`Commit`, честные отчёты). Это дополнение:
-- если `Core/RevitTransactions.cs` ещё нет — выполни codex-04 и это дополнение одной задачей;
-- если уже есть — доработай существующий файл, не ломая его API и места вызова.
+`codex-04` аудита выполнен (коммит f313242): `Core/RevitTransactions.cs` — статический класс с `Start(...)`, `CommitOrThrow(...)`, `AssimilateOrThrow(...)`, `Finish(transaction, dryRun, failures)`; ошибки — обычный `InvalidOperationException` («Revit не начал транзакцию / не применил изменения: статус X»). Это дополнение дорабатывает существующий файл, **не ломая его API и места вызова**.
 
 ## Образец
 
@@ -12,7 +10,8 @@
 
 ## Требуемое поведение
 
-1. В `Core/RevitTransactions.cs` — `IDisposable`-обёртка (например `ModelTransaction`): `using (var t = ModelTransaction.Start(doc, "Имя")) { …; t.Commit(); }`. Не дошли до `Commit` (исключение, return, отмена) — откат в `Dispose`.
+0. Отдельный тип ошибки: `RevitTransactionException : InvalidOperationException` со свойством `Status` (наследование сохраняет все существующие `catch (InvalidOperationException)`). `RequireStarted`/`RequireCommitted` бросают его, тексты не меняются. Нужен ideas-05 (команда отличает «Revit не применил» от сбоя).
+1. В `Core/RevitTransactions.cs` — `IDisposable`-обёртка поверх существующих `Start`/`CommitOrThrow` (например `ModelTransaction`): `using (var t = ModelTransaction.Start(doc, "Имя")) { …; t.Commit(); }`. Не дошли до `Commit` (исключение, return, отмена) — откат в `Dispose`.
 2. Лог: `PluginLog.Info("transaction.commit", имя)`; откат по исключению — `PluginLog.Info("transaction.rollback", имя)`; неудачный Start/Commit — исключение с текстом «Revit не применил изменения: статус X», запись в лог делает тот, кто ловит (не дублировать).
 3. Переведи на эту обёртку места, где сейчас ручной `try { Start … Commit } catch { RollBack }`, если перевод не меняет поведение. Логику маркировки «всё или ничего» (`DeviceMarkingOperations.cs` ~387–419) — только без изменения поведения.
 4. Помощники `Finish(…, dryRun, failures)` из codex-04 остаются: dryRun → откат, failures → откат + исключение.
@@ -23,7 +22,8 @@
 
 ## Приёмка
 
-- Как в codex-04, плюс: исключение внутри `using` до `Commit` оставляет модель без изменений и без «висящей» транзакции (следующая команда стартует нормально); в логе `transaction.rollback`.
+- Существующие вызовы `RevitTransactions.*` компилируются без изменений; `rg -n "\.Commit\(\);"` по-прежнему находит только `RouteLengthCalculator.cs`.
+- Исключение внутри `using` до `Commit` оставляет модель без изменений и без «висящей» транзакции (следующая команда стартует нормально); в логе `transaction.rollback`.
 
 ## Подготовка
 

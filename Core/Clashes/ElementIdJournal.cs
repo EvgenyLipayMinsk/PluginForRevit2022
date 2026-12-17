@@ -130,7 +130,7 @@ namespace PluginForRevit2022.Core.Clashes
                     if (central != null) path = ModelPathUtils.ConvertModelPathToUserVisiblePath(central);
                 }
             }
-            catch (Exception) { /* облачная модель — берём локальный путь */ }
+            catch (Exception repositoryRuleException) { /* облачная модель — берём локальный путь */  PluginForRevit2022.Core.PluginLog.Warn("ElementIdJournal.handled", repositoryRuleException.Message); }
             return ClashRevit.Normalize(string.IsNullOrEmpty(path) ? doc.Title : path);
         }
 
@@ -173,7 +173,7 @@ namespace PluginForRevit2022.Core.Clashes
                             if (other.Owner is MEPCurve && other.Owner.Id != e.Id) fit.Trays.Add(RevitIds.IdOf(other.Owner.Id));
                     }
             }
-            catch (Exception) { /* без связей — сопоставим по месту */ }
+            catch (Exception repositoryRuleException) { /* без связей — сопоставим по месту */  PluginForRevit2022.Core.PluginLog.Warn("ElementIdJournal.handled", repositoryRuleException.Message); }
             return fit;
         }
 

@@ -16,12 +16,12 @@ namespace PluginForRevit2022
 {
     /// <summary>Собирает журналы плагина и сведения о компьютере в ZIP для передачи разработчику.</summary>
     [Transaction(TransactionMode.Manual)]
-    public class CmdSaveLog : IExternalCommand
+    public class CmdSaveLog : RibbonCommand
     {
-        public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
+        protected override Result ExecuteCommand(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             UIApplication uiApp = commandData.Application;
-            PluginLog.Info("command.start", "Сохранить лог");
+
             var dialog = new SaveFileDialog
             {
                 Title = "Сохранить лог AerBIM Manager",

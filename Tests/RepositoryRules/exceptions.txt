@@ -1,0 +1,5 @@
+# правило | относительный путь | причина
+R1 | Core/Clashes/ClashExcel.cs | ClashSide.Id — nullable long из отчёта, а не идентификатор Revit.
+R1 | Core/Clashes/ClashRevit.cs | ClashSide.Id — nullable long из отчёта, а не идентификатор Revit.
+R7 | Core/PluginLog.cs | Последний уровень журналирования и его очистка: повторное журналирование ошибки рекурсивно.
+R7 | Mcp/McpLog.cs | Последний уровень лога MCP: изоляция ошибок записи, чтобы мост не падал.

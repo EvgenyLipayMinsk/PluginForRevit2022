@@ -26,6 +26,7 @@ namespace ARBM.CableJournalExporter.Services
         private readonly double _correctionFactor;
         private CableInstallationLengths _lastInstallation;
         private double _lastRawLengthM;
+        private CableLengthRule _lastLengthRule;
         private List<RouteTraceSegment> _lastTrace;
         // private Dictionary<long, Graph> _graphsByLevel;
         // Кэш уровней (ElementId → Level)
@@ -148,6 +149,7 @@ namespace ARBM.CableJournalExporter.Services
                 CableCategory = "1х2х0,80",
                 Purpose = "СОТС (АДЛС)",
                 Length = "1",
+                LengthRule = CableLengthRule.Manual,
                 ColumnMap = new ExcelColumnMap()
             };
         }
@@ -165,6 +167,7 @@ namespace ARBM.CableJournalExporter.Services
                 CableCategory = "1х2х0,80",
                 Purpose = "СОТС (АДЛС)",
                 Length = "1",
+                LengthRule = CableLengthRule.Manual,
                 ColumnMap = new ExcelColumnMap()
             };
         }
@@ -183,6 +186,7 @@ namespace ARBM.CableJournalExporter.Services
                 CableCategory = "1х2х0,80",
                 Purpose = "СОТС (АДЛС)",
                 Length = "1",
+                LengthRule = CableLengthRule.Manual,
                 ColumnMap = new ExcelColumnMap()
             };
         }
@@ -202,10 +206,12 @@ namespace ARBM.CableJournalExporter.Services
                 CableType = "КСПВПнг(А)-HF",
                 CableCategory = cableCategory,
                 Purpose = "Шлейф СОТС",
-                Length = Math.Ceiling(ComputeLengthSmart(ctrl.Controller, device, null, out isFallbackForLength) * correctionFactor).ToString("F2"),
+                Length = Rounding.CableLengthM(ComputeLengthSmart(ctrl.Controller, device, null, out isFallbackForLength) * correctionFactor).ToString("F2"),
                 IsFallbackForLength = isFallbackForLength,
                 InstallationLengths = _lastInstallation,
                 RawLengthMeters = _lastRawLengthM,
+                LengthRule = _lastLengthRule,
+                CorrectionFactor = correctionFactor,
                 RouteTrace = _lastTrace,
                 ColumnMap = new ExcelColumnMap()
             };
@@ -225,10 +231,12 @@ namespace ARBM.CableJournalExporter.Services
                 CableType = "КСПВПнг(А)-HF",
                 CableCategory = cableCategory,
                 Purpose = "Шлейф СОТС",
-                Length = Math.Ceiling(ComputeLengthSmart(d1, d2, null, out isFallbackForLength) * correctionFactor).ToString("F2"),
+                Length = Rounding.CableLengthM(ComputeLengthSmart(d1, d2, null, out isFallbackForLength) * correctionFactor).ToString("F2"),
                 IsFallbackForLength = isFallbackForLength,
                 InstallationLengths = _lastInstallation,
                 RawLengthMeters = _lastRawLengthM,
+                LengthRule = _lastLengthRule,
+                CorrectionFactor = correctionFactor,
                 RouteTrace = _lastTrace,
                 ColumnMap = new ExcelColumnMap()
             };
@@ -249,11 +257,13 @@ namespace ARBM.CableJournalExporter.Services
                 CableType = "КСПВПнг(А)-HF",
                 CableCategory = cableCategory,
                 Purpose = "Шлейф СОТС",
-                Length = Math.Ceiling(ComputeLengthSmart(startElement, device, exp.ExpanderId.ToString(), out isFallbackForLength)
+                Length = Rounding.CableLengthM(ComputeLengthSmart(startElement, device, exp.ExpanderId.ToString(), out isFallbackForLength)
                 * correctionFactor).ToString("F2"),
                 IsFallbackForLength = isFallbackForLength,
                 InstallationLengths = _lastInstallation,
                 RawLengthMeters = _lastRawLengthM,
+                LengthRule = _lastLengthRule,
+                CorrectionFactor = correctionFactor,
                 RouteTrace = _lastTrace,
                 ColumnMap = new ExcelColumnMap()
             };
@@ -306,12 +316,14 @@ namespace ARBM.CableJournalExporter.Services
             isFallbackForLength = false;
             _lastInstallation = null;
             _lastRawLengthM = 0;
+            _lastLengthRule = CableLengthRule.Route;
             _lastTrace = null;
             double feet;
 
             // DIRECT — по прямой
             if (_mode == LengthMode.Direct)
             {
+                _lastLengthRule = CableLengthRule.Direct;
                 feet = ComputeLength(start, end);
                 return _lastRawLengthM = feet * 0.3048;
             }
@@ -329,6 +341,7 @@ namespace ARBM.CableJournalExporter.Services
                 if (double.IsInfinity(feet))
                 {
                     isFallbackForLength = true;
+                    _lastLengthRule = CableLengthRule.Direct;
 
                     double directFeet = ComputeLength(start, end);
                     return _lastRawLengthM = directFeet * 0.3048;
@@ -338,6 +351,7 @@ namespace ARBM.CableJournalExporter.Services
                 _lastTrace = _routeCalc.LastRouteTrace;
 
                 // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
+                if (_routeCalc.LastRouteBridged) _lastLengthRule = CableLengthRule.Bridge;
                 if (_routeCalc.LastRouteBridged || _routeCalc.LastRouteFarFromTrace) isFallbackForLength = true;
                 // Возвращаем длину в метрах
                 return _lastRawLengthM = feet * 0.3048;

@@ -204,7 +204,7 @@ namespace PluginForRevit2022.UI
             _current.Closing += (s, e) => _current.SaveComment();
             _current.Closed += (s, e) =>
             {
-                try { _current._app.ViewActivated -= OnViewActivated; } catch (Exception) { }
+                try { _current._app.ViewActivated -= OnViewActivated; } catch (Exception repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Warn("ClashNavigatorWindow.handled", repositoryRuleException.Message); }
                 _current._revit.Close();
                 _current = null;
             };

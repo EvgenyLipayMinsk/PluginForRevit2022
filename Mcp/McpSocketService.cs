@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.WebSockets;
@@ -14,7 +15,9 @@ namespace PluginForRevit2022.Mcp
     /// Схема взята из REVIT_MCP_study (MIT): HttpListener + одно эксклюзивное подключение.
     ///  - Рукопожатие с заголовком Origin отклоняется (403): так страница в браузере
     ///    не сможет управлять Revit. MCP-сервер на Node заголовок Origin не отправляет.
-    ///  - Пока одно подключение активно, новые получают 409.
+    ///  - Одновременно работают до MaxClients подключений (несколько копий MCP-сервера: Claude Desktop,
+    ///    сессии Claude Code, Codex). Команды всех клиентов идут в одну очередь Revit, ответ — своему клиенту.
+    ///    Сверх лимита новые получают 409.
     /// Все методы безопасно вызывать из UI-потока Revit; диалоги здесь не показываются.
     /// </summary>
     internal sealed class McpSocketService
@@ -24,12 +27,18 @@ namespace PluginForRevit2022.Mcp
 
         private HttpListener _listener;
         private CancellationTokenSource _cts;
-        private WebSocket _activeSocket;
+        private const int MaxClients = 8;
+        private readonly Dictionary<long, ClientInfo> _clients = new Dictionary<long, ClientInfo>();
         private long _generation;
         private string TokenPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "AerBIM", "mcp", $"token-{Port}");
-        private string _activeRemote;
-        private DateTime? _connectedAt;
+
+        private sealed class ClientInfo
+        {
+            public WebSocket Socket;
+            public string Remote;
+            public DateTime ConnectedAt;
+        }
 
         public McpSocketService(int port)
         {
@@ -50,8 +59,19 @@ namespace PluginForRevit2022.Mcp
         {
             lock (_sync)
             {
-                bool connected = _activeSocket != null && _activeSocket.State == WebSocketState.Open;
-                return (connected, connected ? _activeRemote : null, connected ? _connectedAt : null);
+                int count = 0;
+                DateTime? first = null;
+                var remotes = new List<string>();
+                foreach (ClientInfo client in _clients.Values)
+                {
+                    if (client.Socket.State != WebSocketState.Open) continue;
+                    count++;
+                    remotes.Add(client.Remote);
+                    if (first == null || client.ConnectedAt < first) first = client.ConnectedAt;
+                }
+                if (count == 0) return (false, null, null);
+                string text = count == 1 ? remotes[0] : $"{count} клиентов ({string.Join(", ", remotes)})";
+                return (true, text, first);
             }
         }
 
@@ -113,14 +133,14 @@ namespace PluginForRevit2022.Mcp
             }
 
             IsRunning = false;
-            try { _cts?.Cancel(); } catch { /* ignore */ }
+            try { _cts?.Cancel(); } catch (Exception repositoryRuleException) { /* ignore */  PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message); }
 
             DropActiveConnection();
             try { File.Delete(TokenPath); }
             catch (Exception ex) { McpLog.Error("Не удалось удалить файл токена MCP", ex); }
 
-            try { _listener?.Stop(); } catch { /* ignore */ }
-            try { _listener?.Close(); } catch { /* ignore */ }
+            try { _listener?.Stop(); } catch (Exception repositoryRuleException) { /* ignore */  PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message); }
+            try { _listener?.Close(); } catch (Exception repositoryRuleException) { /* ignore */  PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message); }
             _listener = null;
 
             McpLog.Info("Сервер остановлен");
@@ -141,14 +161,14 @@ namespace PluginForRevit2022.Mcp
         public bool IsCurrent(long generation)
         {
             lock (_sync)
-                return _generation == generation && _activeSocket?.State == WebSocketState.Open;
+                return _clients.TryGetValue(generation, out ClientInfo client) && client.Socket.State == WebSocketState.Open;
         }
 
         public async Task SendAsync(long generation, McpResponse response)
         {
             WebSocket socket;
             lock (_sync)
-                socket = _generation == generation ? _activeSocket : null;
+                socket = _clients.TryGetValue(generation, out ClientInfo client) ? client.Socket : null;
             if (socket == null || socket.State != WebSocketState.Open)
             {
                 McpLog.Info($"Ответ {response.RequestId} не отправлен: нет подключения");
@@ -237,16 +257,25 @@ namespace PluginForRevit2022.Mcp
 
             lock (_sync)
             {
-                if (_activeSocket != null && _activeSocket.State == WebSocketState.Open)
+                // Сокеты, закрытые без уведомления, не занимают место.
+                var dead = new List<long>();
+                foreach (var pair in _clients)
+                    if (pair.Value.Socket.State != WebSocketState.Open) dead.Add(pair.Key);
+                foreach (long id in dead) _clients.Remove(id);
+
+                if (_clients.Count >= MaxClients)
                 {
+                    McpLog.Info($"Отклонено подключение: уже {_clients.Count} клиентов (409)");
                     Reject(context, 409);
                     return;
                 }
             }
 
-            HttpListenerWebSocketContext wsContext = await context.AcceptWebSocketAsync(null).ConfigureAwait(false);
+            // keep-alive: оборванное без FIN подключение (сон, сеть) обнаруживается и освобождается.
+            HttpListenerWebSocketContext wsContext = await context.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(20)).ConfigureAwait(false);
             string remote = context.Request.RemoteEndPoint?.ToString();
             long generation;
+            int clientCount;
             lock (_sync)
             {
                 if (token.IsCancellationRequested)
@@ -255,11 +284,10 @@ namespace PluginForRevit2022.Mcp
                     return;
                 }
                 generation = ++_generation;
-                _activeSocket = wsContext.WebSocket;
-                _activeRemote = remote;
-                _connectedAt = DateTime.Now;
+                _clients[generation] = new ClientInfo { Socket = wsContext.WebSocket, Remote = remote, ConnectedAt = DateTime.Now };
+                clientCount = _clients.Count;
             }
-            McpLog.Info($"MCP-сервер подключён: {remote}");
+            McpLog.Info($"MCP-сервер подключён: {remote} (клиентов: {clientCount})");
             ConnectionChanged?.Invoke();
 
             _ = Task.Run(() => ReceiveLoopAsync(wsContext.WebSocket, generation, token));
@@ -318,9 +346,10 @@ namespace PluginForRevit2022.Mcp
                     }
                 }
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException repositoryRuleException)
             {
                 // остановка сервера
+                PluginForRevit2022.Core.PluginLog.Info("McpSocketService.handled", repositoryRuleException.Message);
             }
             catch (Exception ex)
             {
@@ -334,19 +363,12 @@ namespace PluginForRevit2022.Mcp
                 bool wasActive;
                 lock (_sync)
                 {
-                    wasActive = ReferenceEquals(_activeSocket, socket);
-                    if (wasActive)
-                    {
-                        ++_generation;
-                        _activeSocket = null;
-                        _activeRemote = null;
-                        _connectedAt = null;
-                    }
+                    wasActive = _clients.Remove(generation);
                 }
-                try { socket.Dispose(); } catch { /* ignore */ }
+                try { socket.Dispose(); } catch (Exception repositoryRuleException) { /* ignore */  PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message); }
                 if (wasActive)
                 {
-                    McpLog.Info("MCP-сервер отключён");
+                    McpLog.Info($"MCP-сервер отключён (генерация {generation})");
                     ConnectionChanged?.Invoke();
                 }
             }
@@ -354,19 +376,16 @@ namespace PluginForRevit2022.Mcp
 
         private void DropActiveConnection()
         {
-            WebSocket socket;
+            List<WebSocket> sockets = new List<WebSocket>();
             lock (_sync)
             {
-                socket = _activeSocket;
-                ++_generation;
-                _activeSocket = null;
-                _activeRemote = null;
-                _connectedAt = null;
+                foreach (ClientInfo client in _clients.Values) sockets.Add(client.Socket);
+                _clients.Clear();
             }
-            if (socket != null)
+            foreach (WebSocket socket in sockets)
             {
-                try { socket.Abort(); } catch { /* ignore */ }
-                try { socket.Dispose(); } catch { /* ignore */ }
+                try { socket.Abort(); } catch (Exception repositoryRuleException) { /* ignore */  PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message); }
+                try { socket.Dispose(); } catch (Exception repositoryRuleException) { /* ignore */  PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message); }
             }
         }
 
@@ -377,9 +396,10 @@ namespace PluginForRevit2022.Mcp
                 context.Response.StatusCode = statusCode;
                 context.Response.Close();
             }
-            catch
+            catch (Exception repositoryRuleException)
             {
                 // ignore
+                PluginForRevit2022.Core.PluginLog.Warn("McpSocketService.handled", repositoryRuleException.Message);
             }
         }
     }

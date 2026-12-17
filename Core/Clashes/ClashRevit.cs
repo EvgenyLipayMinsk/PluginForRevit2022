@@ -360,7 +360,7 @@ namespace PluginForRevit2022.Core.Clashes
                     if (central != null) names.Add(Normalize(ModelPathUtils.ConvertModelPathToUserVisiblePath(central)));
                 }
             }
-            catch (Exception) { /* облачная модель или хранилище недоступно — хватит заголовка */ }
+            catch (Exception repositoryRuleException) { /* облачная модель или хранилище недоступно — хватит заголовка */  PluginForRevit2022.Core.PluginLog.Warn("ClashRevit.handled", repositoryRuleException.Message); }
             return names.Where(n => n.Length > 0).Distinct().ToList();
         }
 
@@ -554,8 +554,8 @@ namespace PluginForRevit2022.Core.Clashes
             if (ids.Count > 0)
             {
                 try { ui.ShowElements(ids); }
-                catch (Autodesk.Revit.Exceptions.ArgumentException) { /* штатный показ недоступен — используем габарит */ }
-                catch (Autodesk.Revit.Exceptions.InvalidOperationException) { /* штатный показ недоступен — используем габарит */ }
+                catch (Autodesk.Revit.Exceptions.ArgumentException repositoryRuleException) { /* штатный показ недоступен — используем габарит */  PluginForRevit2022.Core.PluginLog.Warn("ClashRevit.handled", repositoryRuleException.Message); }
+                catch (Autodesk.Revit.Exceptions.InvalidOperationException repositoryRuleException) { /* штатный показ недоступен — используем габарит */  PluginForRevit2022.Core.PluginLog.Warn("ClashRevit.handled", repositoryRuleException.Message); }
             }
             if (ui.ActiveView.Id != view.Id) ui.ActiveView = view;
             XYZ margin = new XYZ(1, 1, 1);

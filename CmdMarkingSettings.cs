@@ -49,6 +49,8 @@ namespace PluginForRevit2022
         private readonly ComboBox _profiles = new ComboBox { MinWidth = 260, Margin = new Thickness(8, 0, 0, 0) };
         private readonly TextBlock _profileStatus = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _moreProfiles;
+        private readonly Button _save;
+        private MenuItem _publishProfile;
         private readonly Label _profileLabel;
         private readonly TextBlock _saved = new TextBlock { VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
         private readonly DataGrid _table = FamilyTable();
@@ -67,6 +69,7 @@ namespace PluginForRevit2022
         private readonly TextBlock _other = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = System.Windows.Media.Brushes.DarkGoldenrod, Margin = new Thickness(0, 4, 0, 0) };
         private List<FamilySetting> _rows;
         private bool _reloading;
+        private bool _profileWritable;
         private TextBox _invalidReserve;
         private readonly Expander _journalOptions = new Expander
         {
@@ -93,7 +96,6 @@ namespace PluginForRevit2022
             _profileLabel = UI.AerBimAppearance.Label("Профиль", _profiles);
             bar.Children.Add(_profileLabel);
             bar.Children.Add(_profiles);
-            bar.Children.Add(_profileStatus);
             var profileMenu = new ContextMenu();
             foreach (var (title, action) in new (string Title, Action Action)[]
             {
@@ -104,6 +106,7 @@ namespace PluginForRevit2022
             })
             {
                 var item = new MenuItem { Header = title };
+                if (action == (Action)PublishProject) _publishProfile = item;
                 item.Click += (sender, args) => Guarded(action);
                 profileMenu.Items.Add(item);
             }
@@ -141,6 +144,8 @@ namespace PluginForRevit2022
 
             var top = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
             top.Children.Add(bar);
+            _profileStatus.TextWrapping = TextWrapping.Wrap;
+            top.Children.Add(_profileStatus);
             top.Children.Add(_saved);
 
             var souyeMode = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
@@ -166,10 +171,10 @@ namespace PluginForRevit2022
             var actions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 8, 0, 0) };
             var close = Tool("Закрыть", "Закрыть окно", Close);
             close.IsCancel = true;
-            var save = Tool("Сохранить", "Сохранить текущий профиль", SaveProfile);
-            UI.AerBimAppearance.Primary(this, save);
+            _save = Tool("Сохранить", "Сохранить текущий профиль", SaveProfile);
+            UI.AerBimAppearance.Primary(this, _save);
             actions.Children.Add(close);
-            actions.Children.Add(save);
+            actions.Children.Add(_save);
             Grid.SetRow(actions, 2);
             layout.Children.Add(actions);
             Content = layout;
@@ -315,17 +320,17 @@ namespace PluginForRevit2022
             _reloading = true;
             bool shared = MarkingSettings.HasProjectProfile;
             _profiles.Visibility = _profileLabel.Visibility = _moreProfiles.Visibility = shared ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
-            _profileStatus.Visibility = shared ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
-            _profileStatus.Text = shared ? MarkingSettings.ProfileTitle : "";
             _profiles.ItemsSource = shared ? null : MarkingSettings.Profiles().Select(p => p.Name).ToList();
             if (!shared) _profiles.SelectedItem = MarkingSettings.Current().Name;
-            JournalSettings journal = MarkingSettings.ReadAccount().Journal;
+            MarkingAccount account = MarkingSettings.ReadAccount();
+            UpdateProfileStatus(account);
+            JournalSettings journal = account.Journal;
             _apsPercent.Text = Text(journal.ApsPercent);
             _securityPercent.Text = Text(journal.SecurityPercent);
             _souyePercent.Text = Text(journal.SouyePercent);
             _lineReserve.Text = Text(journal.LineReserveM);
             _floorOptions = MarkingSettings.FloorParameters(_doc);
-            _floorParameter.ItemsSource = _floorOptions.Keys.OrderBy(name => name, StringComparer.CurrentCultureIgnoreCase).ToList();
+            _floorParameter.ItemsSource = _floorOptions.Keys.OrderBy(name => name, NaturalOrder.Instance).ToList();
             string savedFloor = string.IsNullOrWhiteSpace(journal.FloorParameter) ? MarkingSettings.DefaultFloorParameter : journal.FloorParameter;
             _floorParameter.Text = _floorOptions.FirstOrDefault(option => string.Equals(option.Value, savedFloor, StringComparison.OrdinalIgnoreCase)).Key ?? savedFloor;
             _souyeBuildingMode.SelectedIndex = journal.SouyeFunctionalZones ? 1 : 0;
@@ -336,6 +341,27 @@ namespace PluginForRevit2022
                 : $"Не показаны семейства других категорий (маркируются только «Пожарная сигнализация», «Данные» и «Вызов медперсонала»): {string.Join(", ", other.Take(8))}" + (other.Count > 8 ? $" и ещё {other.Count - 8}" : "") + ".";
             _other.Visibility = other.Count == 0 ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible;
             _reloading = false;
+        }
+
+        private void UpdateProfileStatus(MarkingAccount account)
+        {
+            SettingsReadReport report = account.ReadReport;
+            _profileWritable = account.SchemaVersion <= MarkingSettings.CurrentSchemaVersion;
+            _save.IsEnabled = _publishProfile.IsEnabled = _profileWritable;
+            string newer = _profileWritable ? "" : MarkingSettings.NewerProfileMessage(account.SchemaVersion);
+            _save.ToolTip = _profileWritable ? "Сохранить текущий профиль" : newer;
+            _publishProfile.ToolTip = _profileWritable ? null : newer;
+            ToolTipService.SetShowOnDisabled(_save, true);
+            ToolTipService.SetShowOnDisabled(_publishProfile, true);
+            string status = $"Профиль: {MarkingSettings.ProfileTitle}";
+            if (!_profileWritable) status += " · " + newer;
+            else if (report?.Status == SettingsReadStatus.Missing) status += " · файл отсутствует, используются умолчания";
+            if (report?.Defaults.Count > 0)
+            {
+                status += " · подставлены умолчания: " + string.Join(", ", report.Defaults.Take(5));
+                if (report.Defaults.Count > 5) status += $" и ещё {report.Defaults.Count - 5}";
+            }
+            _profileStatus.Text = status;
         }
 
         /// <summary>Перечитать семейства проекта, не теряя правок в таблице.</summary>
@@ -371,8 +397,7 @@ namespace PluginForRevit2022
         private void SaveProfile()
         {
             Store();
-            if (MarkingSettings.HasProjectProfile)
-                _profileStatus.Text = MarkingSettings.ProfileTitle;
+            UpdateProfileStatus(MarkingSettings.ReadAccount());
             _saved.Text = MarkingSettings.HasProjectProfile && _doc.IsWorkshared
                 ? "Настройки записаны в модель. Коллеги получат их после синхронизации."
                 : "Настройки сохранены.";
@@ -395,7 +420,7 @@ namespace PluginForRevit2022
             string current = MarkingSettings.Current().Name;
             try
             {
-                Store();
+                if (_profileWritable) Store();
                 MarkingSettings.Select(name);
                 Reload();
             }
@@ -413,7 +438,7 @@ namespace PluginForRevit2022
         {
             var dialog = new SaveFileDialog { Filter = FileFilter, FileName = "Профиль.json", Title = "Имя и расположение нового профиля" };
             if (dialog.ShowDialog(this) != true) return;
-            Store();
+            if (_profileWritable) Store();
             MarkingSettings.Create(dialog.FileName);
             Reload();
         }
@@ -422,7 +447,7 @@ namespace PluginForRevit2022
         {
             var dialog = new OpenFileDialog { Filter = FileFilter };
             if (dialog.ShowDialog(this) != true) return;
-            Store();
+            if (_profileWritable) Store();
             MarkingSettings.AddFromFile(dialog.FileName);
             Reload();
         }

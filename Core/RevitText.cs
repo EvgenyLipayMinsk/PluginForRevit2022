@@ -10,7 +10,7 @@ namespace PluginForRevit2022.Core
     {
         private const double MmPerFoot = 304.8;
 
-        public static double ToMm(double feet) => Math.Round(feet * MmPerFoot, 1);
+        public static double ToMm(double feet) => Math.Round(feet * MmPerFoot, 1, System.MidpointRounding.ToEven);
 
         public static double ToFeet(double mm) => mm / MmPerFoot;
 
@@ -142,8 +142,8 @@ namespace PluginForRevit2022.Core
 
         public static Dictionary<string, object> Size(double widthMm, double heightMm) => new Dictionary<string, object>
         {
-            ["widthMm"] = Math.Round(widthMm, 1),
-            ["heightMm"] = Math.Round(heightMm, 1),
+            ["widthMm"] = Math.Round(widthMm, 1, System.MidpointRounding.ToEven),
+            ["heightMm"] = Math.Round(heightMm, 1, System.MidpointRounding.ToEven),
         };
     }
 }

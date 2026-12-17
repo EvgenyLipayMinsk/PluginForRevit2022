@@ -44,20 +44,9 @@ namespace PluginForRevit2022.UI
         public static BitmapSource Small(string name, Color? accent = null) => Render(name, 16, accent ?? Accent);
 
         /// <summary>Цвет линий: тёмно-серый на светлой ленте, светло-серый на тёмной (Revit 2024).</summary>
-        private static Color Body()
-        {
-#if REVIT2024
-            try
-            {
-                if (Autodesk.Revit.UI.UIThemeManager.CurrentTheme == Autodesk.Revit.UI.UITheme.Dark) return Color.FromRgb(211, 209, 199);
-            }
-            catch (Exception)
-            {
-                // тема недоступна — светлая лента
-            }
-#endif
-            return Color.FromRgb(68, 68, 65);
-        }
+        private static Color Body() => PluginForRevit2022.Core.RevitCompat.IsDarkRibbon()
+            ? Color.FromRgb(211, 209, 199)
+            : Color.FromRgb(68, 68, 65);
 
         private static BitmapSource Render(string name, int size, Color accent)
         {

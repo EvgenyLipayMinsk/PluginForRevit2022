@@ -159,11 +159,7 @@ namespace PluginForRevit2022.Core
             var tagged = new HashSet<long>();
             foreach (IndependentTag tag in new FilteredElementCollector(doc, view.Id).OfClass(typeof(IndependentTag)).Cast<IndependentTag>())
             {
-#if REVIT2021
-                if (tag.TaggedLocalElementId != ElementId.InvalidElementId) tagged.Add(RevitIds.IdOf(tag.TaggedLocalElementId));
-#else
-                foreach (ElementId id in tag.GetTaggedLocalElementIds()) tagged.Add(RevitIds.IdOf(id));
-#endif
+                foreach (ElementId id in RevitCompat.TaggedLocalElements(tag)) tagged.Add(RevitIds.IdOf(id));
             }
             FamilySymbol type = null;
             if (!string.IsNullOrWhiteSpace(tagType))

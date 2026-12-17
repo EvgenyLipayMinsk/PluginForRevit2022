@@ -1,0 +1,5766 @@
+{
+  "annotations": [
+    {
+      "id": 9319216,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 14460,
+      "segments": [
+        {
+          "valueMm": 1635,
+          "valueText": "1600"
+        },
+        {
+          "valueMm": 898.1,
+          "valueText": "900"
+        },
+        {
+          "valueMm": 2301.9,
+          "valueText": "2300"
+        },
+        {
+          "valueMm": 1638.1,
+          "valueText": "1600"
+        },
+        {
+          "valueMm": 7986.9,
+          "valueText": "8000"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          157369.2,
+          258132.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 18846455,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:18846455:0:3",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9023668,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089b0b4:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1672.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8766428,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "4fe5b24f-ebcd-46df-a42d-eac76d20f5c3-0085c3dc:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 9818.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9016440,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "5b81ac3b-8b31-4f34-aaad-11e4b680f133-00899478:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b06:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 972.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8899742,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "33e45ee1-1a77-426d-861f-24b1ba6f63dc-0087cc9e:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3115,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9167864,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8645426,
+          "linkName": "СОЮЗ_АР_ENK_R24_C2_Перегородки.rvt : 218 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "f7a4bfb5-3059-4a5e-a687-cc07fb9e229b-0083e674:0:RVTLINK:9167864:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319222,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2373.5,
+      "segments": [
+        {
+          "valueMm": 1624.1,
+          "valueText": "1600"
+        },
+        {
+          "valueMm": 249.6,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 249.8,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 250,
+          "valueText": "300"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          204757.6,
+          245840.3,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 14004180,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:14004180:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 7357982,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "bcdf6c90-9c6b-4fcd-9b11-164110544c81-0070461e:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 324.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6470134,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "aad5bbda-b374-4cc3-8fd3-cc730c1c101f-0062b9f6:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2072.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6469984,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "aad5bbda-b374-4cc3-8fd3-cc730c1c101f-0062b960:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1427.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8763090,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "00457544-9c72-4d16-84a6-03aa554450e8-0085b6d2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1389.8,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319226,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 8105,
+      "segments": [
+        {
+          "valueMm": 1069.8,
+          "valueText": "1100"
+        },
+        {
+          "valueMm": 2398.2,
+          "valueText": "2400"
+        },
+        {
+          "valueMm": 840.3,
+          "valueText": "800"
+        },
+        {
+          "valueMm": 3796.7,
+          "valueText": "3800"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          209657.2,
+          243736.6,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9071066,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a69da:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 590.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6345848,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "5c6bea9b-ac27-43b1-9daa-56691803dc4b-0060d478:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 349,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9069053,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a61fd:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 604.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6342282,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "061d9d7c-4a1b-4953-a9de-d8d772d08908-0060c68a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2077.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9783515,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8645423,
+          "linkName": "СОЮЗ_АР_ENK_R24_C1_Перегородки.rvt : 217 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "f7a4bfb5-3059-4a5e-a687-cc07fb9e229b-0083e671:0:RVTLINK:9783515:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319232,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 64068.6,
+      "segments": [
+        {
+          "valueMm": 4115.7,
+          "valueText": "4100"
+        },
+        {
+          "valueMm": 3074.1,
+          "valueText": "3100"
+        },
+        {
+          "valueMm": 1810.3,
+          "valueText": "1800"
+        },
+        {
+          "valueMm": 1301,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 3199,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3195,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 1305,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 2050,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 3000,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 3245,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 705,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 2095,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 358.4,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2840.8,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 2900,
+          "valueText": "2900"
+        },
+        {
+          "valueMm": 805.7,
+          "valueText": "800"
+        },
+        {
+          "valueMm": 2494.3,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 237.9,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 216.9,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 237.2,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 259.7,
+          "valueText": "300"
+        },
+        {
+          "valueMm": 2156.5,
+          "valueText": "2200"
+        },
+        {
+          "valueMm": 2800,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 597.5,
+          "valueText": "600"
+        },
+        {
+          "valueMm": 2002.5,
+          "valueText": "2000"
+        },
+        {
+          "valueMm": 2700,
+          "valueText": "2700"
+        },
+        {
+          "valueMm": 2996.5,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 1301,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 1299,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 578.5,
+          "valueText": "600"
+        },
+        {
+          "valueMm": 8191.2,
+          "valueText": "8200"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          167910,
+          198072.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 1395818,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395818:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 6472787,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "64581db3-9fc4-4d59-8d0a-dd97f9ac0fbb-0062c453:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 14910.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9146964,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9254:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 135.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395819,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395819:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9054768,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0c3816bb-d470-4f75-8d0e-567173c50f40-008a2a30:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 135.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9147403,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b940b:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 135.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9147423,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b941f:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 140.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395820,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395820:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9147445,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9435:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 140.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9147835,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b95bb:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 549.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9148028,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b967c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 140.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395821,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395821:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9148086,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b96b6:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 140.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6410665,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d1a9:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 14959.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9148976,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9a30:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 543.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9148755,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9953:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 543.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395822,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395822:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9149500,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9c3c:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 543.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8773514,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085df8a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 320.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8773480,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085df68:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 325.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8773448,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085df48:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 214.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8773099,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085ddeb:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 82.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9149633,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9cc1:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 197.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9150278,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008b9f46:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1421.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395823,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395823:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9150778,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008ba13a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1339.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9151122,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008ba292:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 527.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9151636,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008ba494:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 527.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395824,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395824:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9154460,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "50b29abd-094d-427b-ad43-1fa7c1f80e57-008bad2c:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 527.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8795340,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "9f41cb63-3dad-4611-bca9-34936c92beac-008634cc:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2697.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6410681,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d1b9:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2932.7,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319253,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 52315,
+      "segments": [
+        {
+          "valueMm": 960,
+          "valueText": "1000"
+        },
+        {
+          "valueMm": 2800,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 2600,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 2770.7,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 429.3,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2372,
+          "valueText": "2400"
+        },
+        {
+          "valueMm": 3385,
+          "valueText": "3400"
+        },
+        {
+          "valueMm": 3199,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3200,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3350,
+          "valueText": "3400"
+        },
+        {
+          "valueMm": 2999,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 3245,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 2800,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 358.5,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2840.8,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 2900,
+          "valueText": "2900"
+        },
+        {
+          "valueMm": 854.5,
+          "valueText": "900"
+        },
+        {
+          "valueMm": 5553.7,
+          "valueText": "5600"
+        },
+        {
+          "valueMm": 2096.5,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 611,
+          "valueText": "600"
+        },
+        {
+          "valueMm": 1554.7,
+          "valueText": "1600"
+        },
+        {
+          "valueMm": 1435.3,
+          "valueText": "1400"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          212480.8,
+          229927.1,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 14006208,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:14006208:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9041938,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f812:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1165.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9041905,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f7f1:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1165.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9041523,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f673:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1165.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6472787,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "64581db3-9fc4-4d59-8d0a-dd97f9ac0fbb-0062c453:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 16944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9041157,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f505:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1589.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9049306,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b9c0f2ba-f203-4b38-a95d-f2e885c8cd22-008a14da:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1523.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9048904,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a1348:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1727.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9050425,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b9c0f2ba-f203-4b38-a95d-f2e885c8cd22-008a1939:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1569.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9049699,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b9c0f2ba-f203-4b38-a95d-f2e885c8cd22-008a1663:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1727.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9050741,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b9c0f2ba-f203-4b38-a95d-f2e885c8cd22-008a1a75:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1734.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9051111,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b9c0f2ba-f203-4b38-a95d-f2e885c8cd22-008a1be7:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1588.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9049755,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "b9c0f2ba-f203-4b38-a95d-f2e885c8cd22-008a169b:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1548.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9064138,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "79d8e99c-207d-499b-bbe6-2ce009827f04-008a4eca:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1541.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6410665,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d1a9:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 16894.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9063842,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "79d8e99c-207d-499b-bbe6-2ce009827f04-008a4da2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1528.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9063680,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "79d8e99c-207d-499b-bbe6-2ce009827f04-008a4d00:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 265,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8774001,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085e171:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1468.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9062855,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "79d8e99c-207d-499b-bbe6-2ce009827f04-008a49c7:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1559.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9062292,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "79d8e99c-207d-499b-bbe6-2ce009827f04-008a4794:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1438.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6841111,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e2c5ca2a-5359-4050-be71-45fd7f0fb401-00686317:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 5359.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9062138,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "79d8e99c-207d-499b-bbe6-2ce009827f04-008a46fa:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 362.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 2113294,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:2113294:0:20",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319340,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 8343.9,
+      "segments": [
+        {
+          "valueMm": 1522.4,
+          "valueText": "1500"
+        },
+        {
+          "valueMm": 2800,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 2800,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 1221.6,
+          "valueText": "1200"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          150176.5,
+          260934.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9024758,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089b4f6:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 35.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9024678,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089b4a6:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1070.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9024680,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089b4a8:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1070.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9024679,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089b4a7:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1070.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 22648242,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:22648242:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319363,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 11944.5,
+      "segments": [
+        {
+          "valueMm": 2000,
+          "valueText": "2000"
+        },
+        {
+          "valueMm": 2600,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 3300,
+          "valueText": "3300"
+        },
+        {
+          "valueMm": 3300,
+          "valueText": "3300"
+        },
+        {
+          "valueMm": 744.5,
+          "valueText": "700"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          136992,
+          240496.2,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9023274,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089af2a:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b0c:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 2198,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9022716,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089acfc:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 2198,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9021437,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089a7fd:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 2198,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9020971,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089a62b:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 2198,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9019064,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "ba2632d9-c8a2-4f45-b43a-1658e14b0a18-00899eb8:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b0c:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 2198,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 14001974,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:14001974:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319454,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3160,
+      "segments": [
+        {
+          "valueMm": 328.2,
+          "valueText": "300"
+        },
+        {
+          "valueMm": 418.1,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2413.6,
+          "valueText": "2400"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          148858.6,
+          227754.8,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 3683729,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:3683729:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9029588,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089c7d4:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1046.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6333173,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "09593f69-ce6e-4a4c-bd25-aff15cbadf40-0060a2f5:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1551.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9029586,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089c7d2:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1046.2,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319462,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 7083.2,
+      "segments": [
+        {
+          "valueMm": 110.9,
+          "valueText": "100"
+        },
+        {
+          "valueMm": 1928.2,
+          "valueText": "1900"
+        },
+        {
+          "valueMm": 2544.1,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 2500,
+          "valueText": "2500"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          155347.9,
+          239054.2,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9022685,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089acdd:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 1851.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395816,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395816:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9030954,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089cd2a:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1117.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9030771,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089cc73:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1255.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9026556,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089bbfc:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1089,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319467,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 15850,
+      "segments": [
+        {
+          "valueMm": 3000,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 2500,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 1199,
+          "valueText": "1200"
+        },
+        {
+          "valueMm": 1301,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 3195,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3206,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 1449,
+          "valueText": "1400"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          168281.6,
+          248974,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9026559,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089bbff:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4161,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9026408,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089bb68:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3733.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9025685,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b895:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3733.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395818,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395818:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9025619,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b853:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3733.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9025554,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b812:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3733.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9025046,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b616:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 3733.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 12737436,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:12737436:0:73",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319472,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 1299,
+      "segments": [
+        {
+          "valueMm": 700,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 599,
+          "valueText": "600"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          180748.7,
+          244879.2,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8987578,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-008923ba:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1872.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8987718,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00892446:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1127.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395871,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395871:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319477,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5044.1,
+      "segments": [
+        {
+          "valueMm": 2500,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 71.8,
+          "valueText": "100"
+        },
+        {
+          "valueMm": 2472.4,
+          "valueText": "2500"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          157781,
+          227338.3,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9029589,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089c7d5:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1462.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9029590,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089c7d6:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1462.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395817,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395817:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 6331726,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "d448cc1d-29a3-4474-9536-8a01ce46973d-00609d4e:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 14866.2,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319481,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 6694,
+      "segments": [
+        {
+          "valueMm": 695,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 2605,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 2395,
+          "valueText": "2400"
+        },
+        {
+          "valueMm": 999,
+          "valueText": "1000"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          155223.5,
+          230247.3,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9030441,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089cb29:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 826.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395870,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395870:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9029684,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089c834:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1452.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395869,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395869:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9029594,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7dbce582-1d2e-4026-a55d-5fee36be4ef0-0089c7da:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1013.3,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319489,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 11401,
+      "segments": [
+        {
+          "valueMm": 2500,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 1199,
+          "valueText": "1200"
+        },
+        {
+          "valueMm": 1301,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 3195,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3206,
+          "valueText": "3200"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          167588.1,
+          236788.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9026367,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089bb3f:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9025669,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b885:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395818,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395818:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9025603,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b843:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9025538,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e6e72dcd-c92d-46d6-a9a8-0f90ed355506-0089b802:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9021935,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089a9ef:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319493,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3671.3,
+      "segments": [
+        {
+          "valueMm": 1302,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 1821.3,
+          "valueText": "1800"
+        },
+        {
+          "valueMm": 548,
+          "valueText": "500"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          192271.9,
+          236788.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8986150,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891e26:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395821,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395821:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8985630,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891c1e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1573.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8754935,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7c9bcf41-3b97-48b7-a7f6-cc32642e1e41-008596f7:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 39.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319557,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 6281,
+      "segments": [
+        {
+          "valueMm": 282,
+          "valueText": "300"
+        },
+        {
+          "valueMm": 2600,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 2698,
+          "valueText": "2700"
+        },
+        {
+          "valueMm": 701,
+          "valueText": "700"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          167886.6,
+          231358.6,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9042189,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f90d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2576.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9041479,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f647:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1186.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9041468,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f63c:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1186.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9041051,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "747967af-e497-4bcd-98e1-745a334419d1-0089f49b:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1186.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 14011650,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:14011650:24",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319561,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 24106,
+      "segments": [
+        {
+          "valueMm": 2786,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 1269,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 1317,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 2798.7,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 428.1,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2373.3,
+          "valueText": "2400"
+        },
+        {
+          "valueMm": 2083,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 1302,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 3199,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3200,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 1299,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 2051,
+          "valueText": "2100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          175854,
+          219751.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9046552,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a18:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9046553,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a19:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395818,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395818:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9046554,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a1a:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6472787,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "64581db3-9fc4-4d59-8d0a-dd97f9ac0fbb-0062c453:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 6768.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9046556,
+          "category": "Оборудование",
+          "elementName": "Оборудование_Защитный экран_Квадратный_R20 2",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a1c:0:INSTANCE:964e77d2-27e1-4c0c-a6c7-bc1aa1261f59-007813bc:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 943.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9046557,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a1d:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395819,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395819:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9046604,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a4c:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9046558,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a1e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9046607,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a0a4f:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395820,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395820:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9048360,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "91b3f60d-32eb-441f-8a1e-fe3659df21bd-008a1128:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 944.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319565,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 18552.5,
+      "segments": [
+        {
+          "valueMm": 3245,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 705,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 2094.3,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 359.2,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2840.8,
+          "valueText": "2800"
+        },
+        {
+          "valueMm": 2900,
+          "valueText": "2900"
+        },
+        {
+          "valueMm": 805.7,
+          "valueText": "800"
+        },
+        {
+          "valueMm": 2494.3,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 3108.2,
+          "valueText": "3100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          195122.4,
+          205490.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9131931,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b579b:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1135.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9131933,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b579d:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 1135.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395821,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395821:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9131934,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b579e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1135.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6410665,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d1a9:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 7541.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9131935,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b579f:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1231.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9131936,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b57a0:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1231.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395822,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395822:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9131937,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b57a1:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 1231.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9131938,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4b542d59-98eb-4b38-a7b4-6f6c2e11bb25-008b57a2:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1231.6,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319678,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5602,
+      "segments": [
+        {
+          "valueMm": 260,
+          "valueText": "300"
+        },
+        {
+          "valueMm": 2342,
+          "valueText": "2300"
+        },
+        {
+          "valueMm": 239,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 1984.2,
+          "valueText": "2000"
+        },
+        {
+          "valueMm": 776.7,
+          "valueText": "800"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          199089.6,
+          264914.2,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 6890668,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e5cd62b7-fe15-4eca-b2be-ca6643082c63-006924ac:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 2958.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8759528,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7c9bcf41-3b97-48b7-a7f6-cc32642e1e41-0085a8e8:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1953,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6890613,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e5cd62b7-fe15-4eca-b2be-ca6643082c63-00692475:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1641.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8759373,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7c9bcf41-3b97-48b7-a7f6-cc32642e1e41-0085a84d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 41.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8765461,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "4fe5b24f-ebcd-46df-a42d-eac76d20f5c3-0085c015:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2007.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6891613,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "2a576189-198b-4814-9a67-1c5563fb6347-0069285d:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1641.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319682,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5347.5,
+      "segments": [
+        {
+          "valueMm": 484.1,
+          "valueText": "500"
+        },
+        {
+          "valueMm": 2463.3,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 2400,
+          "valueText": "2400"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          202207.4,
+          253213.5,
+          -6100
+        ],
+        "direction": [
+          -2.4331776775172026e-9,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 7972651,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "0aa832c8-9737-4d60-9b25-ad548e4d1da3-0079a72b:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1881.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6888399,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e5cd62b7-fe15-4eca-b2be-ca6643082c63-00691bcf:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2001.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6892086,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2a576189-198b-4814-9a67-1c5563fb6347-00692a36:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1843.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6889117,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "e5cd62b7-fe15-4eca-b2be-ca6643082c63-00691e9d:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1843.8,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319690,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 11815,
+      "segments": [
+        {
+          "valueMm": 3000,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 2385.5,
+          "valueText": "2400"
+        },
+        {
+          "valueMm": 2300,
+          "valueText": "2300"
+        },
+        {
+          "valueMm": 3511,
+          "valueText": "3500"
+        },
+        {
+          "valueMm": 618.5,
+          "valueText": "600"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          195036.1,
+          254476.9,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8984816,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-008918f0:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 442.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8985031,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-008919c7:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 442.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8984723,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891893:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 442.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8984691,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891873:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 574.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8984648,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891848:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:969:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 574.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 14003877,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:14003877:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319695,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 13929.9,
+      "segments": [
+        {
+          "valueMm": 3300,
+          "valueText": "3300"
+        },
+        {
+          "valueMm": 2528.1,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 2914,
+          "valueText": "2900"
+        },
+        {
+          "valueMm": 198.1,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 2601.9,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 1270,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 1117.9,
+          "valueText": "1100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          205923.4,
+          237155.1,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9071674,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a6c3a:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1340.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9071732,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a6c74:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1340.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9071741,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a6c7d:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:972:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 1340.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9071750,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a6c86:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1340.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6474486,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "dd2e6901-4c86-4f00-91bf-782611c8f28b-0062caf6:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2313.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9071792,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "b11d3681-3af2-46a2-b79e-acea29241885-008a6cb0:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 1340.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395823,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395823:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9073136,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "5edf1ecb-067c-4a22-9763-c91978fce5dd-008a71f0:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 341.7,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319700,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3688.8,
+      "segments": [
+        {
+          "valueMm": 888.8,
+          "valueText": "900"
+        },
+        {
+          "valueMm": 2800,
+          "valueText": "2800"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          223550.5,
+          240570,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 7052632,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 6991588,
+          "linkName": "СОЮЗ_АИ_ENK_R24_R1.rvt : 184 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "acc761b9-6fa9-4c12-8c8d-7bc848ee8625-006aaee4:0:RVTLINK:7052632:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8981853,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00890d5d:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 864,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8981356,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00890b6c:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 565.2,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319704,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2899.1,
+      "segments": [
+        {
+          "valueMm": 708.9,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 1058.9,
+          "valueText": "1100"
+        },
+        {
+          "valueMm": 349.2,
+          "valueText": "300"
+        },
+        {
+          "valueMm": 782.2,
+          "valueText": "800"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          219803.7,
+          232996,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8981548,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00890c2c:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 518,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395824,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395824:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8980008,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-00890628:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1249.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9090654,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "83ab4eea-4a17-4044-82be-d2c43000b60d-008ab65e:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2660.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8980529,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-00890831:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 118.4,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319775,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 9199,
+      "segments": [
+        {
+          "valueMm": 199,
+          "valueText": "200"
+        },
+        {
+          "valueMm": 788.7,
+          "valueText": "800"
+        },
+        {
+          "valueMm": 2211.3,
+          "valueText": "2200"
+        },
+        {
+          "valueMm": 3000,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 2683.8,
+          "valueText": "2700"
+        },
+        {
+          "valueMm": 316.2,
+          "valueText": "300"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          262554.4,
+          222704.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8054335,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 6991588,
+          "linkName": "СОЮЗ_АИ_ENK_R24_R1.rvt : 184 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "acc761b9-6fa9-4c12-8c8d-7bc848ee8625-006aaee4:0:RVTLINK:8054335:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 8930030,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "6667e379-c56c-4f9d-896a-73bb4eec2123-008839cc:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 995.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6539559,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "14227238-56b1-460b-9f2e-95507bdf6009-0063c927:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 823.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8930029,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "6667e379-c56c-4f9d-896a-73bb4eec2123-008839c6:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 995.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8930013,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "6667e379-c56c-4f9d-896a-73bb4eec2123-008838b3:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 995.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6539203,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "14227238-56b1-460b-9f2e-95507bdf6009-0063c7c3:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 60.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8930028,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "6667e379-c56c-4f9d-896a-73bb4eec2123-008839c0:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 995.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319783,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 4266.6,
+      "segments": [
+        {
+          "valueMm": 666.6,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 300,
+          "valueText": "300"
+        },
+        {
+          "valueMm": 694.7,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 1525,
+          "valueText": "1500"
+        },
+        {
+          "valueMm": 1080.3,
+          "valueText": "1100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          261430.2,
+          207664,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9100387,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8f256ca9-51d1-4611-afef-29a3e61f21bd-008adc63:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 7818.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8942398,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "52987c36-2164-4cb0-b9ea-c672ee6bcbb1-0088733e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 4283.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9102054,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8f256ca9-51d1-4611-afef-29a3e61f21bd-008ae2e6:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 783.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9101242,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8f256ca9-51d1-4611-afef-29a3e61f21bd-008adfba:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 6006.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9101383,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8f256ca9-51d1-4611-afef-29a3e61f21bd-008ae047:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 3658.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8942409,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "52987c36-2164-4cb0-b9ea-c672ee6bcbb1-00887349:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b464a:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 783.8,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319825,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 6080,
+      "segments": [
+        {
+          "valueMm": 2461,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 2500,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 1119,
+          "valueText": "1100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          227064.5,
+          203148.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9136613,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b69e5:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 973.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9136887,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b6af7:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 973.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9136612,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b69e4:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 973.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395825,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395825:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319829,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 19720.8,
+      "segments": [
+        {
+          "valueMm": 397.5,
+          "valueText": "400"
+        },
+        {
+          "valueMm": 2173.6,
+          "valueText": "2200"
+        },
+        {
+          "valueMm": 3507.5,
+          "valueText": "3500"
+        },
+        {
+          "valueMm": 3500,
+          "valueText": "3500"
+        },
+        {
+          "valueMm": 3500,
+          "valueText": "3500"
+        },
+        {
+          "valueMm": 2721.4,
+          "valueText": "2700"
+        },
+        {
+          "valueMm": 2080,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 1840.8,
+          "valueText": "1800"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          210964.5,
+          209780.5,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9134604,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b620c:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 695.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395823,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395823:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 10028317,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 6991588,
+          "linkName": "СОЮЗ_АИ_ENK_R24_R1.rvt : 184 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "acc761b9-6fa9-4c12-8c8d-7bc848ee8625-006aaee4:0:RVTLINK:10028317:0:1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9135726,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b666e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 695.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9135734,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b6676:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 695.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9135742,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b667e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 695.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9136034,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b67a2:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 695.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9136095,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b67df:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 695.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9134178,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b6062:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 978.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319833,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 10485,
+      "segments": [
+        {
+          "valueMm": 2305,
+          "valueText": "2300"
+        },
+        {
+          "valueMm": 3217.6,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 1277.4,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 1322.6,
+          "valueText": "1300"
+        },
+        {
+          "valueMm": 2362.4,
+          "valueText": "2400"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          214287,
+          207100.1,
+          -6100
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9151122,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008ba292:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 770.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9150789,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "2cff079f-cb30-49c4-9588-5b481da3597c-008ba145:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1929.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9136583,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b69c7:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 635.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 1395865,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 7514187,
+          "linkName": "СОЮЗ_КЖ_ENK_R24_R1.rvt : 202 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "58b2fb81-c6d7-49ca-9dfc-cafa0d9cdab9-0072a84b:0:RVTLINK:1395865:0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9132930,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b5b82:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 635.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9135873,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b6701:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1652.6,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319844,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3473.5,
+      "segments": [
+        {
+          "valueMm": 3127.9,
+          "valueText": "3100"
+        },
+        {
+          "valueMm": 345.6,
+          "valueText": "300"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          221343.2,
+          221248.5,
+          -6100
+        ],
+        "direction": [
+          -0.7071067811865476,
+          -0.7071067811865476,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8980060,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Врезка стальная",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-0089065c:0:INSTANCE:e5cd62b7-fe15-4eca-b2be-ca6643082c63-0069204b:19:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 620,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8979407,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-008903cf:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 620,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 16536301,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:16536301:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319848,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3487,
+      "segments": [
+        {
+          "valueMm": 2024.3,
+          "valueText": "2000"
+        },
+        {
+          "valueMm": 1117,
+          "valueText": "1100"
+        },
+        {
+          "valueMm": 345.6,
+          "valueText": "300"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          236683.2,
+          204874,
+          -6100
+        ],
+        "direction": [
+          -0.7071067811865517,
+          -0.7071067811865435,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8980328,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-00890768:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 694.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9083767,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "1058d92d-b291-42e9-a337-071707b5d136-008a9b77:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1005.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9074953,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "7cd029e7-5bdc-47f2-943c-ccfaab11d005-008a7909:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ef:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 694.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 16184554,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:16184554:0:3",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319853,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 6924,
+      "segments": [
+        {
+          "valueMm": 2628.2,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 1983.7,
+          "valueText": "2000"
+        },
+        {
+          "valueMm": 2312.1,
+          "valueText": "2300"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          213454.8,
+          233584.6,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9073593,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "5edf1ecb-067c-4a22-9763-c91978fce5dd-008a73b9:0:LINEAR/1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 679.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9073072,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "5edf1ecb-067c-4a22-9763-c91978fce5dd-008a71b0:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1107.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8980805,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-00890945:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 876.2,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 7088154,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 6991588,
+          "linkName": "СОЮЗ_АИ_ENK_R24_R1.rvt : 184 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "acc761b9-6fa9-4c12-8c8d-7bc848ee8625-006aaee4:0:RVTLINK:7088154:3",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319860,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 7881.9,
+      "segments": [
+        {
+          "valueMm": 2221.3,
+          "valueText": "2200"
+        },
+        {
+          "valueMm": 2262.7,
+          "valueText": "2300"
+        },
+        {
+          "valueMm": 2149,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 1248.9,
+          "valueText": "1200"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          232115,
+          216367.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8979542,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-00890456:0:LINEAR/1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 542.8,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8980134,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-008906a6:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2764.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8980174,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-008906ce:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 501.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8982970,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-008911ba:0:LINEAR/0",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2650.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 18693673,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 6991588,
+          "linkName": "СОЮЗ_АИ_ENK_R24_R1.rvt : 184 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "acc761b9-6fa9-4c12-8c8d-7bc848ee8625-006aaee4:0:RVTLINK:18693673:0:4",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319865,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 4190,
+      "segments": [
+        {
+          "valueMm": 690,
+          "valueText": "700"
+        },
+        {
+          "valueMm": 2713.4,
+          "valueText": "2700"
+        },
+        {
+          "valueMm": 786.6,
+          "valueText": "800"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          244510.3,
+          198664.8,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 18214214,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:18214214:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9086030,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8a8504ac-8112-46c0-af5e-602cf64ee11a-008aa44e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4646:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 583.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9085881,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "8a8504ac-8112-46c0-af5e-602cf64ee11a-008aa3b9:0:LINEAR/1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2153.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9084146,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "1058d92d-b291-42e9-a337-071707b5d136-008a9cf2:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1216.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319871,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 12783.4,
+      "segments": [
+        {
+          "valueMm": 3397.1,
+          "valueText": "3400"
+        },
+        {
+          "valueMm": 3200,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 3200,
+          "valueText": "3200"
+        },
+        {
+          "valueMm": 2986.4,
+          "valueText": "3000"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          246912.6,
+          221261.3,
+          -6100
+        ],
+        "direction": [
+          0.707106781186546,
+          0.7071067811865491,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8799919,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "d4125523-a8e6-4021-ab93-bcaa17e9457f-008646af:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 7995.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8983619,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891443:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1451.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8983627,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-0089144b:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1451.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8983635,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891453:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 1451.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8984338,
+          "category": "Спринклеры",
+          "elementName": "СВН-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "665600c2-972e-4ce0-b61c-58b675b70c99-00891712:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b1b09:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 3309.1,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9320148,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 5703.7,
+      "segments": [
+        {
+          "valueMm": 3014,
+          "valueText": "3000"
+        },
+        {
+          "valueMm": 2689.7,
+          "valueText": "2700"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          150203.6,
+          247744.4,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9021086,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089a69e:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4642:829:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "WeakReference",
+          "offsetMm": 338.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9018145,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Врезка стальная",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "ba2632d9-c8a2-4f45-b43a-1658e14b0a18-00899b21:0:INSTANCE:c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d702:4:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterFrontBack",
+          "offsetMm": 1161.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9020948,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Исполнение 1",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "51f1eb09-3f3a-4896-ba38-185226763b97-0089a614:0:INSTANCE:3b4f2e15-8898-45a0-a0ac-6124fef4ec6d-006466f2:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 379.7,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9320156,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 3417,
+      "segments": [
+        {
+          "valueMm": 2512.1,
+          "valueText": "2500"
+        },
+        {
+          "valueMm": 904.8,
+          "valueText": "900"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          228143.2,
+          210337.3,
+          -6100
+        ],
+        "direction": [
+          0.7071067811865315,
+          0.7071067811865636,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9136458,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Врезка стальная",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b694a:0:INSTANCE:c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d701:16:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 669.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9136502,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Врезка стальная",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "8ab7fa46-646c-4860-869c-63f63d82caca-008b6976:0:INSTANCE:c99d62ec-fae2-4a93-b7a1-c6096ba1e117-0061d702:16:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 787.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 16538897,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:16538897:28",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9422017,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 4101.9,
+      "segments": [
+        {
+          "valueMm": 2644.1,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 607.7,
+          "valueText": "600"
+        },
+        {
+          "valueMm": 850,
+          "valueText": "900"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          188363.6,
+          243323.8,
+          -6100
+        ],
+        "direction": [
+          3.780878138303173e-15,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9418887,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "3ba2bcbc-6a89-485d-ab69-fbb0d8e605bc-008fb887:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:462:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 728.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9418886,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ba2bcbc-6a89-485d-ab69-fbb0d8e605bc-008fb886:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:837:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 188363.6,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9418339,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ba2bcbc-6a89-485d-ab69-fbb0d8e605bc-008fb663:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 2446.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 4734147,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9417158,
+          "linkName": "СОЮЗ_АР_ENK_R24_C2_Фасады.rvt : 255 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008faf65:0:RVTLINK:4734147:0:4",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9422355,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 8497.7,
+      "segments": [
+        {
+          "valueMm": 5400,
+          "valueText": "5400"
+        },
+        {
+          "valueMm": 2140,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 957.7,
+          "valueText": "1000"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          198382.8,
+          242915,
+          -6100
+        ],
+        "direction": [
+          0,
+          -1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8760527,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7c9bcf41-3b97-48b7-a7f6-cc32642e1e41-0085accf:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 810.1,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6893042,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2a576189-198b-4814-9a67-1c5563fb6347-00692df2:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 83.4,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6893624,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "2a576189-198b-4814-9a67-1c5563fb6347-00693038:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 620.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 14079853,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 8817129,
+          "linkName": "СОЮЗ_АР_ENK_R24_R1_Перегородки.rvt : 220 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "e07cc4c0-e322-406f-9412-72071ea20ef8-008689e9:0:RVTLINK:14079853:6",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9422678,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 8553.8,
+      "segments": [
+        {
+          "valueMm": 2075,
+          "valueText": "2100"
+        },
+        {
+          "valueMm": 2625,
+          "valueText": "2600"
+        },
+        {
+          "valueMm": 2717.7,
+          "valueText": "2700"
+        },
+        {
+          "valueMm": 1136.1,
+          "valueText": "1100"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          243862.1,
+          225071.5,
+          -6100
+        ],
+        "direction": [
+          -5.3179682879544986e-14,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9414078,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "392e8714-8f4b-4ce2-a226-b88e4666a034-008fa5be:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:837:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 243862.1,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9414071,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "392e8714-8f4b-4ce2-a226-b88e4666a034-008fa5b7:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:834:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 579.7,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 9414042,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "392e8714-8f4b-4ce2-a226-b88e4666a034-008fa59a:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:837:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 243862.1,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9413967,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "392e8714-8f4b-4ce2-a226-b88e4666a034-008fa54f:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:837:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 243862.1,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 6253535,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9417149,
+          "linkName": "СОЮЗ_АР_ENK_R24_C1_Фасады.rvt : 252 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008faf47:0:RVTLINK:6253535:0:4",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9422730,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 4537,
+      "segments": [
+        {
+          "valueMm": 1922,
+          "valueText": "1900"
+        },
+        {
+          "valueMm": 1737.6,
+          "valueText": "1700"
+        },
+        {
+          "valueMm": 877.4,
+          "valueText": "900"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          225598.1,
+          234105.8,
+          -6100
+        ],
+        "direction": [
+          -5.3179682879544986e-14,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9417028,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008fab69:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:837:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 225598.1,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 6761393,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9417149,
+          "linkName": "СОЮЗ_АР_ENK_R24_C1_Фасады.rvt : 252 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008faf47:0:RVTLINK:6761393:0:999",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        },
+        {
+          "elementId": 9417613,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Исполнение 1_Неоцинкованные 2",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008fb38d:0:INSTANCE:7b2ead4d-dc57-4229-adb0-cd93aeb386d4-008408e8:12:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 225606.6,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 6761393,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9417149,
+          "linkName": "СОЮЗ_АР_ENK_R24_C1_Фасады.rvt : 252 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008faf47:0:RVTLINK:6761393:0:1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9422842,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": null,
+      "valueText": null,
+      "totalMm": 2258.1,
+      "segments": [
+        {
+          "valueMm": 1800,
+          "valueText": "1800"
+        },
+        {
+          "valueMm": 458.1,
+          "valueText": "500"
+        }
+      ],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          225548.2,
+          236761.7,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9417045,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008faba2:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:836:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 236761.7,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9417439,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008fb2df:0:LINEAR/1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 485.9,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 3302061,
+          "category": null,
+          "elementName": null,
+          "linkInstanceId": 9417149,
+          "linkName": "СОЮЗ_АР_ENK_R24_C1_Фасады.rvt : 252 : позиция <Не общедоступное>",
+          "elementReferenceType": "REFERENCE_TYPE_NONE",
+          "stableRepresentation": "ff12abc5-2f9d-4b35-b4c8-f444903d2e89-008faf47:0:RVTLINK:3302061:5",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": null,
+          "offsetPointSource": null
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319254,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": 2900.2,
+      "valueText": "2900",
+      "totalMm": 2900.2,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          203542.4,
+          227427.8,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8774001,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085e171:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1030.6,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8771201,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "7f8c89fc-ae6b-4fa1-8937-0153db160552-0085d681:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 4552,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319317,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": 851.1,
+      "valueText": "851",
+      "totalMm": 851.1,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          147853.3,
+          222203.9,
+          -6100
+        ],
+        "direction": [
+          -0.7071067811868744,
+          -0.7071067811862206,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8769798,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4fe5b24f-ebcd-46df-a42d-eac76d20f5c3-0085d106:2:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 494.4,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 8769829,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (тройник)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "4fe5b24f-ebcd-46df-a42d-eac76d20f5c3-0085d125:1:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 494.4,
+          "offsetPointSource": "referenceGeometry"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319683,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": 3200,
+      "valueText": "3200",
+      "totalMm": 3200,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          199197.1,
+          254682.9,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 6888442,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e5cd62b7-fe15-4eca-b2be-ca6643082c63-00691bfa:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:1:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterLeftRight",
+          "offsetMm": 985.3,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 6888511,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "e5cd62b7-fe15-4eca-b2be-ca6643082c63-00691c3f:0:INSTANCE:2cff079f-cb30-49c4-9588-5b481da3597c-008b91ee:7:SURFACE",
+          "kind": "referencePlane",
+          "familyReferenceType": "CenterElevation",
+          "offsetMm": 985.3,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9319854,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": 2221.2,
+      "valueText": "2221",
+      "totalMm": 2221.2,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          215708.6,
+          229764.5,
+          -6100
+        ],
+        "direction": [
+          1,
+          0,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 8979389,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Неоцинкованная_Врезка_ГОСТ3262-75",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-008903bd:0:LINEAR/1",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 1526.5,
+          "offsetPointSource": "elementLocation"
+        },
+        {
+          "elementId": 8980020,
+          "category": "Соединительные детали трубопроводов",
+          "elementName": "Врезка стальная",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_SURFACE",
+          "stableRepresentation": "926e6dfc-038c-49ad-8225-1e7b9f8b112d-00890634:0:INSTANCE:e5cd62b7-fe15-4eca-b2be-ca6643082c63-0069204b:16:SURFACE",
+          "kind": "face",
+          "familyReferenceType": null,
+          "offsetMm": 681.2,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": 9422087,
+      "kind": "dimension",
+      "type": "Основной 2.5 мм",
+      "viewId": 8752517,
+      "view": "R1 Этаж -1 АПТ - Ч1",
+      "valueMm": 728.8,
+      "valueText": "729",
+      "totalMm": 728.8,
+      "segments": [],
+      "curve": {
+        "type": "Line",
+        "startMm": [
+          178165.9,
+          246876.7,
+          -6100
+        ],
+        "direction": [
+          -5.3290705182007514e-14,
+          1,
+          0
+        ]
+      },
+      "references": [
+        {
+          "elementId": 9419287,
+          "category": "Спринклеры",
+          "elementName": "СВУ-К115М_057_градусов",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ba2bcbc-6a89-485d-ab69-fbb0d8e605bc-008fba17:0:INSTANCE:d085976c-3e1c-4016-b68d-370ec8d37545-008b4643:837:LINEAR",
+          "kind": "curve",
+          "familyReferenceType": null,
+          "offsetMm": 178165.9,
+          "offsetPointSource": "referenceGeometry"
+        },
+        {
+          "elementId": 9418339,
+          "category": "Трубы",
+          "elementName": "Труба_Сталь_Электросварная_Прямошовная_ГОСТ10704-91 (врезка)",
+          "linkInstanceId": null,
+          "linkName": null,
+          "elementReferenceType": "REFERENCE_TYPE_LINEAR",
+          "stableRepresentation": "3ba2bcbc-6a89-485d-ab69-fbb0d8e605bc-008fb663:0:LINEAR",
+          "kind": "unknown",
+          "familyReferenceType": null,
+          "offsetMm": 7751,
+          "offsetPointSource": "elementLocation"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "skipped": []
+}

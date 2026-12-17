@@ -1741,9 +1741,99 @@
       "timeoutSeconds": 300
     },
     {
+      "name": "get_branch_sizing",
+      "title": "Read branch sizing table",
+      "description": "Returns the project's hydraulic table (sprinklers on a branch section -> DN) stored in the model, and the built-in template. The template is only an example and does not apply until written with set_branch_sizing.",
+      "timeoutSeconds": 60,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "set_branch_sizing",
+      "title": "Save branch sizing table",
+      "description": "Writes the project's hydraulic branch sizing table into the model (Extensible Storage). Pass rows or useTemplate=true. connect_sprinklers takes the DN of an own branch from it; diagnose_pipe_connections reports branch sections whose DN differs (chain.branchSizing). Diameters are never changed automatically. Defaults to preview; pass dryRun=false to write.",
+      "timeoutSeconds": 120,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "from",
+                "dnMm"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Min sprinklers on the section."
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Max sprinklers on the section; defaults to from."
+                },
+                "minLengthMm": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Optional: branch length at least this (mm)."
+                },
+                "maxLengthMm": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Optional: branch length below this (mm)."
+                },
+                "dnMm": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Required DN."
+                },
+                "gost": {
+                  "type": "string",
+                  "description": "Pipe standard, shown in reports."
+                },
+                "pipeType": {
+                  "type": "string",
+                  "description": "Optional Revit pipe type required for this DN."
+                }
+              }
+            },
+            "description": "Table rows."
+          },
+          "useTemplate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Write the built-in template instead of rows (confirm it with the designer first)."
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Fail if the stored revision differs."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "Preview without writing."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    {
       "name": "get_marking_settings",
       "title": "Read marking settings",
-      "description": "Returns effective local or shared project settings, including scope, project revision, family BCO, and system flags.",
+      "description": "Returns effective local or shared project settings, including scope, project revision, family BCO, system flags, settingsStatus, defaults and schemaVersion. Profiles with a newer schema can be read but cannot be saved.",
       "timeoutSeconds": 120,
       "inputSchema": {
         "type": "object",
@@ -2606,12 +2696,124 @@
       }
     },
     {
-      "name": "clash_detection",
-      "title": "Clash detection",
-      "description": "Finds solid intersections between plugin elements in the project (group A, default: cable trays and tray fittings, conduits and fittings, fire alarm, data, nurse call, communication, security, electrical and lighting devices) and obstacles in the project and Revit links (group B, default: structural framing and columns, columns, walls, floors, ducts, pipes and their fittings). Connected run segments and the family host are not reported; intersections smaller than minVolumeCm3 are ignored. Read-only. Cable journal route families (ARBM_Кабель*, ARBM_Межэтажный переход) never take part.",
+      "name": "get_clash_profile",
+      "title": "Get project clash profile",
+      "timeoutSeconds": 120,
+      "description": "Read obstacle rules, revision and classification of Revit links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "set_clash_profile",
+      "title": "Set project clash profile",
+      "timeoutSeconds": 120,
+      "description": "Preview or store the project obstacle rules. Set useDefaults to reset. Each submitted rules map replaces that map; omitted fields retain their settings. Pass expectedRevision for a guarded write.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "patch": {
+            "type": "object",
+            "properties": {
+              "clearanceMm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "toleranceMm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "keywords": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "avoid",
+                    "prefer",
+                    "ignore"
+                  ]
+                }
+              },
+              "links": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "avoid",
+                    "prefer",
+                    "ignore"
+                  ]
+                }
+              },
+              "hostCategories": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "avoid",
+                    "prefer",
+                    "ignore"
+                  ]
+                }
+              }
+            }
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "useDefaults": {
+            "type": "boolean",
+            "default": false
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "clash_detection",
+      "title": "Clash detection",
+      "description": "Finds solid intersections between plugin elements in the project (group A, default: cable trays and tray fittings, conduits and fittings, fire alarm, data, nurse call, communication, security, electrical and lighting devices) and obstacles in the project and Revit links (group B, default: structural framing and columns, columns, walls, floors, ducts, pipes and their fittings). Connected run segments and the family host are not reported; intersections smaller than minVolumeCm3 are ignored. Use profile=true for fire-protection clashes. Highlighting or clearing writes view overrides. Cable journal route families (ARBM_Кабель*, ARBM_Межэтажный переход) never take part. Work on a selected area. Above maxElements without selection, needsSelection returns the count. timeLimitSec bounds processing. On timeout, timedOut marks partial results and unchecked counts unfinished work.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timeLimitSec": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 30,
+            "description": "Processing budget in seconds."
+          },
+          "maxElements": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 500,
+            "description": "Maximum source element count without selection. Select an area or explicitly raise the limit."
+          },
+          "profile": {
+            "type": "boolean",
+            "default": false,
+            "description": "Use project clash rules for the current selection or view of fire protection."
+          },
+          "highlight": {
+            "type": "boolean",
+            "default": false,
+            "description": "Apply plugin clash colors on the view."
+          },
+          "clear": {
+            "type": "boolean",
+            "default": false,
+            "description": "Remove saved plugin clash colors on the view."
+          },
           "categoriesA": {
             "type": "array",
             "items": {
@@ -2653,9 +2855,9 @@
         }
       },
       "annotations": {
-        "readOnlyHint": true
+        "readOnlyHint": false
       },
-      "timeoutSeconds": 1800
+      "timeoutSeconds": 120
     },
     {
       "name": "export_elements_data",
@@ -3276,6 +3478,954 @@
             "type": "boolean",
             "default": true,
             "description": "true = preview (default); false = apply."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_annotation_profiles",
+      "title": "Read annotation profiles",
+      "description": "Read project annotation profiles, available types, and the СОЮЗ preset.",
+      "timeoutSeconds": 30,
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "set_annotation_profile",
+      "title": "Edit annotation profiles",
+      "description": "Preview, create, update or delete profiles stored in the Revit project. Preset СОЮЗ can populate ПТ and ВПВ. Missing or ambiguous Revit types require an explicit choice. Project writes require dryRun=false.",
+      "timeoutSeconds": 60,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "СОЮЗ"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "upsert",
+              "delete"
+            ],
+            "default": "upsert"
+          },
+          "settings": {
+            "type": "object",
+            "properties": {
+              "dimensionType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tagBranch": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tagBranchLeader": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tagMain": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tagGroup": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "elevationType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mainDnMm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "inlineOffsetPaperMm": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Paper offset of a leaderless tag from the pipe axis."
+              },
+              "groupGapMm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "Maximum spacing of adjacent parallel runs in one transverse chain."
+              },
+              "tagMinLengthMm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "description": "Minimum run length for tags. Branch runs where DN changes are tagged regardless of length."
+              },
+              "maxSegments": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 12
+              },
+              "elevationsOnPlan": {
+                "type": "boolean"
+              },
+              "maxShiftMm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3000
+              },
+              "noLeaderShiftMm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 300
+              },
+              "leaderOffsetPaperMm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "systemPrefixes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "comments": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "worksets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "viewNames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "arrange_annotations",
+      "title": "Arrange overlapping annotations",
+      "description": "Plan or move conflicting existing annotations. Use a 2D view or a locked orthographic 3D view for tags and spot elevations. Pipe annotations use the profile resolved from their targets. Uses explicit IDs, then selection, then the whole view. Preview is estimated; writing requires explicit dryRun=false.",
+      "timeoutSeconds": 300,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string",
+            "description": "Explicit project annotation profile name."
+          },
+          "systemMap": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Map system abbreviation prefixes to project profile names."
+          },
+          "mode": {
+            "type": "string",
+            "enum": ["arrange", "check"],
+            "default": "arrange",
+            "description": "Check reports violations without modifying the model, including on locked orthographic 3D views."
+          },
+          "maxItems": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 200
+          },
+          "viewId": {
+            "type": "integer",
+            "description": "Target view element ID. Defaults to active view."
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Annotation IDs. Defaults to selection or whole view."
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tags",
+                "dimensions",
+                "textNotes",
+                "elevations"
+              ]
+            }
+          },
+          "onlyPlaced": {
+            "type": "boolean",
+            "default": false
+          },
+          "maxShiftMm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3000,
+            "default": 3000
+          },
+          "noLeaderShiftMm": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3000,
+            "default": 300
+          },
+          "batchSize": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 200
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "name": "elevate_pipes",
+      "title": "Place pipe spot elevations",
+      "description": "Plan or place project spot elevations on pipes in supported plans and locked orthographic 3D views. Uses the project annotation profile. Reuse existing elevations and thin same-height runs and repeating branches. Preview before applying.",
+      "timeoutSeconds": 300,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": { "type": "string", "description": "View name; defaults to the active view." },
+          "profile": { "type": "string", "description": "Explicit project annotation profile name." },
+          "systemMap": { "type": "object", "additionalProperties": { "type": "string" } },
+          "systems": { "type": "array", "items": { "type": "string" } },
+          "minLengthMm": { "type": "number", "minimum": 0, "default": 0 },
+          "minDnMm": { "type": "number", "minimum": 0, "default": 0 },
+          "parallelMaxMm": { "type": "number", "minimum": 0, "default": 1000, "description": "Maximum separation for groups of parallel runs at equal elevations." },
+          "arrange": { "type": "boolean", "default": true },
+          "moveTextNotes": { "type": "boolean", "default": true },
+          "dryRun": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    {
+      "name": "dimension_pipes",
+      "title": "Dimension pipe runs",
+      "description": "Plan or place pipe fabrication dimensions or wall-to-wall sprinkler rows on a floor or ceiling plan. Uses selected elements or visible elements. Keep dryRun=true until the user approves the plan. Uses the project's annotation profile for each pipe run. Returns needsInput when a profile or dimension type is missing.",
+      "timeoutSeconds": 300,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targets": {
+            "type": "string",
+            "enum": ["pipes", "sprinklers"],
+            "default": "pipes",
+            "description": "Dimension pipe runs or rows of sprinklers between structural anchors."
+          },
+          "profile": {
+            "type": "string",
+            "description": "Explicit project annotation profile name."
+          },
+          "systemMap": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Map system abbreviation prefixes to project profile names."
+          },
+          "maxSegments": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "Override the profile's chain segment limit."
+          },
+          "view": {
+            "type": "string",
+            "description": "Floor or ceiling plan name; defaults to the active view."
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Filter pipe system names or abbreviations."
+          },
+          "anchor": {
+            "type": "string",
+            "enum": [
+              "structure",
+              "grids"
+            ],
+            "default": "structure",
+            "description": "Use walls or columns within anchorMaxMm. The legacy grids value is accepted and still requires a building anchor."
+          },
+          "dimensionType": {
+            "type": "string"
+          },
+          "minLengthMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1000,
+            "description": "Minimum pipe run length."
+          },
+          "minDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 25,
+            "description": "Minimum nominal diameter."
+          },
+          "parallelMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1000,
+            "description": "Deduplicate same-DN longitudinal dimensions within this plan distance (transitive groups; projections overlap at least 70% of the shorter run)."
+          },
+          "groupGapMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1000,
+            "description": "Maximum adjacent transverse group axis spacing."
+          },
+          "anchorMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 3000,
+            "description": "Maximum wall/column anchor distance."
+          },
+          "offsetPaperMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 4,
+            "description": "Gap on paper (mm) between the pipe outer wall and a longitudinal dimension line."
+          },
+          "arrange": {
+            "type": "boolean",
+            "default": true,
+            "description": "Arrange newly placed annotations and conflicting neighbours after placement."
+          },
+          "moveTextNotes": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow moving existing text notes when arranging conflicts."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "name": "tag_pipes",
+      "title": "Tag pipe runs",
+      "description": "Place pipe tags by project profile on a plan or locked orthographic 3D view. PT uses inline DN tags on branches, with a leader when crowded, and leader tags on mains. VPV uses parallel groups (individual tags in Revit 2021). Preview asks for profile/systemMap when unresolved. Writing requires explicit dryRun=false.",
+      "timeoutSeconds": 300,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string"
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "profile": {
+            "type": "string",
+            "description": "Explicit project annotation profile name."
+          },
+          "systemMap": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Map system abbreviation prefixes to project profile names."
+          },
+          "tagType": {
+            "type": "string",
+            "description": "Deprecated. Tag types come from the project annotation profile."
+          },
+          "riserTagType": {
+            "type": "string",
+            "description": "Tag type for risers and drops; used only when tagRisers=true."
+          },
+          "tagRisers": {
+            "type": "boolean",
+            "default": false,
+            "description": "Tag vertical risers and drops. Off by default: they are skipped with reason riser, branch tags reference only horizontal pipes."
+          },
+          "minLengthMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1000
+          },
+          "minDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 25
+          },
+          "tagGroupMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1000,
+            "description": "One tag per group: same system and DN runs whose axes are at most this far apart in plan (transitive, projections overlap at least 70% of the shorter run)."
+          },
+          "tagGroupHeightMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 100,
+            "description": "Maximum axis elevation difference inside one tag group."
+          },
+          "offsetPaperMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 5,
+            "description": "Minimum leader offset from the pipe in millimetres on paper. The profile supplies the preferred offset."
+          },
+          "distancePaperMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 12,
+            "description": "Deprecated. Use leaderOffsetPaperMm in the annotation profile."
+          },
+          "maxDistancePaperMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 40,
+            "description": "Maximum tag head distance from the pipe in millimetres on paper."
+          },
+          "allowOverlap": {
+            "type": "boolean",
+            "default": true,
+            "description": "Keep the best candidate when no free spot exists. Set false to skip candidates with overlaps during placement."
+          },
+          "arrange": {
+            "type": "boolean",
+            "default": true,
+            "description": "Arrange newly placed annotations and conflicting neighbours after placement."
+          },
+          "moveTextNotes": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow moving existing text notes when arranging conflicts."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "name": "analyze_connection_obstacles",
+      "title": "Analyze obstacles behind sprinkler connection choices",
+      "description": "Read-only. For connected sprinklers (selection or view) tests hypothetical straight paths against linked models (default disciplines ОВ, ВК, КЖ by link name token): a straight drop at the sprinkler and the branch passing over it (offset vs direct sprinklers), and the branch run at the main's axis height (riser vs same-height branches). Reports the share of blocked paths per group and obstacle category. Fire-protection pipes in links are ignored. Use on reference models to explain offsets and risers. Work on a selected area. Above maxElements without selection, needsSelection returns the count. timeLimitSec bounds processing. On timeout, timedOut marks partial results and remaining counts unfinished work.",
+      "timeoutSeconds": 120,
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "View name or id. Default: active view."
+          },
+          "mainMinDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 80,
+            "description": "Pipes with DN above this are mains."
+          },
+          "clearanceMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 30,
+            "description": "Clearance added to the pipe radius."
+          },
+          "disciplines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Link name tokens to treat as obstacles. Default: ОВ, ВК, КЖ."
+          },
+          "maxSeconds": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Legacy alias for timeLimitSec."
+          },
+          "maxExamples": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 5
+          },
+          "maxElements": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 500,
+            "description": "Maximum source element count without selection. Select an area or explicitly raise the limit."
+          },
+          "timeLimitSec": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Processing budget in seconds. Defaults to 30. Overrides maxSeconds."
+          }
+        }
+      }
+    },
+    {
+      "name": "analyze_sprinkler_patterns",
+      "title": "Analyze sprinkler connection patterns",
+      "description": "Read-only. Walks the network of connected sprinklers (selection, or all sprinklers visible in the view) and reports how they are connected: path from the sprinkler to the branch (V, H-V, elbows), junction (tap/tee/direct), vertical and side offset lengths, host pipe DN and height; branches (sprinklers per branch, DNs, caps, reducers, tees, straightness, elbow angles); branch-to-main joints (fitting kind, plan angle to the main, height vs main, riser); empirical DN by sprinklers downstream. Use on finished reference models to derive connection rules. Can take a minute on large views. Work on a selected area. Above maxElements without selection, needsSelection returns the count. timeLimitSec bounds processing. On timeout, timedOut marks partial results and remaining counts unfinished work.",
+      "timeoutSeconds": 120,
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "description": "View name or id. Default: active view."
+          },
+          "mainMinDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 80,
+            "description": "Pipes with DN above this are mains."
+          },
+          "maxExamples": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 5,
+            "description": "Example element ids per group; 0 = counts only."
+          },
+          "maxElements": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 500,
+            "description": "Maximum source element count without selection. Select an area or explicitly raise the limit."
+          },
+          "timeLimitSec": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 30,
+            "description": "Processing budget in seconds."
+          }
+        }
+      }
+    },
+    {
+      "name": "diagnose_pipe_connections",
+      "title": "Diagnose pipe connections",
+      "description": "Read-only. Counts open piping connectors, unconnected sprinklers, capped stubs, and classifies each open fire-protection pipe end or sprinkler by best connection candidate (coaxial_gap, end_to_side, corner, parallel_offset, sprinkler_below_pipe, sprinkler_capped_stub, none) with gap histograms. Uses selected elements if any, else the view, restricted to the view level. Run this first. Order: diagnose_pipe_connections, then connect_pipes, then connect_sprinklers. Work on a selected area. Above maxElements without selection, needsSelection returns the count. timeLimitSec bounds processing. On timeout, timedOut marks partial results and remaining counts unfinished work.",
+      "timeoutSeconds": 120,
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mainMinDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 80,
+            "description": "Pipes with nominal DN above this are mains. Sprinklers go to a main only when no branch is near and the main is directly above."
+          },
+          "view": {
+            "type": "string",
+            "description": "View name or id. Default: active view."
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional system names or abbreviations."
+          },
+          "searchMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1500
+          },
+          "maxItems": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 300
+          },
+          "stubMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 300
+          },
+          "levelToleranceMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 10
+          },
+          "maxElements": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 500,
+            "description": "Maximum source element count without selection. Select an area or explicitly raise the limit."
+          },
+          "timeLimitSec": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 30,
+            "description": "Processing budget in seconds."
+          }
+        }
+      }
+    },
+    {
+      "name": "connect_pipes",
+      "title": "Connect pipes",
+      "description": "Connect existing fire-protection pipes of the same system: coaxial gap (union/transition), end to side (tee or takeoff), unconnected corner (elbow), parallel offset (jog), branch above or below a larger main (riser: elbow, vertical pipe, takeoff/tee; a cap on the branch end is replaced, branches already fed from a larger pipe are left alone). Builds only short missing pieces. Requires pipeType. Uses selection if any (only selected elements are changed), else the view level. Preview by default; writing requires dryRun=false. Order: diagnose_pipe_connections, then connect_pipes, then connect_sprinklers. Work on a selected area. Above maxElements without selection, needsSelection returns the count. timeLimitSec bounds processing. On timeout, timedOut marks partial results and remaining counts unfinished work.",
+      "timeoutSeconds": 120,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timeLimitSec": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 30,
+            "description": "Processing budget in seconds."
+          },
+          "verbose": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return all tested alternatives. The default reports a per-connection summary."
+          },
+          "avoidClashes": {
+            "type": "boolean",
+            "default": true,
+            "description": "Consider project clash rules when selecting a connection variant."
+          },
+          "allowWallCrossing": {
+            "type": [
+              "boolean",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "default": false,
+            "description": "Explicitly allow crossing listed structural wall IDs or all walls with true."
+          },
+          "highlight": {
+            "type": "boolean",
+            "default": true,
+            "description": "Highlight confirmed clashes on the active view after a write."
+          },
+          "view": {
+            "type": "string",
+            "description": "View name or id. Default: active view."
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional system names or abbreviations."
+          },
+          "pipeType": {
+            "type": "string",
+            "description": "Required. Pipe type name or id for new segments. If omitted, returns needsInput with project pipe types and their routing fittings."
+          },
+          "pipeGapMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 300
+          },
+          "cornerMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1000
+          },
+          "levelToleranceMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 10
+          },
+          "jogMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 300
+          },
+          "heightMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1500,
+            "description": "Max height difference between a branch and a larger main for a riser connection."
+          },
+          "maxConnections": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 100
+          },
+          "selectSkipped": {
+            "type": "boolean",
+            "default": false,
+            "description": "In preview, select elements with skipped connections in Revit. Replaces the current selection, so a following write would work on the skipped elements only: restore the selection first."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          },
+          "maxElements": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 500,
+            "description": "Maximum source element count without selection. Select an area or explicitly raise the limit."
+          }
+        }
+      }
+    },
+    {
+      "name": "connect_sprinklers",
+      "title": "Connect sprinklers to pipes",
+      "description": "Connect unconnected sprinklers to fire-protection pipes. Reuse an existing open end or stub when possible. With confirmBranches, create a capped branch for a row of pendent or upright sprinklers. The takeoff is perpendicular to the main by default, with an elbow onto an angled row; a row within slantMaxDeg (15) of square is tapped along the row without an elbow. Use main elevation when permitted or add a riser. Project branch sizing determines branch DN when configured. Requires pipeType. Uses selected sprinklers or the view level. Preview by default; writing requires dryRun=false. Order: diagnose_pipe_connections, connect_pipes, connect_sprinklers. side_run extends an existing branch when a normal drop, row or standalone connection cannot be used. The resizes report lists planned or applied increases of the existing branch DN using project sizing. To branch from a pipe only planned in this run, execute the plan first, then run again. Work on a selected area. Above maxElements without selection, needsSelection returns the count. timeLimitSec bounds processing. On timeout, timedOut marks partial results and remaining counts unfinished work.",
+      "timeoutSeconds": 120,
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timeLimitSec": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 30,
+            "description": "Processing budget in seconds."
+          },
+          "verbose": {
+            "type": "boolean",
+            "default": false,
+            "description": "Return all tested alternatives. The default reports a per-connection summary."
+          },
+          "avoidClashes": {
+            "type": "boolean",
+            "default": true,
+            "description": "Consider project clash rules when selecting a connection variant."
+          },
+          "allowWallCrossing": {
+            "type": [
+              "boolean",
+              "array"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "default": false,
+            "description": "Explicitly allow crossing listed structural wall IDs or all walls with true."
+          },
+          "highlight": {
+            "type": "boolean",
+            "default": true,
+            "description": "Highlight confirmed clashes on the active view after a write."
+          },
+          "confirmBranches": {
+            "type": "boolean",
+            "default": false,
+            "description": "Allow a new capped branch from the main when no existing branch is suitable. Confirm sprinkler positions with the designer first; otherwise the plan reports needs_confirmation."
+          },
+          "tapMode": {
+            "type": "string",
+            "enum": [
+              "perpendicular",
+              "along_row"
+            ],
+            "default": "perpendicular",
+            "description": "Direction of the takeoff from the main when planning a row. Along_row keeps the row angle at the main."
+          },
+          "tapType": {
+            "type": "string",
+            "description": "Optional takeoff family type name or Revit type ID as a string. Applies to takeoffs on both the main and the branch."
+          },
+          "uprightDropMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 150,
+            "description": "Design branch offset below the lowest upright sprinkler connector in mm."
+          },
+          "branchRiseMinMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 60,
+            "description": "Minimum clearance in mm from a sprinkler connector to use the main elevation for the branch."
+          },
+          "ownTapMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 600,
+            "description": "A sprinkler whose perpendicular to a nearby main (within the main) is at most this long gets its own takeoff from that main instead of joining a long row branch. 0 disables."
+          },
+          "slantMaxDeg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 15,
+            "description": "In perpendicular tapMode, a row deviating from square to the main by at most this angle is tapped along the row without an elbow."
+          },
+          "branchLegMinMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 200,
+            "description": "Minimum perpendicular leg in mm before turning onto an angled row."
+          },
+          "offsetMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 600,
+            "description": "Maximum lateral offset in mm for a sprinkler connected to the row or to a nearby branch by a side leg."
+          },
+          "branchDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 25,
+            "description": "DN of an own branch built with confirmBranches when the project has no branch sizing table (get_branch_sizing); with a table the DN comes from it."
+          },
+          "mainMinDnMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 80,
+            "description": "Pipes with nominal DN above this are mains. New branches start at a main when no existing branch is suitable."
+          },
+          "view": {
+            "type": "string",
+            "description": "View name or id. Default: active view."
+          },
+          "systems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional system names or abbreviations."
+          },
+          "pipeType": {
+            "type": "string",
+            "description": "Required. Pipe type name or id for new segments. If omitted, returns needsInput with project pipe types and their routing fittings."
+          },
+          "sprinklerSearchMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 1500
+          },
+          "alignToleranceMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 50
+          },
+          "shiftMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 150
+          },
+          "stubMaxMm": {
+            "type": "number",
+            "minimum": 0,
+            "default": 300
+          },
+          "maxConnections": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 100
+          },
+          "selectSkipped": {
+            "type": "boolean",
+            "default": false,
+            "description": "In preview, select elements with skipped connections in Revit. Replaces the current selection, so a following write would work on the skipped elements only: restore the selection first."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true
+          },
+          "maxElements": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 500,
+            "description": "Maximum source element count without selection. Select an area or explicitly raise the limit."
+          }
+        }
+      }
+    },
+    {
+      "name": "inspect_annotations",
+      "title": "Inspect dimensions and tags",
+      "description": "Read-only. Inspect dimensions and independent tags by element IDs or current selection. Returns dimension values, segments, orientation and stable references, or tag type, leader, text and tagged elements. Coordinates and offsets are in millimetres. Reference kind and offset are reported when the source geometry permits it.",
+      "timeoutSeconds": 30,
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "description": "Element IDs. Omit to inspect the current selection.",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
@@ -3919,7 +5069,7 @@
     {
       "name": "explain_cable_length",
       "title": "Explain a journal cable length",
-      "description": "Recalculates the journal with the existing APS/security/SOUYE algorithm and explains one record by its 1-based export order: raw length, coefficient, rounded length, reserve, design total, installation allocation and actual graph segments with source route IDs. Virtual graph connections have no element ID. Fixed service lengths have no geometric trace. Graph coordinates are internal Revit mm. Can take many minutes and blocks Revit; tell the designer before running.",
+      "description": "Recalculates the journal with the existing APS/security/SOUYE algorithm and explains one record by its 1-based export order: rule (route, bridge, direct or manual), raw length, coefficient, rounded length, reserve, design total, installation allocation and actual graph segments with source route IDs. Virtual graph connections have no element ID. Fixed service lengths have no geometric trace. Graph coordinates are internal Revit mm. Can take many minutes and blocks Revit; tell the designer before running.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3982,21 +5132,54 @@
     {
       "name": "explain_souye_pair_length",
       "title": "Explain SOUYE cable length between two Revit elements",
-      "description": "Read-only. Calculates one pair from the same SOUYE rack and loop using the journal graph and device attachments. Other pairs are not routed or validated. Returns endpoint positions in internal Revit mm, direct distance, raw, corrected, rounded and final length, fallback kind, and paginated graph segments with route element IDs. isJournalSegment indicates consecutive devices in export order. If routing fails, ok=false and shaftDiagnostics report the reason, cable and marker IDs of ports reached in each endpoint floor graph within confirmed shaft chains, and candidate counts.",
+      "description": "Read-only. Calculates one pair from the same SOUYE rack and loop using the journal graph and device attachments. Other pairs are not routed or validated. Returns endpoint positions in internal Revit mm, direct distance, raw, corrected, rounded and final length, rule (route, bridge or direct), fallback kind, and paginated graph segments with route element IDs. isJournalSegment indicates consecutive devices in export order. If routing fails, ok=false and shaftDiagnostics report the reason, cable and marker IDs of ports reached in each endpoint floor graph within confirmed shaft chains, and candidate counts.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "fromElementId": { "type": "integer", "minimum": 1 },
-          "toElementId": { "type": "integer", "minimum": 1 },
-          "controllerElementId": { "type": "integer", "minimum": 1, "description": "Physical SOUYE rack ID." },
-          "parameterStandard": { "type": "string", "enum": ["eom", "adsk"], "description": "Use adsk. eom requires an approved GUID for ЭОМ_Мощность_Номинальная." },
-          "segmentOffset": { "type": "integer", "minimum": 0, "default": 0 },
-          "segmentLimit": { "type": "integer", "minimum": 1, "maximum": 2000, "default": 200 }
+          "fromElementId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "toElementId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "controllerElementId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Physical SOUYE rack ID."
+          },
+          "parameterStandard": {
+            "type": "string",
+            "enum": [
+              "eom",
+              "adsk"
+            ],
+            "description": "Use adsk. eom requires an approved GUID for ЭОМ_Мощность_Номинальная."
+          },
+          "segmentOffset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "segmentLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 200
+          }
         },
-        "required": ["fromElementId", "toElementId", "controllerElementId", "parameterStandard"],
+        "required": [
+          "fromElementId",
+          "toElementId",
+          "controllerElementId",
+          "parameterStandard"
+        ],
         "additionalProperties": false
       },
-      "annotations": { "readOnlyHint": true },
+      "annotations": {
+        "readOnlyHint": true
+      },
       "timeoutSeconds": 300
     },
     {

@@ -157,9 +157,10 @@ namespace PluginForRevit2022.Core
                     {
                         foreach (ElementId id in view.GetFilters()) used.Add(RevitIds.IdOf(id));
                     }
-                    catch (Exception)
+                    catch (Exception repositoryRuleException)
                     {
                         // вид без поддержки фильтров
+                        PluginForRevit2022.Core.PluginLog.Warn("CleanupOperations.handled", repositoryRuleException.Message);
                     }
                 }
                 candidates.AddRange(new FilteredElementCollector(doc).OfClass(typeof(FilterElement)).Where(f => !used.Contains(RevitIds.IdOf(f.Id))).Select(f => ("filters", f)));

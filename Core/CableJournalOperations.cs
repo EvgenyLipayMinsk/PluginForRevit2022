@@ -396,18 +396,15 @@ namespace PluginForRevit2022.Core
                 {
                     response["error"] = routeError;
                     response["shaftDiagnostics"] = shaftDiagnostics;
+                    JournalReviewOperations.AddLengthBreakdown(response, null, null, null, null, null, null);
                     return response;
                 }
 
                 double reserve = MarkingSettings.LineReserveM();
                 double total = reserve > 0 ? JournalReviewOperations.Number((result.LengthMeters + reserve).ToString("F2")) : result.LengthMeters;
                 var installation = (result.InstallationLengths ?? new CableInstallationLengths(0, 0)).Allocate(total);
-                response["rawLengthM"] = result.RawLengthMeters;
-                response["correctionFactor"] = factor;
-                response["afterCoefficientM"] = result.RawLengthMeters * factor;
-                response["roundedLengthM"] = result.LengthMeters;
-                response["lineReserveM"] = reserve;
-                response["finalLengthM"] = total;
+                JournalReviewOperations.AddLengthBreakdown(response, result.LengthRule, result.RawLengthMeters,
+                    result.CorrectionFactor, result.LengthMeters, reserve, total);
                 response["concealedM"] = installation.Concealed;
                 response["trayM"] = installation.Tray;
                 response["fallback"] = result.IsFallbackForLength;

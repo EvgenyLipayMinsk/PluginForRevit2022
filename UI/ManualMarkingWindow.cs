@@ -52,6 +52,7 @@ namespace PluginForRevit2022.UI
 
         private static ManualMarkingWindow _current;
         private readonly UIApplication _app;
+        private Action _unsubscribeSelection;
         private readonly Document _document;
         private readonly string _documentTitle, _lineKey;
         private readonly string _controllerUniqueId;
@@ -209,11 +210,7 @@ namespace PluginForRevit2022.UI
             {
                 app.ViewActivated += window.ViewActivated;
                 app.Application.DocumentClosed += window.DocumentClosed;
-#if REVIT2023 || REVIT2024
-                app.SelectionChanged += window.SelectionChanged;
-#else
-                app.Idling += window.Idling;
-#endif
+                window._unsubscribeSelection = RevitCompat.SubscribeSelectionTracking(app, window.SelectionChanged, window.Idling);
                 window.Show();
             }
             catch
@@ -245,11 +242,8 @@ namespace PluginForRevit2022.UI
         {
             _app.ViewActivated -= ViewActivated;
             _app.Application.DocumentClosed -= DocumentClosed;
-#if REVIT2023 || REVIT2024
-            _app.SelectionChanged -= SelectionChanged;
-#else
-            _app.Idling -= Idling;
-#endif
+            _unsubscribeSelection?.Invoke();
+            _unsubscribeSelection = null;
         }
 
         private bool IsOriginal(UIDocument ui) => ui != null && _document.IsValidObject && _document.Equals(ui.Document);
@@ -270,20 +264,18 @@ namespace PluginForRevit2022.UI
             UpdateButtons();
         }
 
-#if REVIT2023 || REVIT2024
-        private void SelectionChanged(object sender, Autodesk.Revit.UI.Events.SelectionChangedEventArgs args)
+        private void SelectionChanged(IEnumerable<ElementId> selected)
         {
             if (_closed || _completed || _busy || !_active) return;
-            ObserveSelection(_app.ActiveUIDocument, args.GetSelectedElements());
+            ObserveSelection(_app.ActiveUIDocument, selected);
         }
-#else
-        private void Idling(object sender, IdlingEventArgs args)
+
+        private void Idling()
         {
             if (_closed || _completed || _busy || !_active) return;
             UIDocument ui = _app.ActiveUIDocument;
             if (IsOriginal(ui)) ObserveSelection(ui, ui.Selection.GetElementIds());
         }
-#endif
 
         private void ObserveSelection(UIDocument ui, IEnumerable<ElementId> selected)
         {
@@ -380,7 +372,7 @@ namespace PluginForRevit2022.UI
                     Refresh(_choices.Count - 1);
                 }
             }
-            catch (Autodesk.Revit.Exceptions.OperationCanceledException) { }
+            catch (Autodesk.Revit.Exceptions.OperationCanceledException repositoryRuleException) {  PluginForRevit2022.Core.PluginLog.Info("ManualMarkingWindow.handled", repositoryRuleException.Message); }
             finally { if (!_closed && IsOriginal(ui)) ResetSelection(ui); }
             if (!_closed) SetReadyStatus();
         }

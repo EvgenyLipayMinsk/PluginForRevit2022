@@ -469,13 +469,15 @@ namespace PluginForRevit2022.Core
                     for (int i = 1; i < points.Count; i++)
                         spans.Add(new RouteSpan { A = points[i - 1], B = points[i], Level = level, ElementId = id, Comment = cableComment });
                 }
-                catch (InvalidOperationException)
+                catch (InvalidOperationException repositoryRuleException)
                 {
                     // Неподходящий параметр сторонней трассы не должен менять результат расчёта.
+                    PluginForRevit2022.Core.PluginLog.Warn("CableWalk.handled", repositoryRuleException.Message);
                 }
-                catch (Autodesk.Revit.Exceptions.ApplicationException)
+                catch (Autodesk.Revit.Exceptions.ApplicationException repositoryRuleException)
                 {
                     // Сторонняя геометрия может быть недоступна для диагностического чтения.
+                    PluginForRevit2022.Core.PluginLog.Warn("CableWalk.handled", repositoryRuleException.Message);
                 }
             }
             return spans;

@@ -94,7 +94,7 @@ namespace PluginForRevit2022.Core
 
         public static List<View> Templates(Document doc) =>
             new FilteredElementCollector(doc).OfClass(typeof(View)).Cast<View>().Where(v => v.IsTemplate)
-                .OrderBy(v => v.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+                .OrderBy(v => v.Name, NaturalOrder.Instance).ToList();
 
         public static ParameterFilterElement ResolveFilter(Document doc, string value)
         {
@@ -133,7 +133,7 @@ namespace PluginForRevit2022.Core
                 ["id"] = RevitIds.IdOf(f.Id),
                 ["name"] = f.Name,
                 ["categories"] = f.GetCategories().Select(c => Category.GetCategory(doc, c)?.Name).Where(n => n != null).OrderBy(n => n).ToList(),
-                ["usedIn"] = usage.TryGetValue(f.Id, out List<string> used) ? used.OrderBy(n => n).ToList() : new List<string>(),
+                ["usedIn"] = usage.TryGetValue(f.Id, out List<string> used) ? used.OrderBy(n => n, NaturalOrder.Instance).ToList() : new List<string>(),
             }).ToList();
         }
 
@@ -306,9 +306,10 @@ namespace PluginForRevit2022.Core
                         {
                             internalValue = UnitUtils.ConvertToInternalUnits(value, p.GetUnitTypeId());
                         }
-                        catch
+                        catch (Exception repositoryRuleException)
                         {
                             // безразмерный параметр — значение как есть
+                            PluginForRevit2022.Core.PluginLog.Warn("ViewGraphicsOperations.handled", repositoryRuleException.Message);
                         }
                     }
                     else
@@ -327,7 +328,7 @@ namespace PluginForRevit2022.Core
                     throw new ArgumentException($"Для параметра-ссылки «{spec.Parameter}» доступны только equals/not_equals (значение — id элемента).");
                 }
                 default:
-                    return StringRule(op, pid, spec.Value);
+                    return RevitCompat.StringFilterRule(op, pid, spec.Value);
             }
         }
 
@@ -345,39 +346,6 @@ namespace PluginForRevit2022.Core
             }
         }
 
-        private static FilterRule StringRule(string op, ElementId pid, string value)
-        {
-#if REVIT2021 || REVIT2022
-            switch (op)
-            {
-                case "equals": return ParameterFilterRuleFactory.CreateEqualsRule(pid, value, false);
-                case "not_equals": return ParameterFilterRuleFactory.CreateNotEqualsRule(pid, value, false);
-                case "contains": return ParameterFilterRuleFactory.CreateContainsRule(pid, value, false);
-                case "not_contains": return ParameterFilterRuleFactory.CreateNotContainsRule(pid, value, false);
-                case "begins_with": return ParameterFilterRuleFactory.CreateBeginsWithRule(pid, value, false);
-                case "not_begins_with": return ParameterFilterRuleFactory.CreateNotBeginsWithRule(pid, value, false);
-                case "ends_with": return ParameterFilterRuleFactory.CreateEndsWithRule(pid, value, false);
-                case "not_ends_with": return ParameterFilterRuleFactory.CreateNotEndsWithRule(pid, value, false);
-                case "greater": return ParameterFilterRuleFactory.CreateGreaterRule(pid, value, false);
-                case "less": return ParameterFilterRuleFactory.CreateLessRule(pid, value, false);
-            }
-#else
-            switch (op)
-            {
-                case "equals": return ParameterFilterRuleFactory.CreateEqualsRule(pid, value);
-                case "not_equals": return ParameterFilterRuleFactory.CreateNotEqualsRule(pid, value);
-                case "contains": return ParameterFilterRuleFactory.CreateContainsRule(pid, value);
-                case "not_contains": return ParameterFilterRuleFactory.CreateNotContainsRule(pid, value);
-                case "begins_with": return ParameterFilterRuleFactory.CreateBeginsWithRule(pid, value);
-                case "not_begins_with": return ParameterFilterRuleFactory.CreateNotBeginsWithRule(pid, value);
-                case "ends_with": return ParameterFilterRuleFactory.CreateEndsWithRule(pid, value);
-                case "not_ends_with": return ParameterFilterRuleFactory.CreateNotEndsWithRule(pid, value);
-                case "greater": return ParameterFilterRuleFactory.CreateGreaterRule(pid, value);
-                case "less": return ParameterFilterRuleFactory.CreateLessRule(pid, value);
-            }
-#endif
-            throw new ArgumentException($"Оператор «{op}» не подходит для текста: equals, not_equals, contains, not_contains, begins_with, ends_with, has_value, has_no_value.");
-        }
 
         // ===================== Переопределение графики =====================
 
@@ -674,9 +642,10 @@ namespace PluginForRevit2022.Core
                 {
                     return RevitCompat.StorageOf(parameterElement.GetDefinition());
                 }
-                catch
+                catch (Exception repositoryRuleException)
                 {
                     // неизвестный тип — как текст
+                    PluginForRevit2022.Core.PluginLog.Warn("ViewGraphicsOperations.handled", repositoryRuleException.Message);
                 }
             }
             return StorageType.String;

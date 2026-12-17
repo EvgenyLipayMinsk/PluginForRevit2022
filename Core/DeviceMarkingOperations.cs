@@ -405,10 +405,8 @@ namespace PluginForRevit2022.Core
             failures.AddRange(ModelEditAccess.CheckCurrent(doc, inputs));
             if (failures.Count > 0) return;
 
-            using (var transaction = new Transaction(doc, "AerBIM: маркировка устройств"))
+            using (var transaction = ModelTransaction.Start(doc, "AerBIM: маркировка устройств"))
             {
-                if (transaction.Start() != TransactionStatus.Started)
-                    throw new InvalidOperationException("Revit не начал транзакцию маркировки.");
                 foreach (ParameterEdit edit in edits)
                 {
                     string error = RevitText.TrySet(edit.Parameter, edit.Name, edit.Value);
@@ -420,9 +418,7 @@ namespace PluginForRevit2022.Core
                         SouyeLineIdentity.LinkRack(link.Key, link.Value);
                 }
                 // Частично размеченная линия не сохраняется.
-                if (failures.Count > 0) transaction.RollBack();
-                else if (transaction.Commit() != TransactionStatus.Committed)
-                    throw new InvalidOperationException("Revit не применил маркировку.");
+                if (failures.Count == 0) transaction.Commit();
             }
         }
 
@@ -921,7 +917,7 @@ namespace PluginForRevit2022.Core
                 .Where(e => e.Length >= 1e-3 && Math.Abs(e.A.Point.Z - e.B.Point.Z) < 1e-3)
                 .Select(e => (a: e.A.Point, b: e.B.Point)).ToList();
             var grid = new Dictionary<(long, long, long), List<int>>();
-            (long, long, long) Key(double x, double y, double z) => ((long)Math.Floor(x / bucket), (long)Math.Floor(y / bucket), (long)Math.Round(z * 100));
+            (long, long, long) Key(double x, double y, double z) => ((long)Math.Floor(x / bucket), (long)Math.Floor(y / bucket), (long)Math.Round(z * 100, System.MidpointRounding.ToEven));
             for (int k = 0; k < cableEdges.Count; k++)
             {
                 var (p, q) = cableEdges[k];

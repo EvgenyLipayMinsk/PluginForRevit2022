@@ -84,7 +84,43 @@ namespace PluginForRevit2022
     /// </summary>
     internal static class LineTableSort
     {
-        private static readonly string[] Natural = { "System", "Building", "ControllerOrder", "Controller", "LineOrder", "Line" };
+        private static readonly string[] DisplayOrder = { "System", "Building", "Controller", "Line" };
+
+        private sealed class RowComparer : System.Collections.IComparer
+        {
+            private readonly System.ComponentModel.PropertyDescriptor _primary;
+            private readonly System.ComponentModel.PropertyDescriptor[] _ties;
+            private readonly bool _descending;
+
+            public RowComparer(string key, bool descending)
+            {
+                var properties = System.ComponentModel.TypeDescriptor.GetProperties(typeof(LineInfo));
+                _primary = properties[key];
+                _ties = DisplayOrder.Where(name => name != key).Select(name => properties[name]).ToArray();
+                _descending = descending;
+            }
+
+            public int Compare(object left, object right)
+            {
+                int primary = _descending ? CompareProperty(_primary, right, left) : CompareProperty(_primary, left, right);
+                if (primary != 0) return primary;
+                foreach (var property in _ties)
+                {
+                    int tie = CompareProperty(property, left, right);
+                    if (tie != 0) return tie;
+                }
+                return 0;
+            }
+
+            private static int CompareProperty(System.ComponentModel.PropertyDescriptor property, object left, object right)
+            {
+                if (property == null) return 0;
+                object a = property.GetValue(left), b = property.GetValue(right);
+                return property.PropertyType == typeof(string)
+                    ? NaturalOrder.Instance.Compare((string)a, (string)b)
+                    : System.Collections.Comparer.DefaultInvariant.Compare(a, b);
+            }
+        }
 
         public static void Attach(DataGrid table)
         {
@@ -96,15 +132,8 @@ namespace PluginForRevit2022
                     ? System.ComponentModel.ListSortDirection.Descending : System.ComponentModel.ListSortDirection.Ascending;
                 foreach (DataGridColumn c in table.Columns) c.SortDirection = null;
                 e.Column.SortDirection = direction;
-                System.ComponentModel.ICollectionView view = System.Windows.Data.CollectionViewSource.GetDefaultView(table.ItemsSource);
-                if (view == null) return;
-                using (view.DeferRefresh())
-                {
-                    view.SortDescriptions.Clear();
-                    view.SortDescriptions.Add(new System.ComponentModel.SortDescription(key, direction));
-                    foreach (string n in Natural.Where(n => n != key))
-                        view.SortDescriptions.Add(new System.ComponentModel.SortDescription(n, System.ComponentModel.ListSortDirection.Ascending));
-                }
+                if (System.Windows.Data.CollectionViewSource.GetDefaultView(table.ItemsSource) is System.Windows.Data.ListCollectionView view)
+                    view.CustomSort = new RowComparer(key, direction == System.ComponentModel.ListSortDirection.Descending);
             };
         }
     }
@@ -137,8 +166,8 @@ namespace PluginForRevit2022
 
             foreach (var (header, property, sort) in new[]
             {
-                ("Система", "System", "System"), ("Корпус", "Building", "Building"), ("Прибор", "Controller", "ControllerOrder"),
-                ("Линия", "Line", "LineOrder"), ("Комментарии", "Comment", "Comment"), ("Устройств", "Devices", "Devices"), ("Занято", "Occupied", "Devices"),
+                ("Система", "System", "System"), ("Корпус", "Building", "Building"), ("Прибор", "Controller", "Controller"),
+                ("Линия", "Line", "Line"), ("Комментарии", "Comment", "Comment"), ("Устройств", "Devices", "Devices"), ("Занято", "Occupied", "Devices"),
             })
             {
                 _table.Columns.Add(new DataGridTextColumn { Header = header, Binding = new System.Windows.Data.Binding(property), SortMemberPath = sort, Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
@@ -241,7 +270,7 @@ namespace PluginForRevit2022
             {
                 return Result.Cancelled;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!(ex is RevitTransactionException) && !(ex is OperationCanceledException))
             {
                 TaskDialog.Show(Caption, ex.Message);
                 return Result.Failed;
@@ -281,7 +310,7 @@ namespace PluginForRevit2022
             {
                 return Result.Cancelled;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!(ex is RevitTransactionException) && !(ex is OperationCanceledException))
             {
                 TaskDialog.Show(Caption, ex.Message);
                 return Result.Failed;

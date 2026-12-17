@@ -1,0 +1,4809 @@
+{
+  "total": 411,
+  "returned": 300,
+  "elements": [
+    {
+      "id": 10284670,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284677,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284684,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284686,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284692,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284694,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284696,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284700,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284702,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284704,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284711,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284720,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284726,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284728,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284734,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284735,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284736,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284737,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284740,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284742,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284744,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284746,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284758,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284760,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284762,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284764,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284766,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284768,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284770,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284772,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284776,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284784,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284786,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284788,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284792,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284794,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284796,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284798,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284800,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284808,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284810,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284819,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284825,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284829,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284835,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284837,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284839,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284841,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284843,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284851,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284856,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284858,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284860,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284877,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284885,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284887,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284891,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284901,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284907,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284909,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284911,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284912,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284913,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284914,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284915,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284925,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284944,
+      "category": "Марки арматуры трубопроводов",
+      "family": "Марка арматуры трубопроводов",
+      "type": "Обозначение_Однострочный",
+      "name": "Обозначение_Однострочный",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Обозначение_Однострочный",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284952,
+      "category": "Марки оборудования",
+      "family": "Марка оборудования",
+      "type": "Тип / Комментарий 15",
+      "name": "Тип / Комментарий 15",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Тип / Комментарий 15",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284959,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284960,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284963,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284965,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284973,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284997,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285003,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285009,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285021,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285023,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285025,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285031,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285050,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285054,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285058,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285062,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285064,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285066,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285095,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285101,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285220,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285227,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285238,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285244,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285246,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285253,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285286,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285288,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285290,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285347,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285386,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285397,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285401,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285405,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285458,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285476,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285482,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285484,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285526,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285531,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285558,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285566,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285573,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285591,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285597,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285620,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285624,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285646,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285688,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285693,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285705,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285718,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285720,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285722,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285726,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285730,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285732,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285747,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285752,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285754,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285756,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285758,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285760,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285762,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285764,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285766,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285768,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285772,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285780,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285782,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285784,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285786,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285792,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285794,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285796,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285798,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285800,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285802,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285804,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285806,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285808,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285810,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285812,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285816,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285820,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285822,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285828,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285846,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285900,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Диаметр DN_Без полки",
+      "name": "Диаметр DN_Без полки",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_Без полки",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285946,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285964,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285976,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10285995,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286056,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286086,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286088,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286090,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286095,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286141,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286165,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286170,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286174,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286222,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286250,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286282,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Диаметр DN_С полкой",
+      "name": "Диаметр DN_С полкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Диаметр DN_С полкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286322,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286326,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286330,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286334,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286338,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286342,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10286346,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287372,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287572,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287586,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287677,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287685,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287727,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287731,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287901,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287905,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287921,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287925,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10287966,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288018,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288079,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288091,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288123,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288127,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288135,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288263,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288267,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288271,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288275,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288284,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288289,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288293,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288298,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288302,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288306,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288310,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288569,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288573,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288577,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288581,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288590,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288594,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288598,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288604,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288608,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288612,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288616,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288620,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288625,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288629,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288633,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288638,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288642,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288646,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288650,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288654,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288658,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288672,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288676,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288693,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288714,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288718,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288722,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288739,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288743,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288747,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288765,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288769,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288773,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288782,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288791,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288795,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288799,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288803,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288838,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288842,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288846,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10288850,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289047,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289056,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289069,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289073,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289077,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289086,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289095,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289099,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289108,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289113,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289117,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289121,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289130,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289134,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289138,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289142,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289146,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289150,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289154,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289167,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289171,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289175,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289179,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289183,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289187,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289191,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289195,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289199,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289203,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289209,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289213,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289217,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289221,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289225,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289229,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289233,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289237,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289241,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289245,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289249,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289253,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289265,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289269,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289277,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289281,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289285,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289292,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289312,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10289316,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "показаны первые 300 из 411: сузьте выбор условиями (where) или категориями"
+  ]
+}

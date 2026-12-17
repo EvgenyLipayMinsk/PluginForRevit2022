@@ -57,7 +57,7 @@ namespace PluginForRevit2022.Core
             }
             // Спецификации изменений штампа и спецификации примечаний — служебные, их не размещают вручную.
             views = views.Where(v => !(v is ViewSchedule s) || (!s.IsTitleblockRevisionSchedule && !s.IsInternalKeynoteSchedule));
-            return views.OrderBy(v => v.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+            return views.OrderBy(v => v.Name, NaturalOrder.Instance).ToList();
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace PluginForRevit2022.Core
                 : new FilteredElementCollector(doc).OfClass(typeof(Viewport)).Cast<Viewport>()
                     .Where(vp => vp.ViewId == view.Id).Select(vp => vp.SheetId);
             return sheetIds.Distinct().Select(id => doc.GetElement(id) as ViewSheet).Where(s => s != null)
-                .OrderBy(s => s.SheetNumber, StringComparer.CurrentCultureIgnoreCase).ToList();
+                .OrderBy(s => s.SheetNumber, NaturalOrder.Instance).ToList();
         }
 
         /// <summary>Можно ли один и тот же элемент ставить на несколько листов.</summary>

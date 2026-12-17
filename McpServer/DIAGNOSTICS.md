@@ -117,6 +117,8 @@
 {"line":"aps|M2|1|1|АПС"}
 ```
 
+Обе команды объяснения длины возвращают rule (route — по графу, bridge — через добавленную перемычку, direct — по прямой, manual — фиксированная служебная длина), rawLengthM, correctionFactor, afterCoefficientM, roundedLengthM, lineReserveM и finalLengthM. beforeLineReserveM дублирует roundedLengthM, roundingM — прибавка от округления. Для неподтверждённого маршрута эти значения равны null. Для фиксированной длины исходная геометрия и прибавка от округления равны null. Признаки fallback и fallbackKind сохраняются для совместимости; rule описывает способ получения длины.
+
 Аргументы для `explain_cable_length`:
 
 ```json

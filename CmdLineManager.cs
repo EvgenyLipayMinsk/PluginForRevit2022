@@ -87,7 +87,7 @@ namespace PluginForRevit2022
             })
             {
                 // Сортировка по клику на заголовок — числом
-                string sort = property == "Controller" ? "ControllerOrder" : property == "Line" ? "LineOrder" : property == "Occupied" ? "Devices" : property;
+                string sort = property == "Occupied" ? "Devices" : property;
                 _table.Columns.Add(new DataGridTextColumn
                 {
                     Header = header,

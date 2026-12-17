@@ -56,7 +56,7 @@ namespace PluginForRevit2022.Core
         public static List<ViewSheet> Sheets(Document doc) =>
             new FilteredElementCollector(doc).OfClass(typeof(ViewSheet)).Cast<ViewSheet>()
                 .Where(s => !s.IsTemplate)
-                .OrderBy(s => s.SheetNumber, StringComparer.CurrentCultureIgnoreCase)
+                .OrderBy(s => s.SheetNumber, NaturalOrder.Instance)
                 .ToList();
 
         public static FamilyInstance TitleBlockOf(Document doc, ViewSheet sheet) =>
@@ -104,8 +104,8 @@ namespace PluginForRevit2022.Core
         public static List<FamilySymbol> TitleBlockSymbols(Document doc) =>
             new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol)).OfCategory(BuiltInCategory.OST_TitleBlocks)
                 .Cast<FamilySymbol>()
-                .OrderBy(s => s.FamilyName, StringComparer.CurrentCultureIgnoreCase)
-                .ThenBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase)
+                .OrderBy(s => s.FamilyName, NaturalOrder.Instance)
+                .ThenBy(s => s.Name, NaturalOrder.Instance)
                 .ToList();
 
         /// <summary>Список основных надписей; measure — размер листа измеряется пробной расстановкой (с откатом).</summary>

@@ -79,7 +79,7 @@ namespace PluginForRevit2022
                 SessionWindows.Inform("place-detectors-result", "Извещатели", (string)DetectorPlacementOperations.Place(doc, request)["summary"]);
                 return Result.Succeeded;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!(ex is RevitTransactionException) && !(ex is OperationCanceledException))
             {
                 TaskDialog.Show("Извещатели", ex.Message);
                 return Result.Failed;

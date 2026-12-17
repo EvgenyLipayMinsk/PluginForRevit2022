@@ -95,9 +95,8 @@ namespace PluginForRevit2022.Core
             Validate(doc, changes, sheets);
 
             List<Change> toApply = changes.Where(c => c.Status == "renamed").ToList();
-            using (var transaction = new Transaction(doc, sheets ? "AerBIM: переименовать листы" : "AerBIM: переименовать виды"))
+            using (var transaction = ModelTransaction.Start(doc, sheets ? "AerBIM: переименовать листы" : "AerBIM: переименовать виды"))
             {
-                transaction.Start();
                 try
                 {
                     // Две фазы: сначала временные значения, затем итоговые —
@@ -115,18 +114,10 @@ namespace PluginForRevit2022.Core
                 }
                 catch (Exception ex)
                 {
-                    transaction.RollBack();
                     throw new InvalidOperationException("Revit отклонил переименование: " + ex.Message, ex);
                 }
 
-                if (request.DryRun || toApply.Count == 0)
-                {
-                    transaction.RollBack();
-                }
-                else if (transaction.Commit() != TransactionStatus.Committed)
-                {
-                    throw new InvalidOperationException("Revit не применил переименование.");
-                }
+                if (!request.DryRun && toApply.Count > 0) transaction.Commit();
             }
 
             int conflicts = changes.Count(c => c.Status == "conflict" || c.Status == "invalid");
@@ -263,13 +254,13 @@ namespace PluginForRevit2022.Core
             switch ((order ?? "number").ToLowerInvariant())
             {
                 case "name":
-                    return items.OrderBy(e => e.Name, NaturalComparer.Instance).ToList();
+                    return items.OrderBy(e => e.Name, NaturalOrder.Instance).ToList();
                 case "id":
                     return items.OrderBy(e => RevitIds.IdOf(e.Id)).ToList();
                 default:
                     return sheets
-                        ? items.OrderBy(e => ((ViewSheet)e).SheetNumber, NaturalComparer.Instance).ToList()
-                        : items.OrderBy(e => e.Name, NaturalComparer.Instance).ToList();
+                        ? items.OrderBy(e => ((ViewSheet)e).SheetNumber, NaturalOrder.Instance).ToList()
+                        : items.OrderBy(e => e.Name, NaturalOrder.Instance).ToList();
             }
         }
 
@@ -374,31 +365,6 @@ namespace PluginForRevit2022.Core
             else
             {
                 element.Name = value;
-            }
-        }
-
-        /// <summary>«АР-2» &lt; «АР-10».</summary>
-        private sealed class NaturalComparer : IComparer<string>
-        {
-            public static readonly NaturalComparer Instance = new NaturalComparer();
-            private static readonly Regex Chunks = new Regex(@"\d+|\D+");
-
-            public int Compare(string x, string y)
-            {
-                MatchCollection a = Chunks.Matches(x ?? string.Empty);
-                MatchCollection b = Chunks.Matches(y ?? string.Empty);
-                for (int i = 0; i < Math.Min(a.Count, b.Count); i++)
-                {
-                    string p = a[i].Value, q = b[i].Value;
-                    int result = char.IsDigit(p[0]) && char.IsDigit(q[0]) && p.Length < 19 && q.Length < 19
-                        ? long.Parse(p, CultureInfo.InvariantCulture).CompareTo(long.Parse(q, CultureInfo.InvariantCulture))
-                        : string.Compare(p, q, StringComparison.CurrentCultureIgnoreCase);
-                    if (result != 0)
-                    {
-                        return result;
-                    }
-                }
-                return a.Count.CompareTo(b.Count);
             }
         }
     }

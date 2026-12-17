@@ -72,7 +72,7 @@ namespace PluginForRevit2022.Core
     }
 
     /// <summary>Размеры на планах: между осями, между семействами и до стен/конструкций, включая связанные файлы.</summary>
-    internal static class DimensionOperations
+    internal static partial class DimensionOperations
     {
         private const double ParallelTolerance = 1e-3;
 

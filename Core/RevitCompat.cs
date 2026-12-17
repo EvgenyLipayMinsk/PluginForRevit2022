@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
+using Autodesk.Revit.UI;
 
 namespace PluginForRevit2022.Core
 {
@@ -165,6 +166,234 @@ namespace PluginForRevit2022.Core
             {
                 return spec?.TypeId;
             }
+        }
+
+        internal static int WorksetNumber(WorksetId id) => id.IntegerValue;
+
+        internal static IEnumerable<LinkElementId> TaggedElements(IndependentTag tag)
+        {
+#if REVIT2021
+            LinkElementId id = tag.TaggedElementId;
+            if (id != null && (id.HostElementId != ElementId.InvalidElementId || id.LinkedElementId != ElementId.InvalidElementId))
+                yield return id;
+#else
+            foreach (LinkElementId id in tag.GetTaggedElementIds()) yield return id;
+#endif
+        }
+
+        internal static IEnumerable<ElementId> TaggedLocalElements(IndependentTag tag)
+        {
+#if REVIT2021
+            ElementId id = tag.TaggedLocalElementId;
+            if (id != ElementId.InvalidElementId) yield return id;
+#else
+            foreach (ElementId id in tag.GetTaggedLocalElementIds()) yield return id;
+#endif
+        }
+
+        internal static void RequirePdfExport()
+        {
+#if REVIT2021
+            throw new NotSupportedException("В Revit 2021 нет API экспорта в PDF. Используйте печать или DWG.");
+#endif
+        }
+
+        internal static bool IsDarkRibbon()
+        {
+#if REVIT2024
+            try { return UIThemeManager.CurrentTheme == UITheme.Dark; }
+            catch (Exception ex) { PluginLog.Warn("ribbon.theme", ex.Message); }
+#endif
+            return false;
+        }
+
+        internal static Action SubscribeSelectionTracking(UIApplication app, Action<IEnumerable<ElementId>> changed, Action idle)
+        {
+#if REVIT2023 || REVIT2024
+            EventHandler<Autodesk.Revit.UI.Events.SelectionChangedEventArgs> handler = (_, args) => changed(args.GetSelectedElements());
+            app.SelectionChanged += handler;
+            return () => app.SelectionChanged -= handler;
+#else
+            EventHandler<Autodesk.Revit.UI.Events.IdlingEventArgs> handler = (_, args) => idle();
+            app.Idling += handler;
+            return () => app.Idling -= handler;
+#endif
+        }
+
+        internal static FilterRule StringFilterRule(string op, ElementId pid, string value)
+        {
+#if REVIT2021 || REVIT2022
+            switch (op)
+            {
+                case "equals": return ParameterFilterRuleFactory.CreateEqualsRule(pid, value, false);
+                case "not_equals": return ParameterFilterRuleFactory.CreateNotEqualsRule(pid, value, false);
+                case "contains": return ParameterFilterRuleFactory.CreateContainsRule(pid, value, false);
+                case "not_contains": return ParameterFilterRuleFactory.CreateNotContainsRule(pid, value, false);
+                case "begins_with": return ParameterFilterRuleFactory.CreateBeginsWithRule(pid, value, false);
+                case "not_begins_with": return ParameterFilterRuleFactory.CreateNotBeginsWithRule(pid, value, false);
+                case "ends_with": return ParameterFilterRuleFactory.CreateEndsWithRule(pid, value, false);
+                case "not_ends_with": return ParameterFilterRuleFactory.CreateNotEndsWithRule(pid, value, false);
+                case "greater": return ParameterFilterRuleFactory.CreateGreaterRule(pid, value, false);
+                case "less": return ParameterFilterRuleFactory.CreateLessRule(pid, value, false);
+            }
+#else
+            switch (op)
+            {
+                case "equals": return ParameterFilterRuleFactory.CreateEqualsRule(pid, value);
+                case "not_equals": return ParameterFilterRuleFactory.CreateNotEqualsRule(pid, value);
+                case "contains": return ParameterFilterRuleFactory.CreateContainsRule(pid, value);
+                case "not_contains": return ParameterFilterRuleFactory.CreateNotContainsRule(pid, value);
+                case "begins_with": return ParameterFilterRuleFactory.CreateBeginsWithRule(pid, value);
+                case "not_begins_with": return ParameterFilterRuleFactory.CreateNotBeginsWithRule(pid, value);
+                case "ends_with": return ParameterFilterRuleFactory.CreateEndsWithRule(pid, value);
+                case "not_ends_with": return ParameterFilterRuleFactory.CreateNotEndsWithRule(pid, value);
+                case "greater": return ParameterFilterRuleFactory.CreateGreaterRule(pid, value);
+                case "less": return ParameterFilterRuleFactory.CreateLessRule(pid, value);
+            }
+#endif
+            throw new ArgumentException($"Оператор «{op}» не подходит для текста: equals, not_equals, contains, not_contains, begins_with, ends_with, has_value, has_no_value.");
+        }
+
+        internal static void ExportPdf(Document doc, List<ViewSheet> sheets, string folder, bool combine, Func<string, string> safeFileName)
+        {
+#if REVIT2021
+            throw new NotSupportedException("В Revit 2021 нет API экспорта в PDF.");
+#else
+            if (combine)
+            {
+                var options = new PDFExportOptions { Combine = true, FileName = safeFileName(doc.Title) };
+                if (!doc.Export(folder, sheets.Select(s => s.Id).ToList(), options)) throw new InvalidOperationException("Revit не выгрузил PDF.");
+                return;
+            }
+            foreach (ViewSheet sheet in sheets)
+            {
+                var options = new PDFExportOptions { Combine = true, FileName = safeFileName($"{sheet.SheetNumber} - {sheet.Name}") };
+                if (!doc.Export(folder, new List<ElementId> { sheet.Id }, options)) throw new InvalidOperationException($"Revit не выгрузил лист {sheet.SheetNumber}.");
+            }
+#endif
+        }
+
+#if REVIT2021
+        internal const bool SupportsPipeTagRotation = false;
+        internal const bool SupportsMultiReferenceTags = false;
+#else
+        internal const bool SupportsPipeTagRotation = true;
+        internal const bool SupportsMultiReferenceTags = true;
+#endif
+
+        /// <summary>Категории приборов, к которым идут ответвления труб; OST_FireProtection появилась в Revit 2022.</summary>
+        internal static readonly BuiltInCategory[] PipeDeviceCategories =
+        {
+            BuiltInCategory.OST_MechanicalEquipment, BuiltInCategory.OST_PlumbingFixtures, BuiltInCategory.OST_Sprinklers,
+            BuiltInCategory.OST_SpecialityEquipment, BuiltInCategory.OST_ElectricalEquipment,
+#if !REVIT2021
+            BuiltInCategory.OST_FireProtection,
+#endif
+        };
+
+        internal static IndependentTag CreatePipeTag(Document doc, ElementId typeId, ElementId viewId,
+            Element pipe, XYZ head, double rotation, bool riser)
+        {
+            TagOrientation orientation = TagOrientation.Horizontal;
+            if (!riser && Math.Abs(rotation) > 1e-9)
+            {
+#if REVIT2021
+                if (Math.Abs(Math.Sin(rotation)) > Math.Abs(Math.Cos(rotation))) orientation = TagOrientation.Vertical;
+#else
+                orientation = TagOrientation.AnyModelDirection;
+#endif
+            }
+            return IndependentTag.Create(doc, typeId, viewId, new Reference(pipe), false, orientation, head);
+        }
+
+        internal static IReadOnlyList<XYZ> AnnotationTagEnds(IndependentTag tag)
+        {
+            if (!tag.HasLeader || tag.LeaderEndCondition != LeaderEndCondition.Free)
+                return Array.Empty<XYZ>();
+#if REVIT2021
+            return new[] { tag.LeaderEnd };
+#else
+            return AnnotationVisibleTagReferences(tag).Select(tag.GetLeaderEnd).ToList();
+#endif
+        }
+
+#if !REVIT2021
+        private static IEnumerable<Reference> AnnotationVisibleTagReferences(IndependentTag tag)
+        {
+#if REVIT2022
+            return tag.GetTaggedReferences();
+#else
+            return tag.GetTaggedReferences().Where(tag.IsLeaderVisible);
+#endif
+        }
+#endif
+
+        internal static void MoveAnnotationTag(IndependentTag tag, XYZ head, bool addLeader, View view)
+        {
+            var ends = AnnotationTagEnds(tag);
+            if (addLeader)
+            {
+                tag.TagOrientation = TagOrientation.Horizontal;
+                tag.HasLeader = true;
+            }
+            tag.TagHeadPosition = head;
+            if (!tag.HasLeader) return;
+            XYZ right = view.RightDirection;
+            XYZ up = view.UpDirection;
+            XYZ Elbow(XYZ old) => head + up * (old - head).DotProduct(up) + right * ((old - head).DotProduct(right) * 0.5);
+#if REVIT2021
+            if (ends.Count > 0) tag.LeaderEnd = ends[0];
+            if (tag.HasElbow) tag.LeaderElbow = Elbow(tag.LeaderElbow);
+#else
+            int index = 0;
+            foreach (Reference reference in AnnotationVisibleTagReferences(tag))
+            {
+                if (index < ends.Count) tag.SetLeaderEnd(reference, ends[index]);
+                if (tag.HasLeaderElbow(reference))
+                    tag.SetLeaderElbow(reference, Elbow(tag.GetLeaderElbow(reference)));
+                index++;
+            }
+#endif
+        }
+
+        /// <summary>
+        /// Выноски марки. Revit 2022+: AddReferences добавляет остальные трубы (перегрузки Create со списком ссылок нет ни в одном SDK),
+        /// SetLeaderEnd(Reference, XYZ) задаёт конец каждой выноски. Revit 2021: одна труба и свойство LeaderEnd.
+        /// Возвращает число труб, оставшихся в марке (в 2021 всегда 1).
+        /// </summary>
+        internal static int ConfigurePipeTagLeaders(IndependentTag tag, IList<Element> pipes, IReadOnlyDictionary<long, XYZ> leaderEnds)
+        {
+#if REVIT2021
+            tag.HasLeader = true;
+            if (tag.CanLeaderEndConditionBeAssigned(LeaderEndCondition.Free)) tag.LeaderEndCondition = LeaderEndCondition.Free;
+            if (leaderEnds.TryGetValue(RevitIds.IdOf(pipes[0].Id), out XYZ end)) tag.LeaderEnd = end;
+            return 1;
+#else
+            if (pipes.Count > 1) tag.AddReferences(pipes.Skip(1).Select(pipe => new Reference(pipe)).ToList());
+            tag.HasLeader = true;
+            if (tag.CanLeaderEndConditionBeAssigned(LeaderEndCondition.Free)) tag.LeaderEndCondition = LeaderEndCondition.Free;
+            foreach (Reference reference in tag.GetTaggedReferences())
+                if (leaderEnds.TryGetValue(RevitIds.IdOf(reference.ElementId), out XYZ end))
+                    tag.SetLeaderEnd(reference, end);
+            return tag.GetTaggedReferences().Count;
+#endif
+        }
+
+        internal static double PipeTagRotation(IndependentTag tag)
+        {
+#if REVIT2021
+            return 0;
+#else
+            return tag.TagOrientation == TagOrientation.AnyModelDirection ? tag.RotationAngle : 0;
+#endif
+        }
+
+        internal static void SetPipeTagRotation(IndependentTag tag, double rotation, bool riser)
+        {
+#if !REVIT2021
+            if (!riser && tag.TagOrientation == TagOrientation.AnyModelDirection)
+                tag.RotationAngle = rotation;
+#endif
         }
     }
 }

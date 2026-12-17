@@ -176,7 +176,7 @@ namespace PluginForRevit2022
                     if (names.Count > 0) categories = string.Join(", ", names);
                 }
             }
-            catch (Exception) { /* параметр без привязки — категорий нет */ }
+            catch (Exception repositoryRuleException) { /* параметр без привязки — категорий нет */  PluginForRevit2022.Core.PluginLog.Warn("UserRemoveParameters.xaml.handled", repositoryRuleException.Message); }
             return new ParameterRow { Id = p.Id, SharedGuid = (p as SharedParameterElement)?.GuidValue, Name = p.Name, Kind = kind, Categories = categories };
         }
 
@@ -235,7 +235,7 @@ namespace PluginForRevit2022
                     probe.RollBack();
                 }
             }
-            catch (Exception) { /* проверка не удалась — предупредим при самом удалении */ }
+            catch (Exception repositoryRuleException) { /* проверка не удалась — предупредим при самом удалении */  PluginForRevit2022.Core.PluginLog.Warn("UserRemoveParameters.xaml.handled", repositoryRuleException.Message); }
 
             // Параметры, на которых держатся маркировка и кабельный журнал
             string floor = Core.MarkingSettings.CurrentJournal().FloorParameter;

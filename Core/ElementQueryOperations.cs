@@ -166,7 +166,7 @@ namespace PluginForRevit2022.Core
             if (doc.GetElement(material.StructuralAssetId) is PropertySetElement structural)
             {
                 StructuralAsset asset = structural.GetStructuralAsset();
-                result["densityKgM3"] = Math.Round(asset.Density / CubicFeetToM3, 1);
+                result["densityKgM3"] = Math.Round(asset.Density / CubicFeetToM3, 1, System.MidpointRounding.ToEven);
             }
             return result;
         }
@@ -213,8 +213,8 @@ namespace PluginForRevit2022.Core
                 ["materials"] = totals.OrderByDescending(t => t.Value.volume).Select(t => new Dictionary<string, object>
                 {
                     ["material"] = t.Key,
-                    ["areaM2"] = Math.Round(t.Value.area * SquareFeetToM2, 2),
-                    ["volumeM3"] = Math.Round(t.Value.volume * CubicFeetToM3, 3),
+                    ["areaM2"] = Math.Round(t.Value.area * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                    ["volumeM3"] = Math.Round(t.Value.volume * CubicFeetToM3, 3, System.MidpointRounding.ToEven),
                     ["elements"] = t.Value.elements.Count,
                 }).ToList(),
             };

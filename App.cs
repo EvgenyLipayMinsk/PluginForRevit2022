@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using PluginForRevit2022.Core;
 using Autodesk.Revit.UI;
 using PluginForRevit2022.UI;
 
@@ -14,6 +16,13 @@ namespace PluginForRevit2022
         }
 
         public Result OnStartup(UIControlledApplication application)
+        {
+            DependencyResolver.Register();
+            return StartUp(application);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private Result StartUp(UIControlledApplication application)
         {
             Core.PluginLog.Cleanup();
             Core.PluginLog.Info("revit.startup", $"{application.ControlledApplication.VersionName} {application.ControlledApplication.VersionBuild} | плагин " +

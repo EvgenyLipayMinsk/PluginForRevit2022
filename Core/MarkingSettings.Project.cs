@@ -79,10 +79,7 @@ namespace PluginForRevit2022.Core
                     string.Join(", ", entries.Select(entry => RevitIds.IdOf(entry.Storage.Id))) + ".");
             var stored = entries[0];
             string json = stored.Entity.Get<string>("Settings");
-            var account = SettingsSerializer().Deserialize<MarkingAccount>(json);
-            if (account == null || account.Families == null || account.Journal == null ||
-                account.LevelFloors == null || account.WorksetComments == null)
-                throw new InvalidOperationException("Общий профиль маркировки повреждён. Проверьте настройки проекта.");
+            MarkingAccount account = ParseSettings(json, $"Общий профиль маркировки (ID {RevitIds.IdOf(stored.Storage.Id)})", true);
             return new ProjectProfile { Storage = stored.Storage.Id, Revision = stored.Entity.Get<int>("Revision"), Account = account };
         }
 
@@ -91,6 +88,7 @@ namespace PluginForRevit2022.Core
             if (HasProjectProfile) throw new InvalidOperationException("Общий профиль уже создан. Обновите настройки проекта.");
             var doc = _scope?.Document ?? throw new InvalidOperationException("Откройте проект Revit.");
             MarkingAccount local = ReadLocalAccount();
+            RequireWritableProfile(local);
             string prefix = LevelKey(doc, "");
             Dictionary<string, string> Import(Dictionary<string, string> values) => values
                 .Where(pair => pair.Key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
@@ -109,7 +107,9 @@ namespace PluginForRevit2022.Core
         private static MarkingAccount CopyAccount(MarkingAccount account)
         {
             var serializer = SettingsSerializer();
-            return serializer.Deserialize<MarkingAccount>(serializer.Serialize(account));
+            MarkingAccount copy = serializer.Deserialize<MarkingAccount>(serializer.Serialize(account));
+            copy.ReadReport = account.ReadReport;
+            return copy;
         }
 
         private static void SaveProject(MarkingAccount account)
@@ -117,12 +117,15 @@ namespace PluginForRevit2022.Core
             Document doc = _scope?.Document;
             if (doc == null || doc.IsFamilyDocument || doc.IsReadOnly)
                 throw new InvalidOperationException("Для записи настроек откройте проект Revit с правом редактирования.");
+            RequireWritableProfile(account);
+            ProjectProfile expected = EffectiveProject;
+            RequireWritableProfile(expected?.Account);
+            account.SchemaVersion = CurrentSchemaVersion;
             account.Journal.Validate();
             account.Families = Clean(account.Families);
             account.LastMarking.Clear();
             var serializer = SettingsSerializer();
             string json = serializer.Serialize(account);
-            ProjectProfile expected = EffectiveProject;
             if (expected != null && json == serializer.Serialize(expected.Account)) return;
 
             // При создании единственного профиля заимствуем уже существующий элемент модели.
@@ -131,6 +134,7 @@ namespace PluginForRevit2022.Core
             if (owner == null) throw new InvalidOperationException("В проекте недоступны сведения о проекте.");
             ModelEditAccess.Require(doc, new[] { owner });
             ProjectProfile actual = ReadProject(doc);
+            RequireWritableProfile(actual?.Account);
             if (actual?.Storage != expected?.Storage || actual?.Revision != expected?.Revision)
                 throw new InvalidOperationException("Настройки проекта изменились. Перечитайте модель и откройте настройки заново.");
 

@@ -12,6 +12,7 @@ namespace PluginForRevit2022.Core
         public static Dictionary<string, object> Delete(Document doc, List<long> ids, bool dryRun)
         {
             List<Element> elements = OpsCommon.Elements(doc, ids);
+            var byCategory = elements.GroupBy(e => e.Category?.Name ?? "—").ToDictionary(g => g.Key, g => g.Count());
             int total;
             using (var transaction = new Transaction(doc, "AerBIM: удалить элементы"))
             {
@@ -25,7 +26,7 @@ namespace PluginForRevit2022.Core
                 ["requested"] = elements.Count,
                 ["deletedTotal"] = total,
                 ["dependents"] = total - elements.Count,
-                ["byCategory"] = elements.GroupBy(e => e.Category?.Name ?? "—").ToDictionary(g => g.Key, g => g.Count()),
+                ["byCategory"] = byCategory,
                 ["summary"] = OpsCommon.Summary(dryRun, $"будет удалено {elements.Count} элементов и зависимых {total - elements.Count}", $"Удалено элементов: {total}."),
             };
         }
@@ -285,7 +286,7 @@ namespace PluginForRevit2022.Core
                 foreach (Element element in elements)
                 {
                     Parameter parameter = element.get_Parameter(BuiltInParameter.ELEM_PARTITION_PARAM);
-                    if (parameter == null || parameter.IsReadOnly || !parameter.Set(target.Id.IntegerValue))
+                    if (parameter == null || parameter.IsReadOnly || !parameter.Set(RevitCompat.WorksetNumber(target.Id)))
                     {
                         failures.Add($"id {RevitIds.IdOf(element.Id)}: рабочий набор не меняется");
                         continue;

@@ -88,8 +88,8 @@ namespace PluginForRevit2022.Core.Clashes
                 using (var source = Image.FromFile(path))
                 {
                     double scale = Math.Min(320.0 / source.Width, 180.0 / source.Height);
-                    width = Math.Max(1, (int)Math.Round(source.Width * scale));
-                    height = Math.Max(1, (int)Math.Round(source.Height * scale));
+                    width = Math.Max(1, (int)Math.Round(source.Width * scale, System.MidpointRounding.ToEven));
+                    height = Math.Max(1, (int)Math.Round(source.Height * scale, System.MidpointRounding.ToEven));
                 }
                 var picture = ws.Drawings.AddPicture("Clash_" + row, new FileInfo(path));
                 picture.SetSize(width, height);

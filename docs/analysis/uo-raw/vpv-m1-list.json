@@ -1,0 +1,1975 @@
+{
+  "total": 123,
+  "returned": 123,
+  "elements": [
+    {
+      "id": 10284606,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10284608,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317182,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317187,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317188,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317189,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317192,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317208,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317209,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317212,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317213,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317214,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317215,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317216,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317224,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317225,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317226,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317227,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317231,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317232,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317233,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317234,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317235,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317236,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10317237,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10322882,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10322891,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10322892,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323032,
+      "category": "Текстовые примечания",
+      "family": "Текст",
+      "type": "Текст 2,5 с рамкой",
+      "name": "Текст 2,5 с рамкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Текст 2,5 с рамкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323043,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "name": "Стояк - Сокращение системы, комментарий, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Стояк - Сокращение системы, комментарий, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323049,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "name": "Стояк - Сокращение системы, комментарий, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Стояк - Сокращение системы, комментарий, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323058,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323071,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323073,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323078,
+      "category": "Текстовые примечания",
+      "family": "Текст",
+      "type": "Текст 2,5 с рамкой",
+      "name": "Текст 2,5 с рамкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Текст 2,5 с рамкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323079,
+      "category": "Текстовые примечания",
+      "family": "Текст",
+      "type": "Текст 2,5 с рамкой",
+      "name": "Текст 2,5 с рамкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Текст 2,5 с рамкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323111,
+      "category": "Текстовые примечания",
+      "family": "Текст",
+      "type": "Текст 2,5 с рамкой",
+      "name": "Текст 2,5 с рамкой",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Текст 2,5 с рамкой",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323120,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "name": "Стояк - Сокращение системы, комментарий, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Стояк - Сокращение системы, комментарий, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323122,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Стояк - Сокращение системы, комментарий, диаметр",
+      "name": "Стояк - Сокращение системы, комментарий, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Стояк - Сокращение системы, комментарий, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323125,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323126,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323127,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323518,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323557,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323624,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323853,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323906,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323908,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323911,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323952,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323954,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323967,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323968,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323969,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323970,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323971,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323972,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323973,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323975,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323979,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323980,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323981,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323989,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323996,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10323997,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324001,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324002,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324016,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324019,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324020,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324029,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324194,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324236,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324240,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324246,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324262,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324264,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324266,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324267,
+      "category": "Марки труб",
+      "family": "Марка труб",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324306,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324307,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324309,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324310,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324319,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324769,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324886,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324887,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10324888,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325315,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325353,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325892,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325936,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325952,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325961,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325965,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325977,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325981,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325985,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10325990,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326005,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326010,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326087,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326213,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326214,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326216,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326217,
+      "category": "Марки труб",
+      "family": "Марка труб с поворотом",
+      "type": "Сокращение системы, диаметр",
+      "name": "Сокращение системы, диаметр",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Сокращение системы, диаметр",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326234,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326312,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326807,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326855,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326867,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326874,
+      "category": "Размеры",
+      "family": "Стиль линейных размеров",
+      "type": "Основной 2.5 мм_Округление до 10 мм",
+      "name": "Основной 2.5 мм_Округление до 10 мм",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Основной 2.5 мм_Округление до 10 мм",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10326905,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327002,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327006,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327010,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327014,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327018,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327022,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327026,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327030,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327034,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    },
+    {
+      "id": 10327038,
+      "category": "Высотные отметки",
+      "family": "Высотные отметки",
+      "type": "Фасад - Вниз - Проектная",
+      "name": "Фасад - Вниз - Проектная",
+      "link": null,
+      "values": {
+        "Тип": {
+          "value": "Фасад - Вниз - Проектная",
+          "storage": "ElementId",
+          "isType": false,
+          "readOnly": false
+        }
+      }
+    }
+  ],
+  "warnings": []
+}

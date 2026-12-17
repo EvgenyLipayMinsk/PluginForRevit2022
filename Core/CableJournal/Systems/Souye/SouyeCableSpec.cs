@@ -1,4 +1,5 @@
 using System;
+using PluginForRevit2022.Core;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -144,7 +145,7 @@ namespace ARBM.CableJournalExporter.Systems.Souye.Models
         public static string FormatCrossSection(double crossSection)
         {
             // Округляем в большую сторону до 2 знаков после запятой
-            double rounded = Math.Ceiling(crossSection * 100) / 100.0;
+            double rounded = Rounding.CrossSectionUp(crossSection);
             return rounded.ToString("F2", System.Globalization.CultureInfo.CurrentCulture);
         }
     }

@@ -115,7 +115,7 @@ namespace PluginForRevit2022
             {
                 return Result.Cancelled;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!(ex is RevitTransactionException) && !(ex is OperationCanceledException))
             {
                 TaskDialog.Show("Маркировка", ex.Message);
                 return Result.Failed;
@@ -174,7 +174,7 @@ namespace PluginForRevit2022
                 TaskDialog.Show(SouyeRouteLayoutException.DialogTitle, ex.Message);
                 return Result.Failed;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!(ex is RevitTransactionException) && !(ex is OperationCanceledException))
             {
                 TaskDialog.Show("Маркировка", ex.Message);
                 return Result.Failed;
@@ -237,9 +237,10 @@ namespace PluginForRevit2022
                         uiDoc.RefreshActiveView();
                     }
                 }
-                catch (Autodesk.Revit.Exceptions.OperationCanceledException)
+                catch (Autodesk.Revit.Exceptions.OperationCanceledException repositoryRuleException)
                 {
                     // Esc — конец выбора.
+                    PluginForRevit2022.Core.PluginLog.Info("CmdMarkDevices.handled", repositoryRuleException.Message);
                 }
                 finally
                 {
@@ -455,9 +456,10 @@ namespace PluginForRevit2022
                 Put(_comments, last, "comments");
                 Put(_start, last, "start");
             }
-            catch (Exception)
+            catch (Exception repositoryRuleException)
             {
                 // Повреждённый файл не должен мешать работе: окно откроется со значениями по умолчанию.
+                PluginForRevit2022.Core.PluginLog.Warn("CmdMarkDevices.handled", repositoryRuleException.Message);
             }
         }
 
@@ -476,9 +478,10 @@ namespace PluginForRevit2022
                     ["start"] = _start.Text,
                 });
             }
-            catch (Exception)
+            catch (Exception repositoryRuleException)
             {
                 // Не удалось записать настройки: маркировка всё равно выполняется.
+                PluginForRevit2022.Core.PluginLog.Warn("CmdMarkDevices.handled", repositoryRuleException.Message);
             }
         }
 

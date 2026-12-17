@@ -35,35 +35,49 @@ namespace PluginForRevit2022.Core
                 var unavailable = new Dictionary<string, object>
                 {
                     ["recordNumber"] = index + 1, ["records"] = records.Count, ["start"] = record.StartPoint, ["end"] = record.EndPoint,
-                    ["rawLengthM"] = null, ["afterCoefficientM"] = null, ["roundingM"] = null, ["beforeLineReserveM"] = null,
-                    ["lineReserveM"] = null, ["finalLengthM"] = null, ["concealedM"] = null, ["trayM"] = null,
+                    ["concealedM"] = null, ["trayM"] = null,
                     ["fallback"] = record.IsFallbackForLength, ["warnings"] = messages,
                     ["summary"] = record.RouteStatus == CableRouteStatus.Unconfirmed
                         ? JournalRecordText.DescribeFailure(record.RouteFailure) : "Для записи нет длины.",
                 };
+                AddLengthBreakdown(unavailable, null, null, null, null, null, null);
                 CableJournalOperations.AddRouteStatus(unavailable, record);
                 AddTrace(unavailable, null, args);
                 return unavailable;
             }
             double final = Number(record.Length), reserve = MarkingSettings.LineReserveM();
-            double factor = MarkingSettings.CableFactor((args.String("system") ?? "").Trim().ToLowerInvariant());
+            double factor = record.CorrectionFactor;
+            double rounded = record.RawLengthMeters.HasValue
+                ? Rounding.CableLengthM(record.RawLengthMeters.Value * factor) : final - reserve;
             var installation = (record.InstallationLengths ?? new CableInstallationLengths(0, 0)).Allocate(final);
             var result = new Dictionary<string, object>
             {
                 ["recordNumber"] = index + 1, ["records"] = records.Count, ["start"] = record.StartPoint, ["end"] = record.EndPoint,
-                ["rawLengthM"] = record.RawLengthMeters, ["correctionFactor"] = factor,
-                ["afterCoefficientM"] = record.RawLengthMeters == null ? null : (object)(record.RawLengthMeters.Value * factor),
-                ["roundingM"] = record.RawLengthMeters == null ? null : (object)(final - reserve - record.RawLengthMeters.Value * factor),
-                ["beforeLineReserveM"] = final - reserve, ["lineReserveM"] = reserve, ["finalLengthM"] = final,
                 ["concealedM"] = installation.Concealed, ["trayM"] = installation.Tray, ["fallback"] = record.IsFallbackForLength,
 
                 ["warnings"] = messages,
                 ["summary"] = record.RawLengthMeters == null ? "Фиксированная служебная длина: геометрический маршрут для этой записи не рассчитывается." :
                     "Исходная длина → коэффициент → округление вверх → запас на строку. Точки — геометрия расчётного графа в мм во внутренних координатах Revit. ID отсутствует у служебных связей. При fallback путь может включать мост либо использовать прямое расстояние.",
             };
+            AddLengthBreakdown(result, record.LengthRule, record.RawLengthMeters, factor, rounded, reserve, final);
             CableJournalOperations.AddRouteStatus(result, record);
             AddTrace(result, record.RouteTrace, args);
             return result;
+        }
+
+        internal static void AddLengthBreakdown(Dictionary<string, object> result, CableLengthRule? rule,
+            double? raw, double? factor, double? rounded, double? reserve, double? final)
+        {
+            double? corrected = raw * factor;
+            result["rule"] = rule?.ToString().ToLowerInvariant();
+            result["rawLengthM"] = raw;
+            result["correctionFactor"] = factor;
+            result["afterCoefficientM"] = corrected;
+            result["roundedLengthM"] = rounded;
+            result["roundingM"] = rounded - corrected;
+            result["beforeLineReserveM"] = rounded;
+            result["lineReserveM"] = reserve;
+            result["finalLengthM"] = final;
         }
 
         internal static void AddTrace(Dictionary<string, object> result, List<RouteTraceSegment> trace, McpArgs args)

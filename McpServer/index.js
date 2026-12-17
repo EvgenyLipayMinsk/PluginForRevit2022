@@ -13,7 +13,8 @@
 // stdout belongs to the MCP protocol: log only to stderr.
 
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, statSync, watch } from "node:fs";
 import { join } from "node:path";
 import WebSocket from "ws";
 import { prepareArguments } from "./arguments.js";
@@ -36,8 +37,39 @@ function getPort() {
 }
 
 const PORT = getPort();
-const TOOLS = JSON.parse(readFileSync(new URL("./tools.json", import.meta.url), "utf8")).tools;
-const TOOLS_BY_NAME = new Map(TOOLS.map((tool) => [tool.name, tool]));
+// tools.json перечитывается на лету: процесс node живёт столько же, сколько сессия клиента,
+// и без этого новые инструменты и параметры были бы видны только после перезапуска сессии.
+const TOOLS_URL = new URL("./tools.json", import.meta.url);
+let TOOLS = [];
+let TOOLS_BY_NAME = new Map();
+let toolsStamp = "";
+let toolsHash = "";
+let toolsLoadedAt = null;
+
+/** Возвращает true, если набор инструментов изменился. Битый файл: остаётся прежний список, причина в stderr. */
+function reloadTools(force = false) {
+  try {
+    const st = statSync(TOOLS_URL);
+    const stamp = `${st.mtimeMs}:${st.size}`;
+    if (!force && stamp === toolsStamp) return false;
+    const text = readFileSync(TOOLS_URL, "utf8");
+    const tools = JSON.parse(text).tools;
+    if (!Array.isArray(tools) || tools.some((t) => !t || typeof t.name !== "string")) throw new Error("no tools array");
+    toolsStamp = stamp;
+    const hash = createHash("sha256").update(text).digest("hex").slice(0, 12);
+    const changed = hash !== toolsHash;
+    TOOLS = tools;
+    TOOLS_BY_NAME = new Map(tools.map((tool) => [tool.name, tool]));
+    toolsHash = hash;
+    toolsLoadedAt = new Date().toISOString();
+    if (changed) console.error(`[aerbim] tools.json loaded: ${tools.length} tools, hash ${hash}`);
+    return changed;
+  } catch (err) {
+    console.error(`[aerbim] tools.json reload failed, keeping previous list (${TOOLS.length} tools): ${err.message || err}`);
+    return false;
+  }
+}
+reloadTools(true);
 
 class RevitConnection {
   constructor(port) {
@@ -83,7 +115,7 @@ class RevitConnection {
         const problem = res.statusCode === 401
           ? "Неверный токен Revit MCP (401). Перезапустите MCP-сервер или нажмите «Сброс MCP»."
           : res.statusCode === 409
-            ? "Revit add-in already has another MCP connection (409). Press 'Сброс MCP' in Revit and try again."
+            ? "Revit add-in has reached the limit of simultaneous MCP connections (409). Close unused Claude/Codex sessions or press 'Сброс MCP' in Revit and try again."
             : `Revit add-in rejected the connection (HTTP ${res.statusCode}).`;
         reject(new Error(problem));
       });
@@ -178,15 +210,19 @@ class RevitConnection {
 }
 
 const revit = new RevitConnection(PORT);
-const server = new Server({ name: "aerbim-revit", version: "0.2.0" }, { capabilities: { tools: {} } });
+const server = new Server({ name: "aerbim-revit", version: "0.2.0" }, { capabilities: { tools: { listChanged: true } } });
 
-server.setRequestHandler(ListToolsRequestSchema, async () => ({
+server.setRequestHandler(ListToolsRequestSchema, async () => {
+  reloadTools();
+  return {
   tools: TOOLS.map(({ name, title, description, inputSchema, annotations }) => ({
     name, title, description, inputSchema, annotations,
   })),
-}));
+  };
+});
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
+  reloadTools();
   const tool = TOOLS_BY_NAME.get(request.params.name);
   if (!tool) {
     return { isError: true, content: [{ type: "text", text: `Unknown tool: ${request.params.name}` }] };
@@ -194,9 +230,13 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   try {
     const args = prepareArguments(tool, request.params.arguments);
     // Долгие инструменты задают свой лимит; пакет по видам получает его на каждый вид.
-    const timeoutMs = tool.timeoutSeconds
+    let timeoutMs = tool.timeoutSeconds
       ? tool.timeoutSeconds * 1000 * Math.max(1, (Array.isArray(args.views) ? args.views.length : Array.isArray(args.toViews) ? args.toViews.length : 1))
       : COMMAND_TIMEOUT_MS;
+    // Явный бюджет timeLimitSec больше лимита инструмента: ждём его плюс минуту на планирование и ответ,
+    // иначе MCP бросает ожидание, а Revit продолжает работу.
+    if (Number.isFinite(args.timeLimitSec) && args.timeLimitSec > 0)
+      timeoutMs = Math.max(timeoutMs, (args.timeLimitSec + 60) * 1000);
     const data = await revit.send(tool.command || tool.name, args, timeoutMs);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
   } catch (err) {
@@ -205,4 +245,21 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 });
 
 await server.connect(new StdioServerTransport());
-console.error(`[aerbim] MCP server ready: ${TOOLS.length} tools, Revit add-in port ${PORT}`);
+
+// Клиент узнаёт об изменении списка: перечитываем по событию файла (с дебаунсом) и шлём list_changed.
+let reloadTimer = null;
+function scheduleReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(async () => {
+    if (!reloadTools()) return;
+    try { await server.sendToolListChanged(); } catch (err) { console.error("[aerbim] list_changed not sent:", err.message || err); }
+  }, 300);
+}
+try {
+  watch(new URL(".", TOOLS_URL), { persistent: false }, (_event, file) => { if (!file || file === "tools.json") scheduleReload(); });
+} catch (err) {
+  console.error("[aerbim] tools.json watch unavailable:", err.message || err);
+}
+setInterval(scheduleReload, 30000).unref(); // запасной путь, если события файловой системы потерялись
+
+console.error(`[aerbim] MCP server ready: ${TOOLS.length} tools (hash ${toolsHash}), Revit add-in port ${PORT}`);

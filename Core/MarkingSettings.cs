@@ -148,11 +148,22 @@ namespace PluginForRevit2022.Core
         }
     }
 
+    internal enum SettingsReadStatus { Missing, Ok, Corrupt, Newer }
+
+    internal sealed class SettingsReadReport
+    {
+        public SettingsReadStatus Status { get; set; }
+        public int SchemaVersion { get; set; } = 1;
+        public List<string> Defaults { get; } = new List<string>();
+    }
+
     /// <summary>Содержимое файла профиля. Файл можно передать другому пользователю; паролей и логинов нет.</summary>
     public sealed class MarkingAccount
     {
         public string Name { get; set; }
         public int Version { get; set; } = 1;
+        public int SchemaVersion { get; set; } = 1;
+        internal SettingsReadReport ReadReport { get; set; }
         public List<FamilySetting> Families { get; set; } = new List<FamilySetting>();
         /// <summary>Последние значения окна маркировки.</summary>
         public Dictionary<string, string> LastMarking { get; set; } = new Dictionary<string, string>();
@@ -175,7 +186,10 @@ namespace PluginForRevit2022.Core
     internal sealed partial class MarkingSettings
     {
         private const string DefaultProfile = "Основной";
+        internal const int CurrentSchemaVersion = 2;
         private readonly Dictionary<string, FamilySetting> _families;
+        private static readonly object SettingsReadLogSync = new object();
+        private static string _lastSettingsReadLog;
 
         private MarkingSettings(IEnumerable<FamilySetting> families)
         {
@@ -245,8 +259,9 @@ namespace PluginForRevit2022.Core
         public static void Create(string path)
         {
             string name = Path.GetFileNameWithoutExtension(path);
-            AddEntry(name, path);
+            AddEntry(name, path, dryRun: true);
             WriteFile(path, new MarkingAccount { Name = name });
+            AddEntry(name, path);
         }
 
         /// <summary>Подключает полученный файл профиля; он становится текущим.</summary>
@@ -315,38 +330,137 @@ namespace PluginForRevit2022.Core
         private static MarkingAccount ReadLocalAccount()
         {
             ProfileEntry current = Current();
-            return File.Exists(current.FilePath) ? Parse(current.FilePath) : new MarkingAccount { Name = current.Name };
+            if (File.Exists(current.FilePath)) return Parse(current.FilePath);
+            var account = new MarkingAccount
+            {
+                Name = current.Name,
+                ReadReport = new SettingsReadReport { Status = SettingsReadStatus.Missing },
+            };
+            LogSettingsRead(current.Name, account.ReadReport);
+            return account;
         }
 
         private static MarkingAccount Parse(string path)
         {
+            return ParseSettings(File.ReadAllText(path), $"Файл профиля «{path}»", false);
+        }
+
+        private static MarkingAccount ParseSettings(string json, string source, bool project, bool log = true)
+        {
             try
             {
-                string json = File.ReadAllText(path);
-                MarkingAccount account = new JavaScriptSerializer().Deserialize<MarkingAccount>(json);
-                if (account?.Families == null) throw new FormatException("нет списка семейств");
+                var serializer = SettingsSerializer();
+                if (!(serializer.DeserializeObject(json) is Dictionary<string, object> raw))
+                    throw new FormatException("поле Settings: ожидается объект JSON.");
+                var fields = new Dictionary<string, object>(raw, StringComparer.OrdinalIgnoreCase);
+                var invalid = new List<string>();
+                if (!fields.TryGetValue("Families", out object families) || !(families is Array)) invalid.Add("Families");
+                int schema = 1;
+                if (fields.TryGetValue("SchemaVersion", out object version))
+                {
+                    if (!(version is int actual) || actual < 1) invalid.Add("SchemaVersion");
+                    else schema = actual;
+                }
+                foreach (string field in new[] { "Journal", "LevelFloors", "WorksetComments", "LastMarking" })
+                {
+                    if (fields.TryGetValue(field, out object value) && !(value is Dictionary<string, object>) &&
+                        (value != null || (project && field != "LastMarking")))
+                        invalid.Add(field);
+                }
+                if (invalid.Count > 0) throw new FormatException("отсутствуют или повреждены поля: " + string.Join(", ", invalid) + ".");
+
+                fields.TryGetValue("Journal", out object journalValue);
+                var journalFields = journalValue is Dictionary<string, object> journalValues
+                    ? new Dictionary<string, object>(journalValues, StringComparer.OrdinalIgnoreCase)
+                    : new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+                var journalDefaults = new JournalSettings();
+                // Явное null в числовых и логических полях означает отсутствие настройки.
+                if (journalValue is Dictionary<string, object>)
+                {
+                    foreach (var property in typeof(JournalSettings).GetProperties())
+                        if (journalFields.TryGetValue(property.Name, out object value) && value == null)
+                            journalFields[property.Name] = property.GetValue(journalDefaults);
+                    fields["Journal"] = journalFields;
+                }
+
+                MarkingAccount account = serializer.Deserialize<MarkingAccount>(serializer.Serialize(fields));
                 if (account.LastMarking == null) account.LastMarking = new Dictionary<string, string>();
                 if (account.Journal == null) account.Journal = new JournalSettings();
                 if (account.LevelFloors == null) account.LevelFloors = new Dictionary<string, string>();
                 if (account.WorksetComments == null) account.WorksetComments = new Dictionary<string, string>();
-                // Профиль до «Параметра этажа»: выбор ЭОМ хранился в последней маркировке
-                if (json.IndexOf("\"FloorParameter\"", StringComparison.Ordinal) < 0
-                    && account.LastMarking.TryGetValue("standard", out string standard) && string.Equals(standard, "eom", StringComparison.OrdinalIgnoreCase))
+                if (!journalFields.ContainsKey("FloorParameter") &&
+                    account.LastMarking.TryGetValue("standard", out string standard) && string.Equals(standard, "eom", StringComparison.OrdinalIgnoreCase))
                     account.Journal.FloorParameter = "О_Этаж";
+
+                var report = new SettingsReadReport
+                {
+                    Status = schema > CurrentSchemaVersion ? SettingsReadStatus.Newer : SettingsReadStatus.Ok,
+                    SchemaVersion = schema,
+                };
+                foreach (var property in typeof(MarkingAccount).GetProperties().OrderBy(item => item.Name, StringComparer.Ordinal))
+                    if (property.Name != nameof(MarkingAccount.SchemaVersion) && property.Name != nameof(MarkingAccount.Version) &&
+                        (!fields.TryGetValue(property.Name, out object value) || value == null))
+                        report.Defaults.Add($"{property.Name} → {FormatDefault(property.GetValue(account))}");
+                foreach (var property in typeof(JournalSettings).GetProperties().OrderBy(item => item.Name, StringComparer.Ordinal))
+                {
+                    // Сверяемся с исходным JSON, а не с уже подставленными значениями.
+                    if (!(journalValue is Dictionary<string, object> originalJournal) ||
+                        !originalJournal.Any(pair => string.Equals(pair.Key, property.Name, StringComparison.OrdinalIgnoreCase) && pair.Value != null))
+                        report.Defaults.Add($"Journal.{property.Name} → {FormatDefault(property.GetValue(account.Journal))}");
+                }
+                account.SchemaVersion = schema;
+                account.ReadReport = report;
+                if (log) LogSettingsRead(source, report);
                 return account;
             }
             catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is FormatException)
             {
-                throw new InvalidOperationException($"Файл профиля не прочитан: {path}. {ex.Message}", ex);
+                string message = $"{source}: профиль повреждён (Corrupt), поле Settings. {ex.Message}";
+                if (log) PluginLog.Warn("settings.read", message);
+                throw new InvalidOperationException(message, ex);
             }
+        }
+
+        private static string FormatDefault(object value)
+        {
+            if (value is System.Collections.IDictionary || value is JournalSettings) return "настройки по умолчанию";
+            if (value is System.Collections.IList) return "пустой список";
+            return Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture) is string text && text.Length != 0
+                ? text : "пусто";
+        }
+
+        private static void LogSettingsRead(string source, SettingsReadReport report)
+        {
+            string details = $"{source} | {report.Status} | схема {report.SchemaVersion}" +
+                (report.Defaults.Count == 0 ? "" : " | подставлены умолчания: " + string.Join(", ", report.Defaults));
+            lock (SettingsReadLogSync)
+            {
+                if (_lastSettingsReadLog == details) return;
+                _lastSettingsReadLog = details;
+            }
+            if (report.Status == SettingsReadStatus.Newer || report.Defaults.Count != 0)
+                PluginLog.Warn("settings.read", details);
+            else PluginLog.Info("settings.read", details);
+        }
+
+        internal static string NewerProfileMessage(int schemaVersion) =>
+            $"Профиль сохранён более новой версией AerBIM Manager (схема {schemaVersion}). Обновите плагин, чтобы менять его.";
+
+        private static void RequireWritableProfile(MarkingAccount account)
+        {
+            if (account != null && account.SchemaVersion > CurrentSchemaVersion)
+                throw new InvalidOperationException(NewerProfileMessage(account.SchemaVersion));
         }
 
         private static void WriteFile(string path, MarkingAccount account)
         {
+            RequireWritableProfile(account);
+            if (File.Exists(path)) RequireWritableProfile(ParseSettings(File.ReadAllText(path), $"Файл профиля «{path}»", false, log: false));
             string folder = Path.GetDirectoryName(Path.GetFullPath(path));
             Directory.CreateDirectory(folder);
+            account.SchemaVersion = CurrentSchemaVersion;
             account.Families = Clean(account.Families);
-            File.WriteAllText(path, new JavaScriptSerializer().Serialize(account));
+            DiagnosticFiles.WriteAtomic(path, System.Text.Encoding.UTF8.GetBytes(SettingsSerializer().Serialize(account)), overwrite: true);
         }
 
         private static void StoreAccount(MarkingAccount account)
@@ -359,6 +473,8 @@ namespace PluginForRevit2022.Core
         {
             path = DiagnosticFiles.ExportTarget(path, "path", overwrite, ".json");
             MarkingAccount account = CopyAccount(ReadAccount());
+            RequireWritableProfile(account);
+            account.SchemaVersion = CurrentSchemaVersion;
             if (HasProjectProfile)
             {
                 string prefix = LevelKey(_scope.Document, "");
@@ -519,7 +635,7 @@ namespace PluginForRevit2022.Core
                 .WherePasses(new ElementMulticategoryFilter(categories)).Cast<FamilySymbol>().Select(s => s.FamilyName);
             return names.Concat(saved.Families.Select(f => f.Name))
                 .Distinct(StringComparer.CurrentCultureIgnoreCase)
-                .OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase)
+                .OrderBy(n => n, NaturalOrder.Instance)
                 .Select(n => saved._families.TryGetValue(n, out FamilySetting s)
                     ? new FamilySetting { Name = n, Bco = s.Bco, Aps = s.Aps, Security = s.Security, Souye = s.Souye, Zkps = s.Zkps }
                     : new FamilySetting { Name = n })
@@ -534,7 +650,7 @@ namespace PluginForRevit2022.Core
                 .WherePasses(new ElementMulticategoryFilter(categories)).Cast<FamilySymbol>()
                 .Select(s => $"{s.FamilyName} ({s.Category?.Name})")
                 .Distinct(StringComparer.CurrentCultureIgnoreCase)
-                .OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase).ToList();
+                .OrderBy(n => n, NaturalOrder.Instance).ToList();
         }
 
         /// <summary>Общие параметры экземпляров с «этаж» в имени и их устойчивые идентификаторы.</summary>
@@ -573,6 +689,9 @@ namespace PluginForRevit2022.Core
             ["profile"] = EffectiveProject?.Account.Name ?? Current().Name,
             ["scope"] = HasProjectProfile ? "project" : "local",
             ["revision"] = ProjectRevision,
+            ["settingsStatus"] = (account.ReadReport?.Status ?? SettingsReadStatus.Ok).ToString(),
+            ["defaults"] = account.ReadReport?.Defaults ?? new List<string>(),
+            ["schemaVersion"] = account.SchemaVersion,
             ["journal"] = account.Journal,
             ["profiles"] = Profiles().Select(p => new Dictionary<string, object> { ["name"] = p.Name, ["file"] = p.FilePath, ["current"] = p.IsCurrent }).ToList(),
             ["families"] = ForDocument(doc, new MarkingSettings(account.Families)).Select(f => new Dictionary<string, object> { ["name"] = f.Name, ["bco"] = f.Bco, ["aps"] = f.Aps, ["security"] = f.Security, ["souye"] = f.Souye, ["zkps"] = f.ZkpsOn }).ToList(),

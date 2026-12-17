@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
+using PluginForRevit2022.Core.Clashes;
+using static PluginForRevit2022.Core.Piping.PipeGeometry;
 
 namespace PluginForRevit2022.Core
 {
@@ -14,6 +16,9 @@ namespace PluginForRevit2022.Core
         public List<string> Links { get; set; } = new List<string>();
         public double MinVolumeCm3 { get; set; } = 50;
         public int Limit { get; set; } = 300;
+        public ICollection<ElementId> Selection { get; set; }
+        public int MaxElements { get; set; } = OperationBudget.DefaultMaxElements;
+        public double TimeLimitSec { get; set; } = OperationBudget.DefaultTimeLimitSec;
     }
 
     /// <summary>
@@ -47,6 +52,7 @@ namespace PluginForRevit2022.Core
             public Transform Transform;
             public XYZ Min, Max;
             public List<Solid> Solids;
+            public int Order;
             public string Key => (Link == null ? "host" : RevitIds.IdOf(Link.Id).ToString()) + ":" + RevitIds.IdOf(Element.Id);
         }
 
@@ -56,34 +62,67 @@ namespace PluginForRevit2022.Core
             List<string> namesB = request.CategoriesB != null && request.CategoriesB.Count > 0 ? request.CategoriesB : DefaultObstacles.ToList();
             double minVolume = request.MinVolumeCm3 / 28316.846592; // см³ → фут³
 
-            List<Item> groupA = Collect(doc, null, Transform.Identity, namesA, request.View);
-            var groupB = new List<Item>(Collect(doc, null, Transform.Identity, namesB, null));
-            var warnings = new List<string>();
-            if (request.IncludeLinks)
+            ValidateMaxElements(request.MaxElements);
+            var budget = new OperationBudget(request.TimeLimitSec);
+            bool byView = !string.IsNullOrWhiteSpace(request.View);
+            var selection = byView ? null : request.Selection;
+            bool bySelection = selection?.Count > 0;
+            string scope = bySelection ? "selection" : byView ? "view" : "project";
+
+            var sourceIds = Elements(doc, namesA, request.View, selection, null)?.ToElementIds() ?? Array.Empty<ElementId>();
+            var requestSelection = bySelection ? null : SelectionNeeded(sourceIds.Count, request.MaxElements, scope);
+            if (requestSelection != null) return requestSelection;
+            var groupA = new List<Item>();
+            int remainingA = sourceIds.Count;
+            foreach (ElementId id in sourceIds)
             {
-                List<RevitLinkInstance> links = request.Links != null && request.Links.Count > 0
-                    ? LinkScope.ResolveLinks(doc, request.Links, warnings) : LinkScope.LoadedLinks(doc);
-                foreach (RevitLinkInstance link in links)
+                if (budget.Expired) break;
+                remainingA--;
+                Item item = MakeItem(doc.GetElement(id), null, Transform.Identity);
+                if (item != null) groupA.Add(item);
+            }
+
+            var groupB = new List<Item>();
+            var warnings = new List<string>();
+            if (groupA.Count > 0 && !budget.Expired)
+            {
+                const double pad = 1e-8;
+                var margin = new XYZ(pad, pad, pad);
+                var scopeBounds = new Outline(
+                    new XYZ(groupA.Min(x => x.Min.X), groupA.Min(x => x.Min.Y), groupA.Min(x => x.Min.Z)) - margin,
+                    new XYZ(groupA.Max(x => x.Max.X), groupA.Max(x => x.Max.Y), groupA.Max(x => x.Max.Z)) + margin);
+                CollectObstacles(doc, null, Transform.Identity, namesB, scopeBounds, groupB, budget);
+                if (request.IncludeLinks && !budget.Expired)
                 {
-                    groupB.AddRange(Collect(link.GetLinkDocument(), link, link.GetTotalTransform(), namesB, null));
+                    List<RevitLinkInstance> links = request.Links != null && request.Links.Count > 0
+                        ? LinkScope.ResolveLinks(doc, request.Links, warnings) : LinkScope.LoadedLinks(doc);
+                    foreach (RevitLinkInstance link in links)
+                    {
+                        if (budget.Expired) break;
+                        CollectObstacles(link.GetLinkDocument(), link, link.GetTotalTransform(), namesB, scopeBounds, groupB, budget);
+                    }
                 }
             }
 
-            List<Item> sortedB = groupB.OrderBy(b => b.Min.X).ToList();
-            double[] startsB = sortedB.Select(b => b.Min.X).ToArray();
-            double maxWidthB = sortedB.Count == 0 ? 0 : sortedB.Max(b => b.Max.X - b.Min.X);
-
+            var index = new SpatialGrid<Item>();
+            foreach (Item b in groupB)
+            {
+                if (budget.Expired) break;
+                index.Add(b, b.Min.X, b.Min.Y, b.Max.X, b.Max.Y);
+            }
             var pairs = new List<Dictionary<string, object>>();
             var seen = new HashSet<string>();
-            int skipped = 0;
+            int skipped = 0, completed = 0;
             foreach (Item a in groupA)
             {
+                if (budget.Expired) break;
                 HashSet<string> connected = Connected(a.Element);
                 long hostOfA = a.Element is FamilyInstance fi && fi.Host != null ? RevitIds.IdOf(fi.Host.Id) : -1;
-                int index = LowerBound(startsB, a.Min.X - maxWidthB);
-                for (int i = index; i < sortedB.Count && sortedB[i].Min.X <= a.Max.X; i++)
+                var neighbors = index.Search(a.Min.X, a.Min.Y, a.Max.X, a.Max.Y)
+                    .TakeWhile(_ => !budget.Expired).OrderBy(b => b.Min.X).ThenBy(b => b.Order);
+                foreach (Item b in neighbors)
                 {
-                    Item b = sortedB[i];
+                    if (budget.Expired) break;
                     if (!Overlap(a, b) || a.Key == b.Key || connected.Contains(b.Key)) continue;
                     if (b.Link == null && RevitIds.IdOf(b.Element.Id) == hostOfA) continue; // основа семейства
                     string pair = string.CompareOrdinal(a.Key, b.Key) < 0 ? a.Key + "|" + b.Key : b.Key + "|" + a.Key;
@@ -95,20 +134,29 @@ namespace PluginForRevit2022.Core
                     {
                         foreach (Solid sa in SolidsOf(a))
                         {
+                            if (budget.Expired) break;
                             foreach (Solid sb in SolidsOf(b))
                             {
-                                Solid common = BooleanOperationsUtils.ExecuteBooleanOperation(sa, sb, BooleanOperationsType.Intersect);
-                                if (common == null || common.Volume <= 1e-9) continue;
-                                volume += common.Volume;
-                                at = at ?? common.ComputeCentroid();
+                                if (budget.Expired) break;
+                                using (Solid common = BooleanOperationsUtils.ExecuteBooleanOperation(sa, sb, BooleanOperationsType.Intersect))
+                                {
+                                    if (common == null || common.Volume <= 1e-9) continue;
+                                    volume += common.Volume;
+                                    at = at ?? common.ComputeCentroid();
+                                }
                             }
                         }
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         skipped++;
+                        if (skipped <= 8)
+                            warnings.Add($"Не удалось проверить пересечение элементов {a.Key} и {b.Key}: {ex.Message}");
+                        else if (skipped == 9)
+                            warnings.Add("Остальные ошибки пересечений отражены только в счётчике skipped.");
                         continue;
                     }
+                    if (budget.Expired) break;
                     if (volume < minVolume) continue;
                     seen.Add(pair);
                     pairs.Add(new Dictionary<string, object>
@@ -118,17 +166,23 @@ namespace PluginForRevit2022.Core
                         ["b"] = RevitIds.IdOf(b.Element.Id),
                         ["bName"] = $"{b.Element.Category?.Name}: {b.Element.Name}",
                         ["bLink"] = b.Link?.Name,
-                        ["volumeCm3"] = Math.Round(volume * 28316.846592, 1),
+                        ["volumeCm3"] = Math.Round(volume * 28316.846592, 1, System.MidpointRounding.ToEven),
                         ["at"] = OpsCommon.Point(at),
                     });
                     if (pairs.Count >= request.Limit) break;
                 }
+                if (budget.Expired) break;
+                completed++;
                 if (pairs.Count >= request.Limit) break;
             }
 
             return new Dictionary<string, object>
             {
                 ["checkedA"] = groupA.Count,
+                ["scope"] = scope,
+                ["timedOut"] = budget.Expired,
+                ["summary"] = budget.Expired ? "Проверка неполная. Истёк предел времени." : $"Коллизий найдено {pairs.Count}.",
+                ["unchecked"] = remainingA + groupA.Count - completed,
                 ["checkedB"] = groupB.Count,
                 ["byCategoryA"] = groupA.GroupBy(x => x.Element.Category.Name).ToDictionary(g => g.Key, g => g.Count()),
                 ["clashes"] = pairs.Count,
@@ -143,49 +197,81 @@ namespace PluginForRevit2022.Core
             };
         }
 
-        private static List<Item> Collect(Document doc, RevitLinkInstance link, Transform t, List<string> names, string view)
+        internal static void ValidateMaxElements(int maxElements)
+        {
+            if (maxElements < 1)
+                throw new ArgumentOutOfRangeException(nameof(maxElements), "Допустимое число элементов должно быть не меньше одного.");
+        }
+
+        internal static Dictionary<string, object> SelectionNeeded(int count, int maxElements, string scope) =>
+            count <= maxElements ? null : new Dictionary<string, object>
+            {
+                ["needsSelection"] = true, ["totalElements"] = count, ["maxElements"] = maxElements, ["scope"] = scope,
+                ["message"] = $"В области проверки {count} элементов. Выделите участок или явно увеличьте maxElements.",
+            };
+
+        private static FilteredElementCollector Elements(Document doc, List<string> names, string view,
+            ICollection<ElementId> ids, Outline bounds)
         {
             List<ElementId> categories = SharedParameterOperations.ResolveCategories(doc, names).Select(c => c.Id).ToList();
-            if (categories.Count == 0) return new List<Item>();
-            FilteredElementCollector collector = string.IsNullOrWhiteSpace(view)
-                ? new FilteredElementCollector(doc)
+            if (categories.Count == 0) return null;
+            FilteredElementCollector collector = ids?.Count > 0
+                ? new FilteredElementCollector(doc, ids)
+                : string.IsNullOrWhiteSpace(view) ? new FilteredElementCollector(doc)
                 : new FilteredElementCollector(doc, OpsCommon.ViewOrActive(doc, view).Id);
-            var items = new List<Item>();
-            foreach (Element e in collector.WherePasses(new ElementMulticategoryFilter(categories)).WhereElementIsNotElementType())
+            if (bounds != null) collector.WherePasses(new BoundingBoxIntersectsFilter(bounds));
+            return collector.WherePasses(new ElementMulticategoryFilter(categories)).WhereElementIsNotElementType();
+        }
+
+        private static void CollectObstacles(Document doc, RevitLinkInstance link, Transform toHost, List<string> names,
+            Outline bounds, List<Item> result, OperationBudget budget)
+        {
+            if (doc == null) return;
+            ObstacleIndex.Bounds(bounds.MinimumPoint, bounds.MaximumPoint, toHost.Inverse, out XYZ min, out XYZ max);
+            var collector = Elements(doc, names, null, null, new Outline(min, max));
+            if (collector == null) return;
+            foreach (Element element in collector)
             {
-                string family = (e as FamilyInstance)?.Symbol?.FamilyName ?? "";
-                if (RouteFamilies.Any(r => family.StartsWith(r, StringComparison.CurrentCultureIgnoreCase))) continue;
-                BoundingBoxXYZ box = e.get_BoundingBox(null);
-                if (box == null) continue;
-                XYZ[] corners =
-                {
-                    box.Min, box.Max, new XYZ(box.Min.X, box.Max.Y, box.Min.Z), new XYZ(box.Max.X, box.Min.Y, box.Min.Z),
-                    new XYZ(box.Min.X, box.Min.Y, box.Max.Z), new XYZ(box.Max.X, box.Max.Y, box.Min.Z),
-                    new XYZ(box.Min.X, box.Max.Y, box.Max.Z), new XYZ(box.Max.X, box.Min.Y, box.Max.Z),
-                };
-                List<XYZ> moved = corners.Select(t.OfPoint).ToList();
-                items.Add(new Item
-                {
-                    Element = e, Link = link, Transform = t,
-                    Min = new XYZ(moved.Min(p => p.X), moved.Min(p => p.Y), moved.Min(p => p.Z)),
-                    Max = new XYZ(moved.Max(p => p.X), moved.Max(p => p.Y), moved.Max(p => p.Z)),
-                });
+                if (budget.Expired) break;
+                Item item = MakeItem(element, link, toHost);
+                if (item == null) continue;
+                item.Order = result.Count;
+                result.Add(item);
             }
-            return items;
+        }
+
+        private static Item MakeItem(Element element, RevitLinkInstance link, Transform toHost)
+        {
+            if (element == null || IsRouteFamily(element)) return null;
+            BoundingBoxXYZ box = element.get_BoundingBox(null);
+            if (box == null) return null;
+            ObstacleIndex.Bounds(box.Min, box.Max, toHost.Multiply(box.Transform), out XYZ min, out XYZ max);
+            return new Item { Element = element, Link = link, Transform = toHost, Min = min, Max = max };
+        }
+
+        internal static bool IsRouteFamily(Element element)
+        {
+            string family = (element as FamilyInstance)?.Symbol?.FamilyName ?? "";
+            return RouteFamilies.Any(prefix => family.StartsWith(prefix, StringComparison.CurrentCultureIgnoreCase));
         }
 
         private static bool Overlap(Item a, Item b) =>
             a.Min.X <= b.Max.X && b.Min.X <= a.Max.X && a.Min.Y <= b.Max.Y && b.Min.Y <= a.Max.Y && a.Min.Z <= b.Max.Z && b.Min.Z <= a.Max.Z;
 
-        private static int LowerBound(double[] values, double target)
+        internal static HashSet<long> ConnectedThroughFitting(Element element)
         {
-            int lo = 0, hi = values.Length;
-            while (lo < hi)
+            var result = new HashSet<long>();
+            long id = RevitIds.IdOf(element.Id);
+            foreach (var connection in PhysicalRefs(ManagerOf(element)))
             {
-                int mid = (lo + hi) / 2;
-                if (values[mid] < target) lo = mid + 1; else hi = mid;
+                Element neighbor = connection.Remote.Owner;
+                result.Add(RevitIds.IdOf(neighbor.Id));
+                if (!IsPipeFitting(neighbor) && !IsCategory(neighbor, BuiltInCategory.OST_DuctFitting)) continue;
+                foreach (var next in PhysicalRefs(ManagerOf(neighbor)))
+                    result.Add(RevitIds.IdOf(next.Remote.Owner.Id));
             }
-            return lo;
+            result.Remove(id);
+            return result;
         }
 
         private static List<Solid> SolidsOf(Item item)
@@ -199,7 +285,7 @@ namespace PluginForRevit2022.Core
             return item.Solids;
         }
 
-        private static void Gather(GeometryElement geometry, List<Solid> result)
+        internal static void Gather(GeometryElement geometry, List<Solid> result)
         {
             foreach (GeometryObject obj in geometry)
             {
@@ -209,7 +295,7 @@ namespace PluginForRevit2022.Core
         }
 
         /// <summary>Элементы, соединённые с этим через соединители (участки трассы и фитинги).</summary>
-        private static HashSet<string> Connected(Element element)
+        internal static HashSet<string> Connected(Element element)
         {
             var result = new HashSet<string>();
             ConnectorManager manager = (element as MEPCurve)?.ConnectorManager ?? (element as FamilyInstance)?.MEPModel?.ConnectorManager;

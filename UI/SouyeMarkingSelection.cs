@@ -79,7 +79,7 @@ namespace PluginForRevit2022
             View initial = ui.ActiveView;
             var views = new FilteredElementCollector(doc).OfClass(typeof(ViewPlan)).Cast<ViewPlan>()
                 .Where(view => !view.IsTemplate && view.ViewType == ViewType.FloorPlan && view.Id != initial.Id)
-                .OrderBy(view => view.GenLevel?.ProjectElevation ?? 0).ThenBy(view => view.Name)
+                .OrderBy(view => view.GenLevel?.ProjectElevation ?? 0).ThenBy(view => view.Name, NaturalOrder.Instance)
                 .Cast<View>().Prepend(initial).ToList();
             var original = ui.Selection.GetElementIds().ToList();
             var selected = new List<ElementId>();
@@ -129,9 +129,10 @@ namespace PluginForRevit2022
                                     }
                                 }
                             }
-                            catch (Autodesk.Revit.Exceptions.OperationCanceledException)
+                            catch (Autodesk.Revit.Exceptions.OperationCanceledException repositoryRuleException)
                             {
                                 // Выход из штатного выбора возвращает к списку без записи маркировки.
+                                PluginForRevit2022.Core.PluginLog.Info("SouyeMarkingSelection.handled", repositoryRuleException.Message);
                             }
                             step = Ask(doc, owner, views, target, selected, request, showOrder);
                         }

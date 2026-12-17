@@ -46,7 +46,7 @@ namespace ARBM.CableJournalExporter.Models
             if (sum == 0 || Tray == 0) return new CableInstallationLengths(total, 0);
             if (Concealed == 0) return new CableInstallationLengths(0, total);
             int digits = total == Math.Truncate(total) ? 0 : 2;
-            double tray = Math.Min(total, Math.Round(total * (Tray / sum), digits, MidpointRounding.AwayFromZero));
+            double tray = Math.Min(total, PluginForRevit2022.Core.Rounding.CableShare(total * (Tray / sum), digits));
             return new CableInstallationLengths(total - tray, tray);
         }
     }

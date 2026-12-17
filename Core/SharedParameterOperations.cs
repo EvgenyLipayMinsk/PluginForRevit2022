@@ -223,9 +223,10 @@ namespace PluginForRevit2022.Core
                         _app.SharedParametersFilename = _previous ?? string.Empty;
                     }
                 }
-                catch
+                catch (Exception repositoryRuleException)
                 {
                     // Восстановление настройки не должно маскировать основную ошибку.
+                    PluginForRevit2022.Core.PluginLog.Warn("SharedParameterOperations.handled", repositoryRuleException.Message);
                 }
             }
         }

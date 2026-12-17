@@ -79,7 +79,7 @@ namespace PluginForRevit2022.Core
             return new Dictionary<string, object>
             {
                 ["count"] = rooms.Count,
-                ["totalAreaM2"] = Math.Round(rooms.Sum(r => r.Room.Area) * SquareFeetToM2, 2),
+                ["totalAreaM2"] = Math.Round(rooms.Sum(r => r.Room.Area) * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
                 ["rooms"] = rooms.Take(OpsCommon.MaxRows).Select(r => Describe(r, includeBoundary)).ToList(),
                 ["truncated"] = rooms.Count > OpsCommon.MaxRows,
                 ["note"] = "Высота — это верхний предел помещения из модели (в Revit по умолчанию 2438 мм), а не высота до потолка. Для объёма по фактической высоте нужен верхний предел помещений в АР.",
@@ -100,11 +100,11 @@ namespace PluginForRevit2022.Core
                 ["name"] = room.get_Parameter(BuiltInParameter.ROOM_NAME)?.AsString(),
                 ["department"] = room.get_Parameter(BuiltInParameter.ROOM_DEPARTMENT)?.AsString(),
                 ["level"] = room.Level?.Name,
-                ["areaM2"] = Math.Round(room.Area * SquareFeetToM2, 2),
-                ["perimeterM"] = Math.Round(room.Perimeter * FeetToM, 2),
+                ["areaM2"] = Math.Round(room.Area * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                ["perimeterM"] = Math.Round(room.Perimeter * FeetToM, 2, System.MidpointRounding.ToEven),
                 ["heightMm"] = RevitText.ToMm(height),
                 ["heightSource"] = room.UnboundedHeight > 1e-6 ? "верхний предел помещения" : "габарит помещения",
-                ["volumeM3"] = Math.Round((revitVolume ? room.Volume : room.Area * height) * CubicFeetToM3, 2),
+                ["volumeM3"] = Math.Round((revitVolume ? room.Volume : room.Area * height) * CubicFeetToM3, 2, System.MidpointRounding.ToEven),
                 ["volumeSource"] = revitVolume ? "Revit" : "площадь × высота",
                 ["center"] = center == null ? null : OpsCommon.Point(r.Transform.OfPoint(center)),
             };
@@ -211,12 +211,12 @@ namespace PluginForRevit2022.Core
                 ["link"] = r.Link?.Name,
                 ["number"] = room.Number,
                 ["name"] = room.get_Parameter(BuiltInParameter.ROOM_NAME)?.AsString(),
-                ["floorM2"] = Math.Round(floor * SquareFeetToM2, 2),
-                ["ceilingM2"] = Math.Round(ceiling * SquareFeetToM2, 2),
-                ["wallsGrossM2"] = Math.Round(wallsGross * SquareFeetToM2, 2),
-                ["openingsM2"] = Math.Round(openingTotal * SquareFeetToM2, 2),
-                ["wallsNetM2"] = Math.Round(wallsNet * SquareFeetToM2, 2),
-                ["totalM2"] = Math.Round((floor + ceiling + wallsNet) * SquareFeetToM2, 2),
+                ["floorM2"] = Math.Round(floor * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                ["ceilingM2"] = Math.Round(ceiling * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                ["wallsGrossM2"] = Math.Round(wallsGross * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                ["openingsM2"] = Math.Round(openingTotal * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                ["wallsNetM2"] = Math.Round(wallsNet * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                ["totalM2"] = Math.Round((floor + ceiling + wallsNet) * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
                 ["estimated"] = estimated,
             };
             if (includeBreakdown)
@@ -225,8 +225,8 @@ namespace PluginForRevit2022.Core
                 {
                     ["elementId"] = w.Key,
                     ["element"] = w.Value.name,
-                    ["grossM2"] = Math.Round(w.Value.area * SquareFeetToM2, 2),
-                    ["openingsM2"] = Math.Round((openingByWall.TryGetValue(w.Key, out double o) ? o : 0) * SquareFeetToM2, 2),
+                    ["grossM2"] = Math.Round(w.Value.area * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                    ["openingsM2"] = Math.Round((openingByWall.TryGetValue(w.Key, out double o) ? o : 0) * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
                 }).ToList();
             }
             return result;
@@ -318,8 +318,8 @@ namespace PluginForRevit2022.Core
                         ["name"] = s.get_Parameter(BuiltInParameter.ROOM_NAME)?.AsString(),
                         ["level"] = s.Level?.Name,
                         ["placed"] = placed,
-                        ["areaM2"] = Math.Round(s.Area * SquareFeetToM2, 2),
-                        ["volumeM3"] = Math.Round(s.Volume * CubicFeetToM3, 2),
+                        ["areaM2"] = Math.Round(s.Area * SquareFeetToM2, 2, System.MidpointRounding.ToEven),
+                        ["volumeM3"] = Math.Round(s.Volume * CubicFeetToM3, 2, System.MidpointRounding.ToEven),
                         ["boundedHeightMm"] = s.Area > 0 && s.Volume > 0 ? RevitText.ToMm(s.Volume / s.Area) : (double?)null,
                         ["point"] = OpsCommon.Point(point),
                         ["pointSource"] = source,

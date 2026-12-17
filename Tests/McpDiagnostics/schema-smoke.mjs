@@ -7,7 +7,7 @@ const root = process.argv[2];
 const tools = JSON.parse(fs.readFileSync(path.join(root, "McpServer", "tools.json"), "utf8")).tools;
 const code = fs.readFileSync(path.join(root, "Mcp", "McpCommandExecutor.cs"), "utf8");
 const deferredFileWrites = new Set(["export_marking_account", "export_schedule", "export_elements_data"]);
-const temporaryViewOperations = new Set(["show_elements"]);
+const temporaryViewOperations = new Set(["show_elements", "clash_detection"]);
 const names = new Set();
 const sample = schema => {
   if ("default" in schema) return schema.default;
@@ -43,6 +43,62 @@ for (const tool of tools) {
 }
 
 const get = name => tools.find(tool => tool.name === name);
+const profile = get("set_clash_profile");
+assert.equal(prepareArguments(profile, {}).dryRun, true);
+assert.throws(() => prepareArguments(profile, {patch:{keywords:{"ОВ":"required"}}}), /keywords/);
+for (const name of ["connect_pipes", "connect_sprinklers"]) {
+  const tool = get(name);
+  assert.equal(prepareArguments(tool, {}).avoidClashes, true);
+  assert.deepEqual(prepareArguments(tool, {allowWallCrossing:["123",456]}).allowWallCrossing, ["123",456]);
+  assert.throws(() => prepareArguments(tool, {allowWallCrossing:"123"}), /allowWallCrossing/);
+}
+const clashDetection = get("clash_detection");
+assert.equal(prepareArguments(clashDetection, {}).highlight, false);
+assert.equal(prepareArguments(clashDetection, {}).clear, false);
+for (const name of ["connect_pipes", "connect_sprinklers", "clash_detection", "diagnose_pipe_connections", "analyze_sprinkler_patterns", "analyze_connection_obstacles"]) {
+  const tool = get(name);
+  assert.equal(prepareArguments(tool, {}).maxElements, 500, name);
+  assert(tool.timeoutSeconds > 30 && tool.description.includes("needsSelection"), name);
+  if (name === "analyze_connection_obstacles") {
+    const legacy = prepareArguments(tool, {maxSeconds: 12});
+    assert.equal(legacy.maxSeconds, 12);
+    assert.equal(legacy.timeLimitSec, undefined);
+  } else assert.equal(prepareArguments(tool, {}).timeLimitSec, 30, name);
+  assert.throws(() => prepareArguments(tool, {timeLimitSec: "30"}), /timeLimitSec/);
+}
+assert.equal(prepareArguments(get("clash_detection"), {}).maxElements, 500);
+assert.equal(prepareArguments(get("connect_pipes"), {}).verbose, false);
+assert.equal(prepareArguments(get("connect_sprinklers"), {verbose: true}).verbose, true);
+const pipeDimensions = get("dimension_pipes");
+assert.equal(prepareArguments(pipeDimensions, {}).offsetPaperMm, 4);
+assert.equal(prepareArguments(pipeDimensions, {}).anchor, "structure");
+assert.equal(prepareArguments(pipeDimensions, {}).dryRun, true);
+const sprinklerConnections = get("connect_sprinklers");
+const sprinklerPreview = prepareArguments(sprinklerConnections, {});
+assert.equal(sprinklerPreview.dryRun, true);
+assert.equal(sprinklerPreview.confirmBranches, false);
+assert.equal(sprinklerPreview.tapMode, "perpendicular");
+assert.equal(sprinklerPreview.uprightDropMm, 150);
+assert.equal(sprinklerPreview.branchRiseMinMm, 60);
+assert.equal(sprinklerPreview.branchLegMinMm, 200);
+assert.equal(sprinklerPreview.offsetMaxMm, 600);
+const sprinklerOverrides = prepareArguments(sprinklerConnections, { tapMode: "along_row", tapType: "12345" });
+assert.equal(sprinklerOverrides.tapMode, "along_row");
+assert.equal(sprinklerOverrides.tapType, "12345");
+assert.throws(() => prepareArguments(sprinklerConnections, { tapMode: "diagonal" }), /tapMode/);
+assert.equal(sprinklerConnections.inputSchema.properties.offsetMaxMm.minimum, 0);
+const arrange = get("arrange_annotations");
+const arrangePreview = prepareArguments(arrange, {});
+assert.equal(arrangePreview.dryRun, true);
+assert.equal(arrangePreview.onlyPlaced, false);
+assert.equal(arrangePreview.maxShiftMm, 3000);
+assert.equal(arrangePreview.noLeaderShiftMm, 300);
+assert.equal(arrangePreview.batchSize, 200);
+assert.throws(() => prepareArguments(arrange, { categories: ["equipment"] }), /categories/);
+const inspect = get("inspect_annotations");
+assert.equal(inspect.annotations.readOnlyHint, true);
+assert.deepEqual(prepareArguments(inspect, {}), {});
+assert.deepEqual(prepareArguments(inspect, { ids: ["10080208"] }), { ids: ["10080208"] });
 const settings = get("set_marking_settings");
 const family = { name: "test", bco: "X" };
 assert.deepEqual(prepareArguments(settings, { families: [family] }).families, [family]);

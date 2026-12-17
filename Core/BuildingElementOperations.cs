@@ -37,7 +37,7 @@ namespace PluginForRevit2022.Core
                 ["heightMm"] = RevitText.ToMm(height),
                 ["location"] = point == null ? null : OpsCommon.Point(t.OfPoint(point)),
                 ["hostWallId"] = opening.Host == null ? (long?)null : RevitIds.IdOf(opening.Host.Id),
-                ["facing"] = new[] { Math.Round(facing.X, 3), Math.Round(facing.Y, 3) },
+                ["facing"] = new[] { Math.Round(facing.X, 3, System.MidpointRounding.ToEven), Math.Round(facing.Y, 3, System.MidpointRounding.ToEven) },
                 ["fromRoom"] = opening.FromRoom?.Number,
                 ["toRoom"] = opening.ToRoom?.Number,
             };

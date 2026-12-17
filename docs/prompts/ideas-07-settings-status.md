@@ -6,7 +6,7 @@
 
 ## Что есть (перепроверено 2026-12-06)
 
-- Локальный профиль: `Core/MarkingSettings.cs:247–267` `Parse`. Нет `Families` → исключение «Файл профиля не прочитан»; `LastMarking`, `Journal`, `LevelFloors`, `WorksetComments` при `null` молча заменяются пустыми/умолчаниями. Поля внутри `JournalSettings` (`ApsPercent`=30, `SecurityPercent`=30, `SouyePercent`=40, `LineReserveM`, `FloorParameter`, …) при отсутствии в JSON тоже молча берут умолчания `JavaScriptSerializer`.
+- Локальный профиль: `Core/MarkingSettings.cs:321–342` `Parse` (после аудита 6/7 файл вырос; сверь, что `Merge`/`Select`/`Export` из аудита не теряют новое поле `SchemaVersion`). Нет `Families` → исключение «Файл профиля не прочитан»; `LastMarking`, `Journal`, `LevelFloors`, `WorksetComments` при `null` молча заменяются пустыми/умолчаниями. Поля внутри `JournalSettings` (`ApsPercent`=30, `SecurityPercent`=30, `SouyePercent`=40, `LineReserveM`, `FloorParameter`, …) при отсутствии в JSON тоже молча берут умолчания `JavaScriptSerializer`.
 - Проектный профиль: `Core/MarkingSettings.Project.cs:68–87` `ReadProject` (Extensible Storage, поле `Settings` JSON + `Revision`). Повреждённый → `InvalidOperationException`, два профиля → исключение с ID.
 - Версии схемы JSON нет.
 

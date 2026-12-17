@@ -92,7 +92,7 @@ namespace PluginForRevit2022.Core
                     double maxHeight = isSmoke ? SmokeMaxHeightM : HeatMaxHeightM;
                     if (heightM > maxHeight) issues.Add($"высота {heightM:0.##} м больше предела {maxHeight} м для {(isSmoke ? "дымовых" : "тепловых")} (п. {(isSmoke ? "6.6.16" : "6.6.15")})");
                     double uncovered = Uncovered(Edges(room, boundaries), byKind.Select(d => (d.Point.X, d.Point.Y)).ToList(), radius, coverage);
-                    coverageRows[byKind.Key] = new Dictionary<string, object> { ["detectors"] = byKind.Count(), ["uncoveredPercent"] = Math.Round(uncovered * 100, 1) };
+                    coverageRows[byKind.Key] = new Dictionary<string, object> { ["detectors"] = byKind.Count(), ["uncoveredPercent"] = Math.Round(uncovered * 100, 1, System.MidpointRounding.ToEven) };
                     if (uncovered > 0.001) issues.Add($"{(isSmoke ? "дымовые" : "тепловые")}: не покрыто {uncovered * 100:0.#} % площади при контроле каждой точки {coverage} ИП (п. 6.6.5, {(isSmoke ? "6.6.16" : "6.6.15")})");
                 }
                 roomRows.Add(new Dictionary<string, object>
@@ -100,7 +100,7 @@ namespace PluginForRevit2022.Core
                     ["room"] = room.Room.Number,
                     ["name"] = room.Room.get_Parameter(BuiltInParameter.ROOM_NAME)?.AsString(),
                     ["link"] = room.Link?.Name,
-                    ["heightM"] = Math.Round(heightM, 2),
+                    ["heightM"] = Math.Round(heightM, 2, System.MidpointRounding.ToEven),
                     ["coverage"] = coverageRows,
                     ["issues"] = issues,
                 });

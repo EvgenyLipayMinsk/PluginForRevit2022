@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
@@ -9,7 +9,31 @@ using static PluginForRevit2022.Core.Piping.PipeGeometry;
 
 namespace PluginForRevit2022.Core.Piping
 {
-    /// <summary>Точки входа MCP: diagnose_pipe_connections, connect_pipes, connect_sprinklers.</summary>
+    /// <summary>
+    /// Рассчитанный, но ещё не записанный план соединения. MCP завершает его сразу; кнопки панели «Трубопроводы»
+    /// показывают предпросмотр, дают снять отдельные действия и записывают тот же план.
+    /// </summary>
+    internal sealed class ConnectionRun
+    {
+        internal UIDocument UiDoc;
+        internal Document Doc;
+        internal View View;
+        internal PipeNetworkScope Scope;
+        internal ConnectionPlan Plan;
+        internal PipeType PipeType;
+        internal ObstacleIndex Obstacles;
+        internal ClashExecutionOptions Clashes;
+        internal SprinklerConnectParams Sprinklers;
+        internal string TransactionName;
+        internal double TimeLimitSec;
+        /// <summary>Ответ без плана: нужен тип трубы, нужно выделение и т. п.</summary>
+        internal Dictionary<string, object> Stop;
+        internal Dictionary<string, object> Rules;
+        /// <summary>Тот же расчёт заново: перед записью план строится свежим, как MCP-запись после предпросмотра.</summary>
+        internal Func<ConnectionRun> Replan;
+    }
+
+    /// <summary>Точки входа MCP и кнопок: diagnose_pipe_connections, connect_pipes, connect_sprinklers.</summary>
     internal static class PipeConnectionOperations
     {
         internal static Dictionary<string, object> Diagnose(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
@@ -34,6 +58,89 @@ namespace PluginForRevit2022.Core.Piping
             string pipeTypeName, PipeConnectParams p, bool dryRun, bool selectSkipped, ClashExecutionOptions clashes = null,
             double timeLimitSec = OperationBudget.DefaultTimeLimitSec, bool verbose = false, int maxElements = OperationBudget.DefaultMaxElements)
         {
+            ConnectionRun run = PreparePipes(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements);
+            return Stopped(run, dryRun) ?? Complete(run, dryRun, selectSkipped);
+        }
+
+        internal static Dictionary<string, object> ConnectSprinklers(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
+            string pipeTypeName, SprinklerConnectParams p, bool dryRun, bool selectSkipped, ClashExecutionOptions clashes = null,
+            double timeLimitSec = OperationBudget.DefaultTimeLimitSec, bool verbose = false, int maxElements = OperationBudget.DefaultMaxElements)
+        {
+            ConnectionRun run = PrepareSprinklers(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements);
+            return Stopped(run, dryRun) ?? Complete(run, dryRun, selectSkipped);
+        }
+
+        private static Dictionary<string, object> Stopped(ConnectionRun run, bool dryRun)
+        {
+            if (run.Stop == null) return null;
+            if (run.Stop.ContainsKey("dryRun")) run.Stop["dryRun"] = dryRun;
+            return run.Stop;
+        }
+
+        /// <summary>Предпросмотр (dryRun) или запись плана. Модель меняет только запись.</summary>
+        internal static Dictionary<string, object> Complete(ConnectionRun run, bool dryRun, bool selectSkipped = false)
+        {
+            var result = Finish(run.UiDoc, run.Doc, run.View, run.Scope, run.Plan, run.PipeType, dryRun, selectSkipped,
+                run.TransactionName, run.Obstacles, run.Clashes, run.Sprinklers);
+            if (run.Rules != null) result["connectRules"] = run.Rules;
+            return result;
+        }
+
+        /// <summary>Ключ действия для сопоставления строки предпросмотра с действием свежего плана.</summary>
+        /// <remarks>Состав ряда входит в ключ: ряд с другими оросителями в предпросмотре не показывали.</remarks>
+        internal static string ActionKey(string type, long primary, long secondary, IEnumerable<long> members) =>
+            $"{type}:{primary}:{secondary}:{string.Join(",", (members ?? Enumerable.Empty<long>()).OrderBy(x => x))}";
+
+        /// <summary>Начало предупреждения о соединениях из предпросмотра, которых нет в свежем плане.</summary>
+        internal const string MissingPrefix = "Не найдено при повторном расчёте";
+
+        /// <summary>
+        /// Запись после предпросмотра. Предпросмотр меняет план (подбор Ду ветки), и пока проектировщик смотрел окно,
+        /// бюджет времени истёк, поэтому план строится заново тем же расчётом. Записываются только действия, показанные
+        /// в предпросмотре (shown) и не снятые в окне (excluded). Показанное, чего нет в новом плане, попадает в предупреждения.
+        /// shown == null — предпросмотра не было, записывается весь свежий план.
+        /// </summary>
+        internal static Dictionary<string, object> Commit(ConnectionRun run, ISet<string> shown, ISet<string> excluded)
+        {
+            if (run.Stop != null || run.Replan == null) throw new InvalidOperationException("План не построен.");
+            ConnectionRun fresh = run.Replan();
+            if (fresh.Stop != null)
+                throw new InvalidOperationException("Повторный расчёт перед записью не выполнен: " + StopText(fresh.Stop));
+            string KeyOf(PlannedAction a) => ActionKey(a.Type, a.Primary, a.Secondary, a.Members);
+            var freshKeys = new HashSet<string>(fresh.Plan.Actions.Select(KeyOf));
+            var wanted = shown == null ? null : new HashSet<string>(shown.Where(k => excluded == null || !excluded.Contains(k)));
+            var missing = wanted == null ? new List<string>() : wanted.Where(k => !freshKeys.Contains(k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
+            foreach (PlannedAction action in fresh.Plan.Actions.Where(a =>
+                (excluded != null && excluded.Contains(KeyOf(a))) || (shown != null && !shown.Contains(KeyOf(a)))).ToList())
+            {
+                fresh.Plan.Actions.Remove(action);
+                fresh.Plan.RouteParts.Remove(action);
+            }
+            Dictionary<string, object> result = Complete(fresh, dryRun: false);
+            if (missing.Count > 0)
+            {
+                string ids = string.Join(", ", missing.Take(10).Select(k => k.Split(':')[1]));
+                string text = $"{MissingPrefix}, не записано соединений: {missing.Count} (элементы {ids}{(missing.Count > 10 ? " и др." : "")}).";
+                if (result.TryGetValue("warnings", out object list) && list is List<string> warnings) warnings.Add(text);
+                else result["warnings"] = new List<string> { text };
+            }
+            return result;
+        }
+
+        /// <summary>Понятный текст ответа без плана.</summary>
+        internal static string StopText(Dictionary<string, object> stop)
+        {
+            if (stop == null) return null;
+            if (stop.TryGetValue("needsInput", out object input) && Equals(input, "pipeType")) return "Не выбран тип трубы для новых элементов.";
+            if (stop.TryGetValue("message", out object message) && message != null) return message.ToString();
+            if (stop.TryGetValue("summary", out object summary) && summary != null) return summary.ToString();
+            return "Нужны дополнительные данные.";
+        }
+
+        internal static ConnectionRun PreparePipes(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
+            string pipeTypeName, PipeConnectParams p, ClashExecutionOptions clashes, double timeLimitSec, bool verbose, int maxElements,
+            ICollection<ElementId> selection = null)
+        {
             var budget = new OperationBudget(timeLimitSec);
             Document doc = uiDoc.Document;
             ValidateDistance(p.PipeGapMm, "pipeGapMm");
@@ -43,21 +150,28 @@ namespace PluginForRevit2022.Core.Piping
             ValidateDistance(p.HeightMaxMm, "heightMaxMm");
             RequireLimit(p.MaxConnections);
             View view = OpsCommon.ViewOrActive(doc, viewValue);
-            var needs = ResolvePipeType(doc, pipeTypeName, out PipeType pipeType);
-            if (needs != null) return needs;
+            var run = new ConnectionRun { UiDoc = uiDoc, Doc = doc, View = view, TimeLimitSec = timeLimitSec, TransactionName = "AerBIM: соединение труб" };
+            var fixedSelection = selection ?? uiDoc.Selection.GetElementIds();
+            run.Replan = () => PreparePipes(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements, fixedSelection);
+            run.Stop = ResolvePipeType(doc, pipeTypeName, out PipeType pipeType);
+            if (run.Stop != null) return run;
 
-            var scope = PipeNetworkScope.Build(doc, view, uiDoc.Selection.GetElementIds(), systems, budget, connections: true, maxElements: maxElements);
-            if (scope.SelectionRequest != null) return scope.SelectionRequest;
-            if (scope.RequiresSelection) return NeedsSelection(view, dryRun);
+            var scope = PipeNetworkScope.Build(doc, view, fixedSelection, systems, budget, connections: true, maxElements: maxElements);
+            run.Stop = scope.SelectionRequest ?? (scope.RequiresSelection ? NeedsSelection(view, true) : null);
+            if (run.Stop != null) return run;
             clashes = clashes ?? new ClashExecutionOptions();
             ObstacleIndex obstacles = BuildIndex(doc, scope, Math.Max(Math.Max(p.PipeGapMm, p.CornerMaxMm), Math.Max(p.JogMaxMm, p.HeightMaxMm)), budget);
-            ConnectionPlan plan = PipeConnectionPlanner.PlanPipes(doc, scope, p, obstacles, clashes, budget, verbose);
-            return Finish(uiDoc, doc, view, scope, plan, pipeType, dryRun, selectSkipped, "AerBIM: соединение труб", obstacles, clashes);
+            run.Scope = scope;
+            run.PipeType = pipeType;
+            run.Clashes = clashes;
+            run.Obstacles = obstacles;
+            run.Plan = PipeConnectionPlanner.PlanPipes(doc, scope, p, obstacles, clashes, budget, verbose, pipeType);
+            return run;
         }
 
-        internal static Dictionary<string, object> ConnectSprinklers(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
-            string pipeTypeName, SprinklerConnectParams p, bool dryRun, bool selectSkipped, ClashExecutionOptions clashes = null,
-            double timeLimitSec = OperationBudget.DefaultTimeLimitSec, bool verbose = false, int maxElements = OperationBudget.DefaultMaxElements)
+        internal static ConnectionRun PrepareSprinklers(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
+            string pipeTypeName, SprinklerConnectParams p, ClashExecutionOptions clashes, double timeLimitSec, bool verbose, int maxElements,
+            ICollection<ElementId> selection = null)
         {
             var budget = new OperationBudget(timeLimitSec);
             Document doc = uiDoc.Document;
@@ -79,20 +193,45 @@ namespace PluginForRevit2022.Core.Piping
             ValidateDistance(p.RowHeightMaxMm, "rowHeightMaxMm");
             if (p.TapMode != "perpendicular" && p.TapMode != "along_row")
                 throw new ArgumentException("tapMode должен быть perpendicular или along_row.");
+            p.ConnectMode = string.IsNullOrWhiteSpace(p.ConnectMode) ? "auto" : p.ConnectMode.Trim().ToLowerInvariant();
+            if (p.ConnectMode != "auto" && p.ConnectMode != "own_tap" && p.ConnectMode != "row")
+                throw new ArgumentException("connectMode должен быть auto, own_tap или row.");
+            // own_tap — явная команда проектировщика строить свои врезки; row — свои врезки вместо ряда не подставляются.
+            if (p.ConnectMode == "own_tap") p.ConfirmBranches = true;
+            if (p.ConnectMode == "row") p.OwnTapMaxMm = 0;
             RequireLimit(p.MaxConnections);
             View view = OpsCommon.ViewOrActive(doc, viewValue);
-            var needs = ResolvePipeType(doc, pipeTypeName, out PipeType pipeType);
-            if (needs != null) return needs;
+            var run = new ConnectionRun { UiDoc = uiDoc, Doc = doc, View = view, TimeLimitSec = timeLimitSec, TransactionName = "AerBIM: подключение сплинклеров" };
+            var fixedSelection = selection ?? uiDoc.Selection.GetElementIds();
+            run.Replan = () => PrepareSprinklers(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements, fixedSelection);
+            run.Stop = ResolvePipeType(doc, pipeTypeName, out PipeType pipeType);
+            if (run.Stop != null) return run;
 
-            var scope = PipeNetworkScope.Build(doc, view, uiDoc.Selection.GetElementIds(), systems, budget, connections: true, maxElements: maxElements);
-            if (scope.SelectionRequest != null) return scope.SelectionRequest;
-            if (scope.RequiresSelection) return NeedsSelection(view, dryRun);
+            var scope = PipeNetworkScope.Build(doc, view, fixedSelection, systems, budget, connections: true, maxElements: maxElements);
+            run.Stop = scope.SelectionRequest ?? (scope.RequiresSelection ? NeedsSelection(view, true) : null);
+            if (run.Stop != null) return run;
             p.Sizing = BranchSizing.Read(doc);
             clashes = clashes ?? new ClashExecutionOptions();
+            // Выделенные вместе с оросителями трубы — ручное указание, куда подключать.
+            var selectedPipes = scope.HasSelection ? scope.Pipes.Where(x => x.Editable).Select(x => x.Id).ToList() : new List<long>();
+            var missingTargets = p.TargetIds.Where(id => scope.Pipes.All(x => x.Id != id)).OrderBy(x => x).ToList();
+            foreach (long id in selectedPipes) p.TargetIds.Add(id);
             double search = Math.Max(Math.Max(p.SearchMm, p.HeightMaxMm), Math.Max(p.OffsetMaxMm, p.OwnTapMaxMm));
             ObstacleIndex obstacles = BuildIndex(doc, scope, search + p.CapTailMm, budget);
             ConnectionPlan plan = PipeConnectionPlanner.PlanSprinklers(doc, scope, p, pipeType, obstacles, clashes, budget, verbose);
-            return Finish(uiDoc, doc, view, scope, plan, pipeType, dryRun, selectSkipped, "AerBIM: подключение сплинклеров", obstacles, clashes, p);
+            if (missingTargets.Count != 0)
+                plan.Warnings.Add($"targetIds вне участка (другой уровень или не труба ПТ): {string.Join(", ", missingTargets)}.");
+            var rules = new SprinklerTargetRules(p.TargetIds, p.MatchParameters).Describe();
+            rules["connectMode"] = p.ConnectMode;
+            rules["selectedPipeTargets"] = selectedPipes.Count;
+            run.Scope = scope;
+            run.PipeType = pipeType;
+            run.Clashes = clashes;
+            run.Obstacles = obstacles;
+            run.Plan = plan;
+            run.Sprinklers = p;
+            run.Rules = rules;
+            return run;
         }
 
         private static Dictionary<string, object> NeedsSelection(View view, bool dryRun) => new Dictionary<string, object>
@@ -159,6 +298,8 @@ namespace PluginForRevit2022.Core.Piping
         private static Dictionary<string, object> Finish(UIDocument uiDoc, Document doc, View view, PipeNetworkScope scope, ConnectionPlan plan,
             PipeType pipeType, bool dryRun, bool selectSkipped, string transactionName, ObstacleIndex obstacles, ClashExecutionOptions clashes, SprinklerConnectParams settings = null)
         {
+            // Несовпадение параметра отбора не записывается без подтверждения (MCP) или отметки в предпросмотре (панель).
+            var heldBack = settings == null ? new List<PlannedSkip>() : HoldRuleMismatch(plan, settings);
             var resizes = settings == null ? new List<object>() : PipeBranchResize.Prepare(doc, scope, plan, settings, pipeType);
             var warnings = new List<string>(plan.Warnings);
             var result = new Dictionary<string, object>
@@ -184,6 +325,7 @@ namespace PluginForRevit2022.Core.Piping
                 }).ToList(),
             };
             var skipped = new List<PlannedSkip>(plan.Skipped);
+            skipped.AddRange(heldBack);
             if (scope.Uncollected > 0)
                 skipped.Add(new PlannedSkip { Reason = "time_limit", Ids = Array.Empty<long>(),
                     Message = $"Сбор элементов прерван. Не обработано {scope.Uncollected}." });
@@ -256,6 +398,30 @@ namespace PluginForRevit2022.Core.Piping
             return result;
         }
 
+        /// <summary>
+        /// Убирает из плана действия с несовпавшим параметром, если оросители не названы в confirmRuleMismatch.
+        /// Возвращает отказы rule_mismatch с предложенной трубой. Панель с предпросмотром (RuleMismatchInPlan) оставляет их в плане.
+        /// </summary>
+        private static List<PlannedSkip> HoldRuleMismatch(ConnectionPlan plan, SprinklerConnectParams p)
+        {
+            var held = new List<PlannedSkip>();
+            if (p.RuleMismatchInPlan) return held;
+            foreach (PlannedAction action in plan.Actions.Where(a => a.RuleMismatchText != null).ToList())
+            {
+                var members = action.Members ?? new[] { action.Primary };
+                if (members.All(id => p.ConfirmRuleMismatch != null && p.ConfirmRuleMismatch.Contains(id))) continue;
+                plan.Actions.Remove(action);
+                plan.RouteParts.Remove(action);
+                held.Add(new PlannedSkip
+                {
+                    Reason = "rule_mismatch",
+                    Ids = members.Concat(new[] { action.Secondary }).Where(id => id != 0).Distinct().ToArray(),
+                    Message = $"Предложена труба {action.Secondary}: {action.RuleMismatchText}. Чтобы подключить, передайте id оросителей в confirmRuleMismatch.",
+                });
+            }
+            return held;
+        }
+
         private static Dictionary<string, object> DescribeSkip(PlannedSkip skipped)
         {
             var result = new Dictionary<string, object>
@@ -297,6 +463,12 @@ namespace PluginForRevit2022.Core.Piping
             if (a.PlannedClashes?.Count > 0) result["clashes"] = a.PlannedClashes;
             if (a.DropTiltMm.HasValue) result["dropTiltMm"] = a.DropTiltMm.Value;
             if (a.OpenEnds?.Length > 0) result["openEnds"] = a.OpenEnds;
+            if (a.OutsideMain) result["outsideSelection"] = true;
+            if (a.RuleMismatchText != null)
+            {
+                result["ruleMismatch"] = true;
+                result["ruleMismatchText"] = a.RuleMismatchText;
+            }
             if (a.AlternativeHeights?.Count > 0)
                 result["alternativeHeightsMm"] = a.AlternativeHeights.Select(x => ToMm(x.BranchZ)).ToList();
             if (a.TapSymbol != null)

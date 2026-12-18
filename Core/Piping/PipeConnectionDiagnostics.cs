@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
@@ -46,6 +46,15 @@ namespace PluginForRevit2022.Core.Piping
             }
 
             var items = new List<Item>();
+            // Свободные патрубки деталей, которые смотрят на встречный патрубок или конец трубы.
+            var portGaps = PipeConnectionPlanner.FittingGaps(doc, scope, planGapMm, heightMaxMm, budget);
+            var gapByEnd = portGaps.Where(x => x.To.PipeEnd != null).GroupBy(x => x.To.PipeEnd.Key).ToDictionary(g => g.Key, g => g.First());
+            foreach (PortGap gap in portGaps)
+                items.Add(new Item
+                {
+                    Id = gap.From.Id, Kind = "fitting_port", Class = gap.Problem == null ? "fitting_gap" : "fitting_gap_" + gap.Problem,
+                    Candidate = gap.To.Id, Gap = gap.GapMm, SameSystem = gap.Problem != "other_system",
+                });
             var sizingSeeds = new List<PipeInfo>();
             var cappedStubs = new List<PipeInfo>();
             foreach (PipeInfo pipe in scope.Pipes.Where(x => x.Editable).OrderBy(x => x.Id))
@@ -86,6 +95,8 @@ namespace PluginForRevit2022.Core.Piping
                         }
                     }
                     if (!end.Open) continue;
+                    // Конец трубы смотрит на патрубок детали: он уже учтён парой fitting_gap.
+                    if (best == null && gapByEnd.ContainsKey(end.Key)) continue;
                     items.Add(new Item
                     {
                         Id = pipe.Id,

@@ -265,11 +265,11 @@ class ReflectionSmoke
         void Main(long id) => Node(id, "Main", false, 0, false);
         void Head(long id, long neighbor) => Node(id, "Sprinkler", false, 0, false, neighbor);
         void Cap(long id, long neighbor) => Node(id, "Cap", false, 0, false, neighbor);
-        object Walk(long start, Func<bool> stop = null)
+        object Walk(long start, Func<bool> stop = null, HashSet<long> heads = null)
         {
             MethodInfo reader = typeof(ReflectionSmoke).GetMethod(nameof(BranchFixtureReader), BindingFlags.Static | BindingFlags.NonPublic);
             var read = reader.MakeGenericMethod(nodeType).Invoke(null, new object[] { graph });
-            return Call("Piping.BranchTopology", "Walk", start, read, stop, false);
+            return Call("Piping.BranchTopology", "Walk", start, read, stop, false, heads);
         }
         object Property(object result, string name) => result.GetType().GetProperty(name).GetValue(result);
         HashSet<long> Ids(object result, string name) => (HashSet<long>)Property(result, name);
@@ -326,6 +326,32 @@ class ReflectionSmoke
         Main(1); Main(2); Fitting(3, true, 1, 4); Pipe(4, true, 500, false, 3, 5); Fitting(5, true, 2, 4);
         Check(Failure(Walk(4)) == "multiple_main_connections", "Two physical main junctions must refuse branch sizing.");
         Console.WriteLine("PASS: one split-main tee, branch cycle and two main junctions");
+
+        // Опуски с открытым концом (оросителя ещё нет) — это опуски, а не трубы ветки; горизонтальный открытый конец остаётся веткой.
+        graph.Clear();
+        Main(1); Fitting(2, true, 1, 3); Pipe(3, true, 2000, true, 2, 5, 6, 7, 8, 20);
+        for (long i = 0; i < 4; i++)
+        {
+            Fitting(5 + i, true, 3, 10 + i);
+            Pipe(10 + i, false, 200, false, 5 + i);
+        }
+        Defined(Walk(3), 2000, new long[] { 3 }, Array.Empty<long>());
+        foreach (object result in new[] { Walk(3), Walk(3, null, new HashSet<long> { 10, 11, 12, 13 }) })
+            Check(Ids(result, "DropIds").SetEquals(new long[] { 10, 11, 12, 13 }) && Ids(result, "PipeIds").SetEquals(new long[] { 3 }),
+                "Open-ended vertical drops must be drops, not branch pipes.");
+        Check(!Ids(Walk(3, null, new HashSet<long> { 3 }), "DropIds").Contains(3), "A horizontal pipe is never a planned drop.");
+        Console.WriteLine("PASS: open-ended vertical drops are excluded from the branch pipes");
+    }
+
+    static void CheckPortGapLimit()
+    {
+        double Limit(double axisZ, double pipeGap, double height) =>
+            (double)Call("Piping.PipeConnectionPlanner", "PortAxisLimitMm", axisZ, pipeGap, height);
+        Check(Limit(1, 300, 1500) == 1500 && Limit(-0.9, 300, 1500) == 1500, "A vertical port axis must use heightMaxMm.");
+        Check(Limit(0, 300, 1500) == 300 && Limit(0.7, 300, 1500) == 300 && Limit(0.5, 300, 1500) == 300,
+            "A horizontal or slanted port axis must use pipeGapMm.");
+        Check((double)Call("Piping.PipeConnectionPlanner", "PortGapMm", 300.0, 1500.0) == 1500, "Candidate reach is the larger limit.");
+        Console.WriteLine("PASS: fitting port gap limit depends on the axis direction");
     }
 
     static int Main(string[] args)
@@ -336,6 +362,7 @@ class ReflectionSmoke
             plugin = typeof(CableRecord).Assembly;
             CheckResizeConnectors();
             CheckBranchTopology();
+            CheckPortGapLimit();
             Check(Call("ClashOperations", "SelectionNeeded", 500, 500, "view") == null, "The exact limit is allowed.");
             var guard = (Dictionary<string, object>)Call("ClashOperations", "SelectionNeeded", 501, 500, "view");
             Check((bool)guard["needsSelection"] && (int)guard["totalElements"] == 501, "Large views require selection.");

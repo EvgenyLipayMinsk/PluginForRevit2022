@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Script.Serialization;
@@ -206,6 +206,35 @@ namespace PluginForRevit2022.Core
                 }
             }
             if (count > 0) WriteHighlights(view, schema, records);
+            return count;
+        }
+
+        /// <summary>
+        /// Вызывается внутри транзакции. Снимает подсветку AerBIM только с указанных элементов (исправленное соединение),
+        /// остальные подсвеченные места остаются.
+        /// </summary>
+        internal static int ClearElements(Document doc, View view, IEnumerable<long> ids)
+        {
+            Schema schema = Schema.Lookup(HighlightSchemaId);
+            if (schema == null || !view.AreGraphicsOverridesAllowed()) return 0;
+            var records = ReadHighlights(view, schema);
+            int count = 0;
+            foreach (long id in ids.Distinct())
+            {
+                Element element = doc.GetElement(RevitIds.ToElementId(id));
+                if (element == null || !records.TryGetValue(element.UniqueId, out HighlightRecord previous)) continue;
+                using (OverrideGraphicSettings settings = view.GetElementOverrides(element.Id))
+                {
+                    if (Pack(settings.ProjectionLineColor) == previous.Applied) settings.SetProjectionLineColor(Unpack(previous.Projection));
+                    if (Pack(settings.CutLineColor) == previous.Applied) settings.SetCutLineColor(Unpack(previous.Cut));
+                    view.SetElementOverrides(element.Id, settings);
+                }
+                records.Remove(element.UniqueId);
+                ++count;
+            }
+            if (count == 0) return 0;
+            if (records.Count == 0) view.DeleteEntity(schema);
+            else WriteHighlights(view, schema, records);
             return count;
         }
 

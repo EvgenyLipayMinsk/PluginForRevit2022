@@ -387,6 +387,10 @@ namespace PluginForRevit2022.Mcp
                     UprightDropMm = args.Double("uprightDropMm") ?? 150, BranchRiseMinMm = args.Double("branchRiseMinMm") ?? 60,
                     BranchLegMinMm = args.Double("branchLegMinMm") ?? 200, SlantMaxDeg = args.Double("slantMaxDeg") ?? 15, OwnTapMaxMm = args.Double("ownTapMaxMm") ?? 600, OffsetMaxMm = args.Double("offsetMaxMm") ?? 600,
                     MaxConnections = args.Int("maxConnections") ?? 100,
+                    ConnectMode = args.String("connectMode") ?? "auto",
+                    TargetIds = new HashSet<long>(args.StringList("targetIds").Select(x => ParseTargetId(x))),
+                    MatchParameters = args.HasKey("matchParameters") ? args.StringList("matchParameters") : new List<string> { "Комментарии" },
+                    ConfirmRuleMismatch = new HashSet<long>(args.StringList("confirmRuleMismatch").Select(x => ParseTargetId(x, "confirmRuleMismatch"))),
                 }, args.Bool("dryRun") ?? true, args.Bool("selectSkipped") ?? false, ConnectionClashes(args),
                 args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Bool("verbose") ?? false,
                 args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
@@ -632,6 +636,13 @@ namespace PluginForRevit2022.Mcp
 
         private static Document ActiveDocument(UIApplication app) =>
             app.ActiveUIDocument?.Document ?? throw new InvalidOperationException("В Revit нет открытого документа.");
+
+        private static long ParseTargetId(string value, string name = "targetIds")
+        {
+            if (long.TryParse(value?.Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out long id) && id > 0)
+                return id;
+            throw new System.ArgumentException($"{name}: «{value}» не является идентификатором элемента.");
+        }
 
         private static Core.ClashExecutionOptions ConnectionClashes(McpArgs args)
         {

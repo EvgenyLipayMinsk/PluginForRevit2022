@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.DB.Mechanical;
@@ -9,14 +10,14 @@ namespace PluginForRevit2022.Core.Piping
     internal static class PipeBranchWalker
     {
         internal static BranchWalkResult Walk(MEPCurve start, double mainMinDnMm,
-            OperationBudget budget = null, bool keepStartPipe = false)
+            OperationBudget budget = null, bool keepStartPipe = false, ISet<long> plannedHeads = null)
         {
             Document doc = start.Document;
             return BranchTopology.Walk(RevitIds.IdOf(start.Id), id =>
             {
                 Element element = doc.GetElement(RevitIds.ToElementId(id));
                 return element == null ? null : ReadNode(element, mainMinDnMm);
-            }, budget == null ? (Func<bool>)null : () => budget.Expired, keepStartPipe);
+            }, budget == null ? (Func<bool>)null : () => budget.Expired, keepStartPipe, plannedHeads);
         }
 
         private static BranchNode ReadNode(Element element, double mainMinDnMm)

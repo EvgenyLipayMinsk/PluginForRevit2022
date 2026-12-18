@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -133,6 +133,10 @@
     <Compile Include="CmdMcp.cs" />
     <Compile Include="CmdMarkDevices.cs" />
     <Compile Include="CmdGuarded.cs" />
+    <Compile Include="UI\PipelineWindows.cs" />
+    <Compile Include="Core\Piping\PipeConnectionRebuild.cs" />
+    <Compile Include="Core\Piping\PipeConnectionSettings.cs" />
+    <Compile Include="CmdPipelines.cs" />
     <Compile Include="CmdInstructions.cs" />
     <Compile Include="CmdSaveLog.cs" />
     <Compile Include="CmdDeviceLine.cs" />
@@ -203,6 +207,8 @@
     <Compile Include="Core\Piping\PipeGeometry.cs" />
     <Compile Include="Core\Piping\PipeNetworkScope.cs" />
     <Compile Include="Core\Piping\PipeConnectionPlanner.cs" />
+    <Compile Include="Core\Piping\PipeFittingGaps.cs" />
+    <Compile Include="Core\Piping\SprinklerTargetRules.cs" />
     <Compile Include="Core\Piping\PipeConnectionExecutor.cs" />
     <Compile Include="Core\Piping\SystemCalculationPause.cs" />
     <Compile Include="Core\Piping\PipeConnectionDiagnostics.cs" />

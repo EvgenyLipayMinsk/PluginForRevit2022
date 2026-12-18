@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
@@ -35,6 +35,9 @@ namespace PluginForRevit2022.UI
             ["lines"] = ("M9 6 H20 M9 12 H20 M9 18 H20", "M4 6 A1.2 1.2 0 1 0 6.4 6 A1.2 1.2 0 1 0 4 6 M4 12 A1.2 1.2 0 1 0 6.4 12 A1.2 1.2 0 1 0 4 12 M4 18 A1.2 1.2 0 1 0 6.4 18 A1.2 1.2 0 1 0 4 18"),
             ["worksetComments"] = ("M3 4 H11 V10 H3 Z M13 4 H21 V10 H13 Z M3 14 H11 V20 H3 Z", "M14 15 H21 V20 H16 L14 22 Z"),
             ["clash"] = ("M3 9 H14 V20 H3 Z M10 4 H21 V15 H10 Z", "M10 9 H14 V15 H10 Z"),
+            ["pipeConnect"] = ("M2 9 H9 V15 H2 Z M15 9 H22 V15 H15 Z", "M9 12 H15 M12 9 V15"),
+            ["sprinklerConnect"] = ("M3 4 H21 V8 H3 Z M11 8 V14", "M8 14 H16 L12 19 Z M9 21 H15"),
+            ["pipeCheck"] = ("M2 10 H14 V14 H2 Z", "M17 7 A5 5 0 1 0 17.01 7 Z M20.5 15.5 L23 18"),
         };
 
         /// <summary>Крупный значок 32×32.</summary>

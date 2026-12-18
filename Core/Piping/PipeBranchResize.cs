@@ -57,6 +57,9 @@ namespace PluginForRevit2022.Core.Piping
             return ToMm(foot.DistanceTo(start) + start.DistanceTo(turn) + turn.DistanceTo(action.PointA));
         }
 
+        private static bool IsOpenEndConnection(PlannedAction action) =>
+            action.Type == "end_connect" || action.Type == "stub_extend";
+
         private static HashSet<long> AddedSprinklers(IEnumerable<PlannedAction> actions) =>
             new HashSet<long>(actions.SelectMany(a => a.Members ?? new[] { a.Primary }));
 
@@ -66,6 +69,8 @@ namespace PluginForRevit2022.Core.Piping
             var results = new List<object>();
             if (settings.Sizing == null) return results;
             var byPipe = new Dictionary<long, BranchPlan>();
+            // Трубы с открытым концом, к которым план подключит ороситель: это опуски, а не трубы ветки.
+            var plannedHeads = new HashSet<long>(plan.Actions.Where(IsOpenEndConnection).Select(a => a.Secondary));
             var uncheckedActions = new HashSet<PlannedAction>();
             void SkipUnchecked(PlannedAction action, string message)
             {
@@ -90,7 +95,7 @@ namespace PluginForRevit2022.Core.Piping
                     if (!byPipe.TryGetValue(action.Secondary, out BranchPlan state))
                     {
                         var branch = PipeBranchWalker.Walk(source, settings.MainMinDnMm, plan.Budget,
-                            keepStartPipe: action.Type == "side_run");
+                            keepStartPipe: action.Type == "side_run", plannedHeads: plannedHeads);
                         state = new BranchPlan { Branch = branch };
                         foreach (long id in branch.NetworkPipeIds) byPipe[id] = state;
                         byPipe[action.Secondary] = state;
@@ -248,6 +253,9 @@ namespace PluginForRevit2022.Core.Piping
             excluded.UnionWith(change.Branch.DropIds);
             excluded.UnionWith(change.Branch.SprinklerIds);
             excluded.UnionWith(change.Branch.MainIds);
+            // Коллизии существующих тел считаются «бывшими раньше», как и при записи (VerifyActualClashes).
+            foreach (var hit in ExactHits(doc, change, budget))
+                change.ExistingHits.Add((hit.source, hit.hit.LinkId, hit.hit.ElementId));
             foreach (MEPCurve pipe in pipes)
             {
                 long id = RevitIds.IdOf(pipe.Id);
@@ -261,10 +269,12 @@ namespace PluginForRevit2022.Core.Piping
                 XYZ start = axis.GetEndPoint(0), end = axis.GetEndPoint(1);
                 var old = new HashSet<(long?, long)>(change.Index.CheckSegment(start, end, before, excluded, false, budget: budget)
                     .Select(hit => (hit.LinkId, hit.ElementId)));
+                foreach (var oldHit in old) change.ExistingHits.Add((id, oldHit.Item1, oldHit.Item2));
                 foreach (var hit in change.Index.CheckSegment(start, end, after, excluded, false, budget: budget))
                 {
                     PlanFailure.CheckTime(budget, "коллизии при увеличении Ду", id);
-                    bool existed = old.Contains((hit.LinkId, hit.ElementId));
+                    bool existed = old.Contains((hit.LinkId, hit.ElementId)) ||
+                        change.ExistingHits.Contains((id, hit.LinkId, hit.ElementId));
                     var item = hit.ToResult();
                     item["sourceElementId"] = id;
                     item["existedBefore"] = existed;
@@ -290,7 +300,8 @@ namespace PluginForRevit2022.Core.Piping
             if (table == null || !IsBranchConnection(action)) return null;
             MEPCurve pipe = PipeAt(doc, action.Secondary);
             if (pipe == null || Dn(pipe) > mainMinDnMm + 0.5) return null;
-            var branch = PipeBranchWalker.Walk(pipe, mainMinDnMm, budget, keepStartPipe: action.Type == "side_run");
+            var heads = IsOpenEndConnection(action) ? new HashSet<long> { action.Secondary } : null;
+            var branch = PipeBranchWalker.Walk(pipe, mainMinDnMm, budget, keepStartPipe: action.Type == "side_run", plannedHeads: heads);
             PlanFailure.CheckTime(budget, "обход ветки", action.Secondary);
             if (!branch.IsDefined)
             {
@@ -303,9 +314,8 @@ namespace PluginForRevit2022.Core.Piping
                 VerifyAccess(doc, change);
                 if (checkGeometry)
                 {
+                    // CheckGrowth заполняет ExistingHits: точные тела и цилиндр по оси со старым радиусом.
                     CheckGrowth(doc, change, options, budget, branchIndexes);
-                    foreach (var hit in ExactHits(doc, change, budget))
-                        change.ExistingHits.Add((hit.source, hit.hit.LinkId, hit.hit.ElementId));
                 }
             }
             return change;

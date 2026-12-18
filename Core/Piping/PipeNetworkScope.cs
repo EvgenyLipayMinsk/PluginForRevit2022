@@ -88,6 +88,8 @@ namespace PluginForRevit2022.Core.Piping
         public List<FamilyInstance> Sprinklers = new List<FamilyInstance>();
         /// <summary>Фитинги и арматура рабочего набора, для подсчёта открытых коннекторов.</summary>
         public List<FamilyInstance> OtherOwners = new List<FamilyInstance>();
+        /// <summary>Детали и арматура вне выделения: только встречные кандидаты для свободных патрубков.</summary>
+        public List<FamilyInstance> ForeignFittings = new List<FamilyInstance>();
         /// <summary>Оборудование и приборы (ШПК и т. п.): только для подсчёта в диагностике.</summary>
         public List<FamilyInstance> Equipment = new List<FamilyInstance>();
         public HashSet<long> SelectedIds = new HashSet<long>();
@@ -212,7 +214,11 @@ namespace PluginForRevit2022.Core.Piping
                 }
                 else if (e is FamilyInstance instance)
                 {
-                    if (!editable) continue;
+                    if (!editable)
+                    {
+                        if (IsPipeFitting(e) || IsCategory(e, BuiltInCategory.OST_PipeAccessory)) scope.ForeignFittings.Add(instance);
+                        continue;
+                    }
                     if (IsCategory(e, BuiltInCategory.OST_Sprinklers))
                     {
                         if (names.Count != 0 && !SprinklerMatches(instance, names)) continue;

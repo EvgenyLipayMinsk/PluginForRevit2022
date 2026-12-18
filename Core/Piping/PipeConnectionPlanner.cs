@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
@@ -13,6 +13,8 @@ namespace PluginForRevit2022.Core.Piping
         /// <summary>Наибольшая разница высот ветки и магистрали для подъёма или опуска к магистрали.</summary>
         public double HeightMaxMm = 1500;
         public int MaxConnections = 100;
+        /// <summary>Разрешить тройник в бок трубы большего Ду вне выделения (кнопка панели с предпросмотром). Для MCP выключено.</summary>
+        public bool AllowUnselectedMain;
     }
 
     internal sealed class SprinklerConnectParams
@@ -35,6 +37,20 @@ namespace PluginForRevit2022.Core.Piping
         /// <summary>Ряд: отклонение сплинклера от оси ряда в плане, наибольший шаг между соседними, разброс высот.</summary>
         public double RowToleranceMm = 50, RowGapMaxMm = 4000, RowHeightMaxMm = 1500;
         public int MaxConnections = 100;
+        /// <summary>auto — как раньше; own_tap — у каждого оросителя своя врезка в магистраль, без рядов и чужих веток; row — только общие ветки рядов.</summary>
+        public string ConnectMode = "auto";
+        /// <summary>Режим отдельного оросителя (таблица правил по «Комментариям» кнопки панели); null — ConnectMode.</summary>
+        public Func<Element, string> ModeOf;
+        /// <summary>Ручное указание цели: подключать только к этим трубам (выделенные трубы и targetIds). Пусто — без ограничения.</summary>
+        public HashSet<long> TargetIds = new HashSet<long>();
+        /// <summary>Параметры, значения которых у оросителя и трубы должны совпадать (правило 2026-12-17: по «Комментариям»).</summary>
+        public List<string> MatchParameters = new List<string> { "Комментарии" };
+        /// <summary>
+        /// Панель с предпросмотром: действия с несовпавшим параметром остаются в плане (галочка снята) и записываются только после явной отметки.
+        /// Без предпросмотра и в MCP они не записываются, если ороситель не назван в ConfirmRuleMismatch.
+        /// </summary>
+        public bool RuleMismatchInPlan;
+        public HashSet<long> ConfirmRuleMismatch = new HashSet<long>();
     }
 
     /// <summary>Одно запланированное действие. Элементы заданы идентификаторами: исполнитель берёт живые объекты заново.</summary>
@@ -72,6 +88,10 @@ namespace PluginForRevit2022.Core.Piping
         public double? DropTiltMm;
         public long[] OpenEnds;
         public List<PlannedAction> AlternativeHeights;
+        /// <summary>Тройник или врезка в магистраль вне выделения: магистраль будет изменена.</summary>
+        public bool OutsideMain;
+        /// <summary>Несовпадение отбора по параметру: ороситель подключается к трубе с другим значением. null — совпадает.</summary>
+        public string RuleMismatchText;
         public bool HasShift => ShiftBranch != 0;
         public PlannedAction Copy() => (PlannedAction)MemberwiseClone();
     }
@@ -313,10 +333,13 @@ namespace PluginForRevit2022.Core.Piping
         // ---- Труба с трубой ----
 
         internal static ConnectionPlan PlanPipes(Document doc, PipeNetworkScope scope, PipeConnectParams p,
-            Core.Clashes.ObstacleIndex obstacles = null, ClashExecutionOptions clashes = null, OperationBudget budget = null, bool verbose = false)
+            Core.Clashes.ObstacleIndex obstacles = null, ClashExecutionOptions clashes = null, OperationBudget budget = null, bool verbose = false,
+            PipeType pipeType = null)
         {
             var plan = new ConnectionPlan { Obstacles = obstacles, ClashOptions = clashes ?? new ClashExecutionOptions(), Budget = budget, Verbose = verbose };
             var used = new HashSet<long>();
+            // Сначала свободные патрубки деталей: конец трубы, который смотрит на патрубок, иначе ушёл бы в no_candidate.
+            PlanFittingGaps(doc, scope, p, plan, used, pipeType);
             var routing = new Dictionary<long, RoutingInfo>();
             RoutingInfo Route(PipeInfo pipe)
             {
@@ -334,6 +357,7 @@ namespace PluginForRevit2022.Core.Piping
             var fed = new Dictionary<long, bool>();
             foreach (PipeEnd e in ends)
             {
+                if (plan.TimedOut) break;
                 if (plan.TimedOut) break;
                 if (used.Contains(e.Key)) continue;
                 double reach = FromMm(Math.Max(Math.Max(p.PipeGapMm, p.CornerMaxMm), p.JogMaxMm));
@@ -364,10 +388,22 @@ namespace PluginForRevit2022.Core.Piping
 
                 EndMatch m = same[0];
                 var ids = new[] { e.Pipe.Id, m.Target.Id };
+                bool outsideMain = false;
                 if (!m.Target.Editable)
                 {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "not_in_selection", Ids = ids, Message = "Вторая труба не в выделении." });
-                    continue;
+                    // Только тройник в бок трубы большего Ду; торцы, углы, сдвиги и вставки вне выделения запрещены.
+                    if (!(p.AllowUnselectedMain && m.Class == "end_to_side" && IsLarger(m.Target, e.Pipe)))
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "not_in_selection", Ids = ids, Message = "Вторая труба не в выделении." });
+                        continue;
+                    }
+                    List<string> access = ModelEditAccess.Check(doc, new[] { RevitIds.ToElementId(m.Target.Id) });
+                    if (access.Count != 0)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "edit_access", Ids = ids, Message = string.Join(" ", access) });
+                        continue;
+                    }
+                    outsideMain = true;
                 }
                 if (plan.Actions.Count >= p.MaxConnections)
                 {
@@ -382,6 +418,7 @@ namespace PluginForRevit2022.Core.Piping
                     plan.Skipped.Add(new PlannedSkip { Reason = skip, Ids = ids, Message = "Для сопряжения нет подходящего правила или размера." });
                     continue;
                 }
+                action.OutsideMain = outsideMain;
                 action = SelectCheckedAction(doc, plan, action, TypeOf(doc, e.Pipe), () => same.Skip(1)
                     .Where(x => x.Target.Editable && (x.TargetEnd == null || !used.Contains(x.TargetEnd.Key)))
                     .Select(x => BuildPipeJoin(e, x, Route, out _)));
@@ -467,7 +504,15 @@ namespace PluginForRevit2022.Core.Piping
             RoutingInfo hostRoute = route(m.Main), ownRoute = route(e.Pipe);
             string variant = hostRoute.PreferredJunction == PreferredJunctionType.Tap ? "takeoff" : "tee";
             if (skip == null && (!hostRoute.Junction || !ownRoute.Elbow)) { skip = "no_routing_fitting"; message = "В настройках типа трубы нет отвода или врезки (тройника)."; }
-            if (skip == null && variant == "tee" && !m.Main.Editable) { skip = "not_in_selection"; message = "Врезка тройником разбивает магистраль вне выделения."; }
+            if (skip == null && variant == "tee" && !m.Main.Editable)
+            {
+                if (!p.AllowUnselectedMain) { skip = "not_in_selection"; message = "Врезка тройником разбивает магистраль вне выделения."; }
+                else
+                {
+                    List<string> access = ModelEditAccess.Check(doc, new[] { RevitIds.ToElementId(m.Main.Id) });
+                    if (access.Count != 0) { skip = "edit_access"; message = string.Join(" ", access); }
+                }
+            }
             if (skip == null && Math.Abs(m.RiseMm) < ToMm(m.Main.Radius + e.Pipe.Radius) + 50)
             { skip = "no_vertical_room"; message = "Ветка слишком близко по высоте к магистрали для отвода и врезки."; }
             if (skip != null)
@@ -490,6 +535,7 @@ namespace PluginForRevit2022.Core.Piping
                 GapMm = option.PlanMm,
                 DeviationMm = option.RiseMm,
                 Note = option.RiseMm > 0 ? "branch_above_main" : "branch_below_main",
+                OutsideMain = !option.Main.Editable,
             };
             IEnumerable<PlannedAction> OtherRisers()
             {
@@ -497,6 +543,7 @@ namespace PluginForRevit2022.Core.Piping
                 {
                     RoutingInfo routing = route(option.Main);
                     bool takeoff = routing.PreferredJunction == PreferredJunctionType.Tap;
+                    // Запасную магистраль вне выделения сами не подставляем: разрешена только однозначно найденная.
                     if (!routing.Junction || (!takeoff && !option.Main.Editable) ||
                         Math.Abs(option.RiseMm) < ToMm(option.Main.Radius + e.Pipe.Radius) + 50) continue;
                     yield return BuildRiser(option, takeoff ? "takeoff" : "tee");
@@ -515,290 +562,355 @@ namespace PluginForRevit2022.Core.Piping
             Core.Clashes.ObstacleIndex obstacles = null, ClashExecutionOptions clashes = null, OperationBudget budget = null, bool verbose = false)
         {
             var plan = new ConnectionPlan { Obstacles = obstacles, ClashOptions = clashes ?? new ClashExecutionOptions(), Budget = budget, Verbose = verbose };
+            var rules = new SprinklerTargetRules(p.TargetIds, p.MatchParameters);
             FamilySymbol tap = plan.TimedOut ? null : ResolveTap(doc, pipeType, p.TapType, plan);
             var usedStubs = new HashSet<long>();
             var lockedBranches = new HashSet<long>();
             var usedEnds = new HashSet<long>();
             double minRise = 10.0 / MmPerFoot;
             var sizeCache = new Dictionary<long, bool>();
-            // Сплинклеры без отвода рядом: после обхода собираем их в ряды к магистрали (свой отвод).
-            var orphans = new List<SprinklerPoint>();
-            var sideRunCandidates = new List<SprinklerPoint>();
-            var deferred = new Dictionary<long, (PlannedAction Action, PlannedSkip Skip)>();
             var connectedTypes = scope.HasSystemFilter ? new HashSet<ElementId>() : ConnectedSprinklerTypes(doc, scope, plan);
 
             var connected = new HashSet<long>();
-            foreach (FamilyInstance spr in scope.Sprinklers)
-            {
-                if (plan.TimedOut) break;
-                Connector conn = EndConnectors(spr).FirstOrDefault(c => !c.IsConnected && c.Domain == Domain.DomainPiping);
-                long sprId = RevitIds.IdOf(spr.Id);
-                if (conn == null) { connected.Add(sprId); continue; }
-                XYZ s = conn.Origin;
-                XYZ d = conn.CoordinateSystem.BasisZ.Normalize();
-                if (conn.Shape != ConnectorProfileType.Round)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "no_candidate", Ids = new[] { sprId }, Message = "Коннектор сплинклера не круглый." });
-                    continue;
-                }
-                double dn = conn.Radius * 2;
-                long sizeKey = (long)Math.Round(ToMm(dn) * 10, MidpointRounding.AwayFromZero);
-                if (!sizeCache.TryGetValue(sizeKey, out bool sizeOk)) sizeCache[sizeKey] = sizeOk = SizeInSegment(doc, pipeType, dn);
-                if (!sizeOk)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "size_not_in_segment", Ids = new[] { sprId }, Message = $"DN {ToMm(dn):0.#} нет в сегменте типа трубы." });
-                    continue;
-                }
-                if (Math.Abs(d.Z) < 0.7)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "no_candidate", Ids = new[] { sprId }, Message = "Коннектор сплинклера не вертикален: не поддерживается." });
-                    continue;
-                }
-                if (plan.Actions.Count >= p.MaxConnections)
-                {
-                    plan.Remaining++;
-                    plan.Skipped.Add(new PlannedSkip { Reason = "limit", Ids = new[] { sprId }, Message = "Достигнут maxConnections." });
-                    continue;
-                }
-
-                MEPSystem system = PipeNetworkScope.SystemOfSprinkler(spr);
-                ElementId sType = system?.GetTypeId();
-                string sAbbr = system?.get_Parameter(BuiltInParameter.RBS_SYSTEM_ABBREVIATION_PARAM)?.AsString()?.Trim();
-                ElementId level = LevelOf(spr);
-                ElementId inferred = null;
-                if (system == null && !scope.HasSystemFilter && connectedTypes.Count == 0)
-                {
-                    var choices = LocalSystemChoices(scope, s, level, p, plan);
-                    if (plan.TimedOut) break;
-                    if (choices.Count > 1)
-                    {
-                        plan.Skipped.Add(new PlannedSkip { Reason = "needs_system", Ids = new[] { sprId },
-                            Systems = choices.Select(x => doc.GetElement(x)?.Name ?? RevitIds.IdOf(x).ToString()).ToList(),
-                            Message = "У оросителя нет системы. Укажите systems: рядом несколько типов систем ПТ." });
-                        continue;
-                    }
-                    inferred = choices.FirstOrDefault();
-                }
-                bool Compatible(PipeInfo q) => scope.MatchesLevel(level, q) && (system != null
-                    ? SameSystem(sType, sAbbr, q.SystemType, q.Abbreviation)
-                    : scope.HasSystemFilter || (inferred != null ? q.SystemType == inferred : connectedTypes.Contains(q.SystemType)));
-
-                var sprinklerPoint = new SprinklerPoint
-                {
-                    Id = sprId, Point = s, Upright = d.Z < 0, Diameter = dn, Fits = Compatible,
-                };
-                sideRunCandidates.Add(sprinklerPoint);
-                void FindOwnBranch() => orphans.Add(sprinklerPoint);
-
-                // Приоритет 0: открытый конец трубы уже стоит в коннекторе сплинклера, нужно только соединить.
-                PipeEnd touching = TouchingEnd(scope, s, d, usedEnds, Compatible);
-                if (touching != null)
-                {
-                    plan.Actions.Add(new PlannedAction
-                    {
-                        Type = "end_connect",
-                        Primary = sprId,
-                        Secondary = touching.Pipe.Id,
-                        SecondaryEnd = touching.Index,
-                        PointA = s,
-                        PointB = touching.Origin,
-                        DnMm = ToMm(dn),
-                        DeviationMm = ToMm(touching.Origin.DistanceTo(s)),
-                        Note = "pipe_end_at_sprinkler",
-                    });
-                    usedEnds.Add(touching.Key);
-                    continue;
-                }
-
-                // Приоритет 1: патрубок с заглушкой.
-                var stub = FindStub(scope, s, d, dn, p, usedStubs, Compatible, out PlannedAction stubAction, out bool stubAmbiguous);
-                if (stubAmbiguous)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "ambiguous", Ids = new[] { sprId }, Message = "Два близких патрубка с заглушкой." });
-                    continue;
-                }
-                if (stub != null)
-                {
-                    stubAction.Primary = sprId;
-                    stubAction.DnMm = ToMm(dn);
-                    if (AddCheckedAction(doc, plan, stubAction, pipeType)) usedStubs.Add(stub.Id);
-                    continue;
-                }
-
-                // Приоритеты 2 и 3: врезка в трубу.
-                var found = new List<(PipeInfo Pipe, double H, double Rise, XYZ Foot, double T)>();
-                bool otherSystem = false;
-                foreach (PipeInfo q in scope.Near(s, FromMm(p.SearchMm)))
-                {
-                    if (plan.TimedOut) break;
-                    if (!q.Fire || q.Length < FromMm(p.StubMaxMm) || Math.Abs(q.Dir.Z) > 0.5 || lockedBranches.Contains(q.Id)) continue;
-                    XYZ a2 = Horizontal(q.A), ab = Horizontal(q.B) - a2;
-                    double l2 = ab.DotProduct(ab);
-                    if (l2 < 1e-12) continue;
-                    double t = (Horizontal(s) - a2).DotProduct(ab) / l2;
-                    double margin = Math.Max(q.Radius, 0) / Math.Sqrt(l2);
-                    if (t < margin || t > 1 - margin) continue;
-                    XYZ foot = q.A + (q.B - q.A) * t;
-                    double h = ToMm(Horizontal(s - foot).GetLength());
-                    if (h > p.SearchMm) continue;
-                    double rise = (foot - s).DotProduct(d);
-                    if (rise <= 0) continue;
-                    if (!Compatible(q)) { otherSystem = true; continue; }
-                    found.Add((q, h, rise, foot, t));
-                }
-                // Ветка рядом приоритетна, но не должна притянуть ороситель с другого уровня.
-                var branches = found.Where(x => !IsMainDn(x.Pipe, p.MainMinDnMm) && ToMm(x.Rise) <= p.HeightMaxMm).ToList();
-                var directMains = found.Where(x => IsMainDn(x.Pipe, p.MainMinDnMm) && x.H <= p.AlignMm &&
-                    ToMm(x.Rise) <= p.HeightMaxMm).ToList();
-                if (plan.TimedOut) break;
-                var withinOffset = branches.Where(x => x.H <= p.OffsetMaxMm || x.H <= p.AlignMm).ToList();
-                if (withinOffset.Count == 0 && branches.Count != 0)
-                {
-                    var distant = branches.OrderBy(x => x.H).ThenBy(x => x.Pipe.Id).First();
-                    deferred[sprId] = (null, new PlannedSkip { Reason = "offset_too_far", Ids = new[] { sprId, distant.Pipe.Id },
-                        Message = $"Вынос {distant.H:0} мм больше offsetMaxMm ({p.OffsetMaxMm:0} мм)." });
-                    FindOwnBranch();
-                    continue;
-                }
-                found = withinOffset.Count > 0 ? withinOffset : directMains;
-                if (found.Count == 0)
-                {
-                    sprinklerPoint.OtherSystem = otherSystem;
-                    FindOwnBranch();
-                    continue;
-                }
-                var ranked = found.OrderBy(x => x.H + 0.25 * ToMm(x.Rise)).ThenBy(x => x.Pipe.Id).ToList();
-                if (ranked.Count >= 2)
-                {
-                    double s0 = ranked[0].H + 0.25 * ToMm(ranked[0].Rise), s1 = ranked[1].H + 0.25 * ToMm(ranked[1].Rise);
-                    if (s1 - s0 <= AmbiguityRatio * s1)
-                    {
-                        plan.Skipped.Add(new PlannedSkip { Reason = "ambiguous", Ids = new[] { sprId, ranked[0].Pipe.Id, ranked[1].Pipe.Id }, Message = "Два близких кандидата." });
-                        continue;
-                    }
-                }
-
-                var best = ranked[0];
-                PipeInfo main = best.Pipe;
-                PipeType mainType = TypeOf(doc, main);
-                RoutingInfo route = mainType == null ? new RoutingInfo() : RoutingOf(mainType);
-                bool alignedNow = best.H <= p.AlignMm;
-                PlannedAction shiftPlan = null;
-                if (!alignedNow && best.H > p.OffsetMaxMm)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "offset_too_far", Ids = new[] { sprId, main.Id },
-                        Message = $"Вынос {best.H:0} мм больше offsetMaxMm ({p.OffsetMaxMm:0} мм)." });
-                    continue;
-                }
-                if (!alignedNow && best.H <= p.ShiftMaxMm && !plan.Actions.Any(x => x.Secondary == main.Id || x.ShiftBranch == main.Id))
-                    shiftPlan = TryBranchShift(scope, main, s, p, lockedBranches, out _);
-
-                if (best.Rise < main.Radius + minRise)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "no_vertical_room", Ids = new[] { sprId, main.Id }, Message = "Сплинклер слишком близко по высоте к оси трубы." });
-                    continue;
-                }
-                bool needElbow = !alignedNow && shiftPlan == null;
-                if (!route.Junction || (needElbow && !HasElbow(doc, pipeType, dn, 90)))
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "no_routing_fitting", Ids = new[] { sprId, main.Id },
-                        Message = "В настройках типов труб нет врезки или отвода 90° для выноса." });
-                    continue;
-                }
-                var existingTaps = TapSymbols(doc, mainType);
-                if (existingTaps.Count == 0)
-                {
-                    plan.Skipped.Add(new PlannedSkip { Reason = "no_routing_fitting", Ids = new[] { sprId, main.Id },
-                        Message = "В настройках существующей трубы нет врезки для подключения оросителя." });
-                    continue;
-                }
-                if (tap == null) WarnAmbiguousTap(plan, mainType, existingTaps);
-                var action = new PlannedAction
-                {
-                    Type = alignedNow || shiftPlan != null ? "drop" : "side_branch",
-                    Variant = "takeoff",
-                    TapSymbol = tap ?? existingTaps[0],
-                    Upright = d.Z < 0,
-                    Primary = sprId,
-                    Secondary = main.Id,
-                    PointA = s,
-                    PointB = best.Foot,
-                    DnMm = ToMm(dn),
-                    DeviationMm = best.H,
-                    Note = alignedNow ? "under_axis" : shiftPlan != null ? "after_branch_shift" : "side",
-                };
-                if (shiftPlan != null)
-                {
-                    action.ShiftBranch = shiftPlan.ShiftBranch;
-                    action.ShiftFitting = shiftPlan.ShiftFitting;
-                    action.ShiftCap = shiftPlan.ShiftCap;
-                    action.ShiftVector = shiftPlan.ShiftVector;
-                    action.DeviationMm = 0;
-                    lockedBranches.Add(main.Id);
-                }
-                IEnumerable<PlannedAction> OtherFeeds()
-                {
-                    if (shiftPlan != null && HasElbow(doc, pipeType, dn, 90))
-                    {
-                        yield return new PlannedAction
-                        {
-                            Type = "side_branch", Variant = "takeoff", TapSymbol = action.TapSymbol, Upright = action.Upright,
-                            Primary = sprId, Secondary = main.Id, PointA = s, PointB = best.Foot, DnMm = ToMm(dn),
-                            DeviationMm = best.H, Note = "side"
-                        };
-                    }
-                    // Можно выбрать уже существующую ветку с другой стороны оросителя.
-                    foreach (var other in ranked.Skip(1))
-                    {
-                        bool aligned = other.H <= p.AlignMm;
-                        if ((!aligned && other.H > p.OffsetMaxMm) || other.Rise < other.Pipe.Radius + minRise ||
-                            (!aligned && !HasElbow(doc, pipeType, dn, 90))) continue;
-                        var otherTaps = TapSymbols(doc, TypeOf(doc, other.Pipe));
-                        if (otherTaps.Count == 0) continue;
-                        yield return new PlannedAction
-                        {
-                            Type = aligned ? "drop" : "side_branch", Variant = "takeoff", TapSymbol = tap ?? otherTaps[0],
-                            Upright = d.Z < 0, Primary = sprId, Secondary = other.Pipe.Id, PointA = s, PointB = other.Foot,
-                            DnMm = ToMm(dn), DeviationMm = other.H, Note = aligned ? "under_axis" : "side"
-                        };
-                    }
-                }
-                var chosen = SelectCheckedAction(doc, plan, action, pipeType, OtherFeeds, false);
-                if (shiftPlan != null && (chosen != action || chosen.ClashRank >= 2)) lockedBranches.Remove(main.Id);
-                if (plan.TimedOut) break;
-                if (chosen?.ClashRank >= 2 && plan.ClashOptions.AvoidClashes)
-                {
-                    deferred[sprId] = (chosen, null);
-                    FindOwnBranch();
-                }
-                else if (chosen?.ClashRank == 3) SkipWall(plan, chosen);
-                else if (chosen != null) plan.Actions.Add(chosen);
-            }
-            if (!plan.TimedOut) PlanRows(doc, scope, orphans, p, pipeType, tap, plan);
             var sprinklerIds = new HashSet<long>(scope.Sprinklers.Select(x => RevitIds.IdOf(x.Id)));
-            foreach (var choice in deferred)
+            // Ороситель, у которого подходящая по системе труба отброшена только из-за параметра отбора (не из-за targetIds).
+            var parameterMissed = new HashSet<long>();
+
+            // Один проход по оросителям. relaxed: параметр отбора не проверяется (второй проход для оросителей, пропущенных rule_mismatch).
+            void Pass(IEnumerable<FamilyInstance> sprinklers, bool relaxed)
             {
-                if (plan.TimedOut) break;
-                var planned = plan.Actions.FirstOrDefault(x => (x.Members ?? new[] { x.Primary }).Contains(choice.Key));
-                var fallback = choice.Value.Action;
-                if (planned != null)
+                // Сплинклеры без отвода рядом: после обхода собираем их в ряды к магистрали (свой отвод).
+                var orphans = new List<SprinklerPoint>();
+                var sideRunCandidates = new List<SprinklerPoint>();
+                var deferred = new Dictionary<long, (PlannedAction Action, PlannedSkip Skip)>();
+                foreach (FamilyInstance spr in sprinklers)
                 {
-                    if (fallback == null || fallback.HasShift || fallback.ClashRank > planned.ClashRank || planned.Members?.Length != 1) continue;
-                    // Бесколлизионный вариант основной ветки уже проверен; при одинаковых препятствиях сохраняется первоначальный способ.
-                    if (planned.ClashRank < 2) continue;
-                    plan.Actions.Remove(planned);
+                    if (plan.TimedOut) break;
+                    Connector conn = EndConnectors(spr).FirstOrDefault(c => !c.IsConnected && c.Domain == Domain.DomainPiping);
+                    long sprId = RevitIds.IdOf(spr.Id);
+                    if (conn == null) { connected.Add(sprId); continue; }
+                    XYZ s = conn.Origin;
+                    XYZ d = conn.CoordinateSystem.BasisZ.Normalize();
+                    if (conn.Shape != ConnectorProfileType.Round)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "no_candidate", Ids = new[] { sprId }, Message = "Коннектор сплинклера не круглый." });
+                        continue;
+                    }
+                    double dn = conn.Radius * 2;
+                    long sizeKey = (long)Math.Round(ToMm(dn) * 10, MidpointRounding.AwayFromZero);
+                    if (!sizeCache.TryGetValue(sizeKey, out bool sizeOk)) sizeCache[sizeKey] = sizeOk = SizeInSegment(doc, pipeType, dn);
+                    if (!sizeOk)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "size_not_in_segment", Ids = new[] { sprId }, Message = $"DN {ToMm(dn):0.#} нет в сегменте типа трубы." });
+                        continue;
+                    }
+                    if (Math.Abs(d.Z) < 0.7)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "no_candidate", Ids = new[] { sprId }, Message = "Коннектор сплинклера не вертикален: не поддерживается." });
+                        continue;
+                    }
+                    if (plan.Actions.Count >= p.MaxConnections)
+                    {
+                        plan.Remaining++;
+                        plan.Skipped.Add(new PlannedSkip { Reason = "limit", Ids = new[] { sprId }, Message = "Достигнут maxConnections." });
+                        continue;
+                    }
+
+                    MEPSystem system = PipeNetworkScope.SystemOfSprinkler(spr);
+                    ElementId sType = system?.GetTypeId();
+                    string sAbbr = system?.get_Parameter(BuiltInParameter.RBS_SYSTEM_ABBREVIATION_PARAM)?.AsString()?.Trim();
+                    ElementId level = LevelOf(spr);
+                    ElementId inferred = null;
+                    if (system == null && !scope.HasSystemFilter && connectedTypes.Count == 0)
+                    {
+                        var choices = LocalSystemChoices(scope, s, level, p, plan);
+                        if (plan.TimedOut) break;
+                        if (choices.Count > 1)
+                        {
+                            plan.Skipped.Add(new PlannedSkip { Reason = "needs_system", Ids = new[] { sprId },
+                                Systems = choices.Select(x => doc.GetElement(x)?.Name ?? RevitIds.IdOf(x).ToString()).ToList(),
+                                Message = "У оросителя нет системы. Укажите systems: рядом несколько типов систем ПТ." });
+                            continue;
+                        }
+                        inferred = choices.FirstOrDefault();
+                    }
+                    SprinklerPoint sprinklerPoint = null;
+                    var ruleValues = rules.ValuesOf(spr);
+                    string mode = p.ModeOf?.Invoke(spr) ?? p.ConnectMode;
+                    bool Compatible(PipeInfo q)
+                    {
+                        if (!scope.MatchesLevel(level, q) || !(system != null
+                            ? SameSystem(sType, sAbbr, q.SystemType, q.Abbreviation)
+                            : scope.HasSystemFilter || (inferred != null ? q.SystemType == inferred : connectedTypes.Contains(q.SystemType))))
+                            return false;
+                        if (!rules.AllowsTarget(q)) { sprinklerPoint.RuleMiss = true; return false; }
+                        if (rules.MatchesParameters(ruleValues, q) || relaxed) return true;
+                        sprinklerPoint.RuleMiss = true;
+                        parameterMissed.Add(sprId);
+                        return false;
+                    }
+
+                    sprinklerPoint = new SprinklerPoint
+                    {
+                        Id = sprId, Point = s, Upright = d.Z < 0, Diameter = dn, Fits = Compatible, RuleValues = ruleValues, Mode = mode,
+                    };
+                    sideRunCandidates.Add(sprinklerPoint);
+                    void FindOwnBranch() => orphans.Add(sprinklerPoint);
+
+                    // Приоритет 0: открытый конец трубы уже стоит в коннекторе сплинклера, нужно только соединить.
+                    PipeEnd touching = TouchingEnd(scope, s, d, usedEnds, Compatible);
+                    if (touching != null)
+                    {
+                        plan.Actions.Add(new PlannedAction
+                        {
+                            Type = "end_connect",
+                            Primary = sprId,
+                            Secondary = touching.Pipe.Id,
+                            SecondaryEnd = touching.Index,
+                            PointA = s,
+                            PointB = touching.Origin,
+                            DnMm = ToMm(dn),
+                            DeviationMm = ToMm(touching.Origin.DistanceTo(s)),
+                            Note = "pipe_end_at_sprinkler",
+                        });
+                        usedEnds.Add(touching.Key);
+                        continue;
+                    }
+
+                    // Приоритет 1: патрубок с заглушкой.
+                    var stub = FindStub(scope, s, d, dn, p, usedStubs, Compatible, out PlannedAction stubAction, out bool stubAmbiguous);
+                    if (stubAmbiguous)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "ambiguous", Ids = new[] { sprId }, Message = "Два близких патрубка с заглушкой." });
+                        continue;
+                    }
+                    if (stub != null)
+                    {
+                        stubAction.Primary = sprId;
+                        stubAction.DnMm = ToMm(dn);
+                        if (AddCheckedAction(doc, plan, stubAction, pipeType)) usedStubs.Add(stub.Id);
+                        continue;
+                    }
+
+                    // Режим own_tap: своя врезка в магистраль, существующие ветки не используем.
+                    if (mode == "own_tap") { FindOwnBranch(); continue; }
+
+                    // Приоритеты 2 и 3: врезка в трубу.
+                    var found = new List<(PipeInfo Pipe, double H, double Rise, XYZ Foot, double T)>();
+                    bool otherSystem = false;
+                    foreach (PipeInfo q in scope.Near(s, FromMm(p.SearchMm)))
+                    {
+                        if (plan.TimedOut) break;
+                        if (!q.Fire || q.Length < FromMm(p.StubMaxMm) || Math.Abs(q.Dir.Z) > 0.5 || lockedBranches.Contains(q.Id)) continue;
+                        XYZ a2 = Horizontal(q.A), ab = Horizontal(q.B) - a2;
+                        double l2 = ab.DotProduct(ab);
+                        if (l2 < 1e-12) continue;
+                        double t = (Horizontal(s) - a2).DotProduct(ab) / l2;
+                        double margin = Math.Max(q.Radius, 0) / Math.Sqrt(l2);
+                        if (t < margin || t > 1 - margin) continue;
+                        XYZ foot = q.A + (q.B - q.A) * t;
+                        double h = ToMm(Horizontal(s - foot).GetLength());
+                        if (h > p.SearchMm) continue;
+                        double rise = (foot - s).DotProduct(d);
+                        if (rise <= 0) continue;
+                        if (!Compatible(q)) { otherSystem = true; continue; }
+                        found.Add((q, h, rise, foot, t));
+                    }
+                    // Ветка рядом приоритетна, но не должна притянуть ороситель с другого уровня.
+                    var branches = found.Where(x => !IsMainDn(x.Pipe, p.MainMinDnMm) && ToMm(x.Rise) <= p.HeightMaxMm).ToList();
+                    var directMains = found.Where(x => IsMainDn(x.Pipe, p.MainMinDnMm) && x.H <= p.AlignMm &&
+                        ToMm(x.Rise) <= p.HeightMaxMm).ToList();
+                    if (plan.TimedOut) break;
+                    var withinOffset = branches.Where(x => x.H <= p.OffsetMaxMm || x.H <= p.AlignMm).ToList();
+                    if (withinOffset.Count == 0 && branches.Count != 0)
+                    {
+                        var distant = branches.OrderBy(x => x.H).ThenBy(x => x.Pipe.Id).First();
+                        deferred[sprId] = (null, new PlannedSkip { Reason = "offset_too_far", Ids = new[] { sprId, distant.Pipe.Id },
+                            Message = $"Вынос {distant.H:0} мм больше offsetMaxMm ({p.OffsetMaxMm:0} мм)." });
+                        FindOwnBranch();
+                        continue;
+                    }
+                    found = withinOffset.Count > 0 ? withinOffset : directMains;
+                    if (found.Count == 0)
+                    {
+                        sprinklerPoint.OtherSystem = otherSystem;
+                        FindOwnBranch();
+                        continue;
+                    }
+                    var ranked = found.OrderBy(x => x.H + 0.25 * ToMm(x.Rise)).ThenBy(x => x.Pipe.Id).ToList();
+                    if (ranked.Count >= 2)
+                    {
+                        double s0 = ranked[0].H + 0.25 * ToMm(ranked[0].Rise), s1 = ranked[1].H + 0.25 * ToMm(ranked[1].Rise);
+                        if (s1 - s0 <= AmbiguityRatio * s1)
+                        {
+                            plan.Skipped.Add(new PlannedSkip { Reason = "ambiguous", Ids = new[] { sprId, ranked[0].Pipe.Id, ranked[1].Pipe.Id }, Message = "Два близких кандидата." });
+                            continue;
+                        }
+                    }
+
+                    var best = ranked[0];
+                    PipeInfo main = best.Pipe;
+                    PipeType mainType = TypeOf(doc, main);
+                    RoutingInfo route = mainType == null ? new RoutingInfo() : RoutingOf(mainType);
+                    bool alignedNow = best.H <= p.AlignMm;
+                    PlannedAction shiftPlan = null;
+                    if (!alignedNow && best.H > p.OffsetMaxMm)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "offset_too_far", Ids = new[] { sprId, main.Id },
+                            Message = $"Вынос {best.H:0} мм больше offsetMaxMm ({p.OffsetMaxMm:0} мм)." });
+                        continue;
+                    }
+                    if (!alignedNow && best.H <= p.ShiftMaxMm && !plan.Actions.Any(x => x.Secondary == main.Id || x.ShiftBranch == main.Id))
+                        shiftPlan = TryBranchShift(scope, main, s, p, lockedBranches, out _);
+
+                    if (best.Rise < main.Radius + minRise)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "no_vertical_room", Ids = new[] { sprId, main.Id }, Message = "Сплинклер слишком близко по высоте к оси трубы." });
+                        continue;
+                    }
+                    bool needElbow = !alignedNow && shiftPlan == null;
+                    if (!route.Junction || (needElbow && !HasElbow(doc, pipeType, dn, 90)))
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "no_routing_fitting", Ids = new[] { sprId, main.Id },
+                            Message = "В настройках типов труб нет врезки или отвода 90° для выноса." });
+                        continue;
+                    }
+                    var existingTaps = TapSymbols(doc, mainType);
+                    if (existingTaps.Count == 0)
+                    {
+                        plan.Skipped.Add(new PlannedSkip { Reason = "no_routing_fitting", Ids = new[] { sprId, main.Id },
+                            Message = "В настройках существующей трубы нет врезки для подключения оросителя." });
+                        continue;
+                    }
+                    if (tap == null) WarnAmbiguousTap(plan, mainType, existingTaps);
+                    var action = new PlannedAction
+                    {
+                        Type = alignedNow || shiftPlan != null ? "drop" : "side_branch",
+                        Variant = "takeoff",
+                        TapSymbol = tap ?? existingTaps[0],
+                        Upright = d.Z < 0,
+                        Primary = sprId,
+                        Secondary = main.Id,
+                        PointA = s,
+                        PointB = best.Foot,
+                        DnMm = ToMm(dn),
+                        DeviationMm = best.H,
+                        Note = alignedNow ? "under_axis" : shiftPlan != null ? "after_branch_shift" : "side",
+                    };
+                    if (shiftPlan != null)
+                    {
+                        action.ShiftBranch = shiftPlan.ShiftBranch;
+                        action.ShiftFitting = shiftPlan.ShiftFitting;
+                        action.ShiftCap = shiftPlan.ShiftCap;
+                        action.ShiftVector = shiftPlan.ShiftVector;
+                        action.DeviationMm = 0;
+                        lockedBranches.Add(main.Id);
+                    }
+                    IEnumerable<PlannedAction> OtherFeeds()
+                    {
+                        if (shiftPlan != null && HasElbow(doc, pipeType, dn, 90))
+                        {
+                            yield return new PlannedAction
+                            {
+                                Type = "side_branch", Variant = "takeoff", TapSymbol = action.TapSymbol, Upright = action.Upright,
+                                Primary = sprId, Secondary = main.Id, PointA = s, PointB = best.Foot, DnMm = ToMm(dn),
+                                DeviationMm = best.H, Note = "side"
+                            };
+                        }
+                        // Можно выбрать уже существующую ветку с другой стороны оросителя.
+                        foreach (var other in ranked.Skip(1))
+                        {
+                            bool aligned = other.H <= p.AlignMm;
+                            if ((!aligned && other.H > p.OffsetMaxMm) || other.Rise < other.Pipe.Radius + minRise ||
+                                (!aligned && !HasElbow(doc, pipeType, dn, 90))) continue;
+                            var otherTaps = TapSymbols(doc, TypeOf(doc, other.Pipe));
+                            if (otherTaps.Count == 0) continue;
+                            yield return new PlannedAction
+                            {
+                                Type = aligned ? "drop" : "side_branch", Variant = "takeoff", TapSymbol = tap ?? otherTaps[0],
+                                Upright = d.Z < 0, Primary = sprId, Secondary = other.Pipe.Id, PointA = s, PointB = other.Foot,
+                                DnMm = ToMm(dn), DeviationMm = other.H, Note = aligned ? "under_axis" : "side"
+                            };
+                        }
+                    }
+                    var chosen = SelectCheckedAction(doc, plan, action, pipeType, OtherFeeds, false);
+                    if (shiftPlan != null && (chosen != action || chosen.ClashRank >= 2)) lockedBranches.Remove(main.Id);
+                    if (plan.TimedOut) break;
+                    if (chosen?.ClashRank >= 2 && plan.ClashOptions.AvoidClashes)
+                    {
+                        deferred[sprId] = (chosen, null);
+                        FindOwnBranch();
+                    }
+                    else if (chosen?.ClashRank == 3) SkipWall(plan, chosen);
+                    else if (chosen != null) plan.Actions.Add(chosen);
                 }
-                KeepFinalSkip(plan, choice.Key, sprinklerIds);
-                if (fallback == null) plan.Skipped.Add(choice.Value.Skip);
-                else MergeDeferredFeed(doc, plan, fallback, choice.Key, pipeType, p.MaxConnections);
+                if (!plan.TimedOut) PlanRows(doc, scope, orphans, p, pipeType, tap, plan, rules);
+                foreach (var choice in deferred)
+                {
+                    if (plan.TimedOut) break;
+                    var planned = plan.Actions.FirstOrDefault(x => (x.Members ?? new[] { x.Primary }).Contains(choice.Key));
+                    var fallback = choice.Value.Action;
+                    if (planned != null)
+                    {
+                        if (fallback == null || fallback.HasShift || fallback.ClashRank > planned.ClashRank || planned.Members?.Length != 1) continue;
+                        // Бесколлизионный вариант основной ветки уже проверен; при одинаковых препятствиях сохраняется первоначальный способ.
+                        if (planned.ClashRank < 2) continue;
+                        plan.Actions.Remove(planned);
+                    }
+                    KeepFinalSkip(plan, choice.Key, sprinklerIds);
+                    if (fallback == null) plan.Skipped.Add(choice.Value.Skip);
+                    else MergeDeferredFeed(doc, plan, fallback, choice.Key, pipeType, p.MaxConnections);
+                }
+
+                if (!plan.TimedOut) PlanSideRuns(doc, scope, sideRunCandidates, lockedBranches, sprinklerIds, p, pipeType, tap, plan);
             }
 
-            if (!plan.TimedOut) PlanSideRuns(doc, scope, sideRunCandidates, lockedBranches, sprinklerIds, p, pipeType, tap, plan);
+            Pass(scope.Sprinklers, relaxed: false);
+            if (!plan.TimedOut) RetryRuleMismatch(doc, scope, p, rules, plan, parameterMissed, sprinklers => Pass(sprinklers, relaxed: true));
 
             RecordTimeout(plan, sprinklerIds.Except(connected));
             DescribeOpenEnds(scope, plan);
             SummarizeVariants(plan);
             return plan;
+        }
+
+        /// <summary>
+        /// Параметр отбора — приоритет, а не запрет. Оросители, пропущенные только из-за него, планируются вторым проходом
+        /// без проверки параметра, с учётом уже занятых концов, патрубков и действий. Такие действия получают текст несовпадения.
+        /// </summary>
+        private static void RetryRuleMismatch(Document doc, PipeNetworkScope scope, SprinklerConnectParams p, SprinklerTargetRules rules,
+            ConnectionPlan plan, ISet<long> parameterMissed, Action<List<FamilyInstance>> relaxedPass)
+        {
+            if (parameterMissed.Count == 0) return;
+            var held = plan.Skipped.Where(x => x.Reason == "rule_mismatch" && x.Ids != null && x.Ids.Any(parameterMissed.Contains)).ToList();
+            var retry = new HashSet<long>(held.SelectMany(x => x.Ids).Where(parameterMissed.Contains));
+            if (retry.Count == 0) return;
+            plan.Skipped.RemoveAll(held.Contains);
+            var skippedBefore = new HashSet<PlannedSkip>(plan.Skipped);
+            relaxedPass(scope.Sprinklers.Where(x => retry.Contains(RevitIds.IdOf(x.Id))).ToList());
+
+            foreach (PlannedAction action in plan.Actions)
+            {
+                var members = action.Members ?? new[] { action.Primary };
+                if (!members.Any(retry.Contains)) continue;
+                Element pipe = doc.GetElement(RevitIds.ToElementId(action.Secondary));
+                var texts = new List<string>();
+                foreach (long id in members.Where(retry.Contains))
+                {
+                    string text = rules.Mismatch(doc.GetElement(RevitIds.ToElementId(id)), pipe);
+                    if (text != null) texts.Add(members.Length > 1 ? $"ороситель {id}: {text}" : text);
+                }
+                if (texts.Count != 0) action.RuleMismatchText = string.Join("; ", texts);
+            }
+
+            // Оставшиеся без действия сохраняют причину rule_mismatch, если новой причины пропуска у них нет.
+            foreach (PlannedSkip skip in held)
+            {
+                bool unresolved = skip.Ids.Where(retry.Contains).All(id =>
+                    !plan.Actions.Any(a => (a.Members ?? new[] { a.Primary }).Contains(id)) &&
+                    !plan.Skipped.Any(x => !skippedBefore.Contains(x) && x.Ids != null && x.Ids.Contains(id)));
+                if (unresolved) plan.Skipped.Add(skip);
+            }
         }
 
         private static bool BlocksSideRun(string reason) =>
@@ -1112,9 +1224,12 @@ namespace PluginForRevit2022.Core.Piping
         {
             public long Id;
             public XYZ Point;
-            public bool Upright, OtherSystem;
+            public bool Upright, OtherSystem, RuleMiss;
+            /// <summary>auto, own_tap или row.</summary>
+            public string Mode = "auto";
             public double Diameter;
             public Func<PipeInfo, bool> Fits;
+            public string[] RuleValues;
         }
 
         private sealed class RowOption
@@ -1128,17 +1243,19 @@ namespace PluginForRevit2022.Core.Piping
         }
 
         private static void PlanRows(Document doc, PipeNetworkScope scope, List<SprinklerPoint> orphans,
-            SprinklerConnectParams p, PipeType pipeType, FamilySymbol tap, ConnectionPlan plan)
+            SprinklerConnectParams p, PipeType pipeType, FamilySymbol tap, ConnectionPlan plan, SprinklerTargetRules rules)
         {
             var used = new HashSet<long>();
             double gapMax = FromMm(p.RowGapMaxMm);
             double search = FromMm(p.SearchMm);
             var proposed = new Dictionary<string, RowOption>();
-            foreach (var first in orphans)
+            // own_tap: рядов не строим, каждый такой ороситель получает свою врезку.
+            var rowable = orphans.Where(o => o.Mode != "own_tap").ToList();
+            foreach (var first in rowable)
             {
                 if (plan.TimedOut) return;
                 var mains = scope.Near(first.Point, search + gapMax).Where(q => IsBranchMain(q, p, first)).ToList();
-                foreach (var second in orphans)
+                foreach (var second in rowable)
                 {
                     if (plan.TimedOut) return;
                     if (first.Id >= second.Id) continue;
@@ -1149,7 +1266,7 @@ namespace PluginForRevit2022.Core.Piping
                     foreach (PipeInfo main in mains)
                     {
                         if (plan.TimedOut) return;
-                        RowOption row = RowAlong(main, first, dir, orphans, used, p);
+                        RowOption row = RowAlong(main, first, dir, rowable, used, p);
                         if (row == null || !row.Members.Contains(second)) continue;
                         string key = main.Id + ":" + string.Join(",", row.Members.Select(x => x.Id).OrderBy(x => x));
                         if (!proposed.TryGetValue(key, out RowOption previous) || row.OnAxisCount > previous.OnAxisCount ||
@@ -1168,14 +1285,14 @@ namespace PluginForRevit2022.Core.Piping
                 var anchor = proposal.Members.FirstOrDefault(x => !used.Contains(x.Id) &&
                     Math.Abs(Cross2(Horizontal(x.Point) - Horizontal(proposal.Foot), proposal.Dir)) <= FromMm(p.RowToleranceMm));
                 if (anchor == null) continue;
-                RowOption row = RowAlong(proposal.Main, anchor, proposal.Dir, orphans, used, p, proposal.Foot);
+                RowOption row = RowAlong(proposal.Main, anchor, proposal.Dir, rowable, used, p, proposal.Foot);
                 if (row == null) continue;
                 foreach (var member in row.Members) used.Add(member.Id);
                 rows.Add(row);
             }
 
             // Свои врезки заменяют ряд только целиком, до присоединения оросителей с выносом.
-            var nearbyMain = new HashSet<long>(orphans.Where(o => p.OwnTapMaxMm > 0 &&
+            var nearbyMain = new HashSet<long>(orphans.Where(o => p.OwnTapMaxMm > 0 && o.Mode != "row" &&
                 MainBranchOptions(scope, o, p).FirstOrDefault()?.First <= FromMm(p.OwnTapMaxMm)).Select(o => o.Id));
             var direct = new List<SprinklerPoint>();
             var directRows = new List<RowOption>();
@@ -1256,8 +1373,10 @@ namespace PluginForRevit2022.Core.Piping
             {
                 if (plan.TimedOut) return;
                 if (!TryMainBranch(doc, scope, sprinkler, p, pipeType, tap, plan))
-                    plan.Skipped.Add(new PlannedSkip { Reason = sprinkler.OtherSystem ? "other_system" : "no_candidate",
-                        Ids = new[] { sprinkler.Id }, Message = "Нет подходящей магистрали для ветки оросителя." });
+                    plan.Skipped.Add(sprinkler.RuleMiss
+                        ? new PlannedSkip { Reason = "rule_mismatch", Ids = new[] { sprinkler.Id }, Message = rules.MissMessage(sprinkler.RuleValues) }
+                        : new PlannedSkip { Reason = sprinkler.OtherSystem ? "other_system" : "no_candidate",
+                            Ids = new[] { sprinkler.Id }, Message = "Нет подходящей магистрали для ветки оросителя." });
             }
         }
 
@@ -1441,7 +1560,7 @@ namespace PluginForRevit2022.Core.Piping
             { reason = "no_routing_fitting"; message = "В маршрутизации типа трубы нет отвода 90° для стояка или выноса."; }
             else if (!SizeInSegment(doc, pipeType, FromMm(dn)))
             { reason = "size_not_in_segment"; message = $"Ду {dn:0} ветки нет в сегменте типа трубы."; }
-            else if (!p.ConfirmBranches)
+            else if (!p.ConfirmBranches && !accepted.All(x => x.Mode == "own_tap"))
             { reason = "needs_confirmation"; message = $"Оросителей без ветки: {accepted.Count}. Для построения повторите с confirmBranches=true."; }
             else if (plan.Actions.Count >= p.MaxConnections)
             { reason = "limit"; message = "Достигнут maxConnections."; plan.Remaining++; }

@@ -168,20 +168,10 @@ namespace PluginForRevit2022.Core.Piping
                     attempt = TryConnect(doc, actual, pipeType, transactionName, splits, obstacles, clashes, settings,
                         committedNewIds, budget, plan.BranchIndexes, inBatch);
                 }
-                // Ороситель на конце ветки: если с увеличенным Ду соединение не строится (нет места для перехода
-                // или Revit отказал), подключаем без увеличения. Несоответствие таблице покажет диагностика.
+                // Если Ду ветки увеличить не удалось, ороситель не подключается (решение проектировщика).
                 if (actual.Type == "end_connect" && attempt.HadResize &&
-                    (attempt.Reason == "no_room" || attempt.Reason == "revit_error") && !budget.Expired)
-                {
-                    string reason = attempt.Message;
-                    var plain = TryConnect(doc, actual, pipeType, transactionName, splits, obstacles, clashes, settings,
-                        committedNewIds, budget, plan.BranchIndexes, inBatch, keepDiameters: true);
-                    if (plain.Reason == null)
-                    {
-                        plain.Context.Warnings.Add($"Ороситель {actual.Primary} подключён без увеличения Ду ветки: {reason}");
-                        attempt = plain;
-                    }
-                }
+                    (attempt.Reason == "no_room" || attempt.Reason == "revit_error"))
+                    attempt.Message = $"{attempt.Message} Ороситель не подключён, потому что не удалось увеличить Ду ветки.";
                 return (actual, attempt, retries);
             }
 
@@ -399,10 +389,9 @@ namespace PluginForRevit2022.Core.Piping
 
         private static AttemptResult TryConnect(Document doc, PlannedAction action, PipeType pipeType, string transactionName,
             Dictionary<long, List<long>> splits, ObstacleIndex obstacles, ClashExecutionOptions clashes, SprinklerConnectParams settings,
-            ISet<long> committedNewIds, OperationBudget budget, List<ObstacleIndex> branchIndexes, bool inBatch = false,
-            bool keepDiameters = false)
+            ISet<long> committedNewIds, OperationBudget budget, List<ObstacleIndex> branchIndexes, bool inBatch = false)
         {
-            var sizing = keepDiameters ? null : settings?.Sizing;
+            var sizing = settings?.Sizing;
             var attempt = new AttemptResult
             {
                 Context = new Context { Doc = doc, PipeTypeId = pipeType.Id, Splits = CopySplits(splits), Budget = budget },
@@ -709,6 +698,7 @@ namespace PluginForRevit2022.Core.Piping
                 case "side_branch": Feed(c, a); break;
                 case "stub_extend": StubExtend(c, a); break;
                 case "end_connect": EndConnect(c, a); break;
+                case "fitting_gap": FittingGap(c, a); break;
                 case "main_branch":
                 case "main_row":
                 case "side_run": MainBranch(c, a); break;
@@ -834,6 +824,35 @@ namespace PluginForRevit2022.Core.Piping
                 : c.Doc.Create.NewUnionFitting(cp, cq);
             Note(c, fitting);
             RequireConnected("coaxial_join", cp, cq);
+        }
+
+        /// <summary>Свободный патрубок детали: соединение вплотную или прямой отрезок трубы до встречного патрубка или конца трубы.</summary>
+        private static void FittingGap(Context c, PlannedAction a)
+        {
+            Element owner = c.Doc.GetElement(RevitIds.ToElementId(a.Primary));
+            Element partner = c.Doc.GetElement(RevitIds.ToElementId(a.Secondary));
+            if (owner == null || partner == null || !owner.IsValidObject || !partner.IsValidObject)
+                throw new PlanFailure("stale_plan", $"Элемент {a.Primary} или {a.Secondary} уже изменён или удалён.");
+            Connector cp = Open(owner, a.PointA, "fitting_gap"), cq = Open(partner, a.PointB, "fitting_gap");
+            if (cp.Origin.DistanceTo(a.PointA) > 2 * AxisTolerance || cq.Origin.DistanceTo(a.PointB) > 2 * AxisTolerance)
+                throw new PlanFailure("stale_plan", $"Патрубки {a.Primary} и {a.Secondary} сместились после предпросмотра.");
+            if (a.Variant == "connect")
+            {
+                cp.ConnectTo(cq);
+                RequireConnected("fitting_gap", cp, cq);
+                return;
+            }
+            ElementId system = SystemTypeId(partner);
+            if (system == ElementId.InvalidElementId) system = SystemTypeId(owner);
+            if (system == ElementId.InvalidElementId) system = cp.MEPSystem?.GetTypeId() ?? ElementId.InvalidElementId;
+            if (system == ElementId.InvalidElementId)
+                throw new PlanFailure("stale_plan", $"Не определён тип системы у элементов {a.Primary} и {a.Secondary}.");
+            Pipe pipe = NewPipe(c, system, LevelFor(c, partner is MEPCurve ? partner : owner), cp.Origin, cq.Origin, cp.Radius * 2);
+            c.Doc.Regenerate();
+            Connector start = Open(pipe, cp.Origin, "fitting_gap"), end = Open(pipe, cq.Origin, "fitting_gap");
+            start.ConnectTo(cp);
+            end.ConnectTo(cq);
+            RequireConnected("fitting_gap", cp, cq, start, end);
         }
 
         private static void EndToSide(Context c, PlannedAction a)

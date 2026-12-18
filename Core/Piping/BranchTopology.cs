@@ -47,7 +47,7 @@ namespace PluginForRevit2022.Core.Piping
         private const int MaxNodes = 2000;
 
         internal static BranchWalkResult Walk(long start, Func<long, BranchNode> readNode,
-            Func<bool> stop = null, bool keepStartPipe = false)
+            Func<bool> stop = null, bool keepStartPipe = false, ISet<long> plannedHeads = null)
         {
             var result = new BranchWalkResult();
             var nodes = new Dictionary<long, BranchNode>();
@@ -100,6 +100,21 @@ namespace PluginForRevit2022.Core.Piping
                 if (stop?.Invoke() == true) return Limit();
                 MarkVerticalStub(nodes, cap, protectedPipe, result.DropIds);
             }
+            // Опуск с открытым концом, куда план подключит ороситель: путь размечается как от оросителя.
+            if (plannedHeads != null)
+                foreach (long id in plannedHeads.OrderBy(x => x))
+                {
+                    if (stop?.Invoke() == true) return Limit();
+                    if (nodes.TryGetValue(id, out BranchNode head) && head.Kind == BranchNodeKind.Pipe &&
+                        !head.Horizontal && head.Id != protectedPipe)
+                        MarkSprinklerDrop(nodes, head, protectedPipe, result.DropIds, includeStart: true);
+                }
+            // Вертикальная труба с единственным соседом — патрубок с открытым концом, как с заглушкой.
+            foreach (BranchNode pipe in network.Where(x => x.Kind == BranchNodeKind.Pipe && !x.Horizontal && x.Neighbors.Count == 1))
+            {
+                if (stop?.Invoke() == true) return Limit();
+                MarkVerticalStub(nodes, pipe, protectedPipe, result.DropIds);
+            }
 
             foreach (BranchNode node in network.Where(x => !result.DropIds.Contains(x.Id)))
             {
@@ -122,9 +137,10 @@ namespace PluginForRevit2022.Core.Piping
         }
 
         private static void MarkSprinklerDrop(Dictionary<long, BranchNode> nodes, BranchNode sprinkler,
-            long? protectedPipe, HashSet<long> drops)
+            long? protectedPipe, HashSet<long> drops, bool includeStart = false)
         {
             var path = new List<BranchNode>();
+            if (includeStart) path.Add(sprinkler);
             foreach (BranchNode node in FollowSinglePath(nodes, sprinkler))
             {
                 if (node.Kind == BranchNodeKind.Main)

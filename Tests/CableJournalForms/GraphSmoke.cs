@@ -146,6 +146,83 @@ class GraphSmoke
         Console.WriteLine("PASS: shaft transit 11.4 m, other tap, parallel lanes, ambiguity, multi-level");
     }
 
+    static void SeparateCablesAtShaft()
+    {
+        XYZ Mm(double x, double y, double z) => new XYZ(x / 304.8, y / 304.8, z / 304.8);
+        CableWalk.ShaftPort Marker(long id, long level, double z, double x = 0) =>
+            new CableWalk.ShaftPort { Id = id, Level = level, Point = Mm(x, 0, z), Comment = "АПС" };
+        ShaftRouteFinder.Route Cable(long id, long level, double z, double x1, double y1, double x2, double y2) =>
+            new ShaftRouteFinder.Route { Id = id, Level = level, A = Mm(x1, y1, z), B = Mm(x2, y2, z), Comment = "апс" };
+        var shafts = new[] { (Marker(1, 1, 0), Marker(2, 2, 3000, 80)) };
+        ShaftRouteFinder Exact(IEnumerable<ShaftRouteFinder.Route> cables) => new ShaftRouteFinder(cables, shafts, 3, 300, joinCrossings: false);
+        double Walk(ShaftRouteFinder finder, XYZ from, XYZ to, out bool a, out bool b)
+        {
+            double length = finder.Find(from, 1, to, 2, out a, out b);
+            return double.IsPositiveInfinity(length) ? length : length * 304.8;
+        }
+
+        // Конец кольца состоит из двух линий со стыком 2 мм; рядом в ту же шахту входят ещё три кабеля.
+        var routes = new List<ShaftRouteFinder.Route>
+        {
+            Cable(11, 1, 0, 0, 0, 5000, 0), Cable(12, 1, 0, -30, 0, -30, 400), Cable(13, 1, 0, 0, 20, 0, -900),
+            Cable(21, 2, 3000, 80, 0, 80, 1000), Cable(22, 2, 3000, 80, 1002, 4080, 1002),
+            Cable(23, 2, 3000, 60, 0, -700, 0),
+        };
+        double vertical = Math.Sqrt(3000d * 3000 + 80 * 80);
+        var finder = Exact(routes);
+        XYZ device = Mm(5000, 0, 0), target = Mm(4080, 1002, 3000);
+        double measured = Walk(finder, device, target, out bool fromOk, out bool toOk);
+        Check(fromOk && toOk && Math.Abs(measured - (5000 + vertical + 1000 + 2 + 4000)) < 1e-6, "Several cables at a shaft: follow the one that reaches the device");
+        Check(finder.Graph.LastPathTrace.Where(step => step.RouteElementId != 0).Select(step => step.RouteElementId)
+            .SequenceEqual(new long[] { 11, 21, 22 }), "Only the walked cables are in the trace");
+        Check(Math.Abs(Walk(finder, device, target, out _, out _) - measured) < 1e-9, "Device links do not leak into the next query");
+
+        // До устройства можно дойти с двух сторон кольца: берётся короткая.
+        routes.Add(Cable(24, 2, 3000, 80, 0, 4080, 1002));
+        Check(Math.Abs(Walk(Exact(routes), device, target, out _, out _) -
+            (5000 + vertical + Math.Sqrt(4000d * 4000 + 1002 * 1002))) < 1e-6, "Shortest of two ring directions");
+        routes.RemoveAt(routes.Count - 1);
+
+        // Зазор 275 мм: точный поиск не проходит, запасной проходит и включает зазор в длину.
+        routes[4] = Cable(22, 2, 3000, 80, 1275, 4080, 1275);
+        XYZ shifted = Mm(4080, 1275, 3000);
+        Check(double.IsPositiveInfinity(Walk(Exact(routes), device, shifted, out fromOk, out toOk)) && fromOk && !toOk,
+            "A 275 mm gap is not an exact joint and the broken side is named");
+        Check(Math.Abs(Walk(new ShaftRouteFinder(routes, shafts, 500, 700, joinCrossings: true), device, shifted, out _, out _) -
+            (5000 + vertical + 1000 + 275 + 4000)) < 1e-6, "Fallback joint keeps the gap in the length");
+
+        // Линии, пересекающиеся серединами, для точного поиска не соединены.
+        var crossing = new List<ShaftRouteFinder.Route>
+        {
+            Cable(11, 1, 0, 0, 0, 5000, 0), Cable(21, 2, 3000, 80, 0, 80, 5000), Cable(22, 2, 3000, -2000, 2500, 4000, 2500),
+        };
+        XYZ across = Mm(4000, 2500, 3000);
+        Check(double.IsPositiveInfinity(Walk(Exact(crossing), device, across, out _, out _)), "Crossing cables are not joined");
+        Check(!double.IsPositiveInfinity(Walk(new ShaftRouteFinder(crossing, shafts, 500, 700, joinCrossings: true), device, across, out _, out _)),
+            "Fallback joins crossings as the floor graph does");
+
+        crossing[1].Comment = "СОУЭ";
+        Check(double.IsPositiveInfinity(Walk(Exact(crossing), device, Mm(80, 5000, 3000), out _, out toOk)) && !toOk,
+            "A cable of another system does not enter this shaft");
+
+        // Линия кончается в 250 мм от перехода — подключена; в 350 мм — нет.
+        double FromEdge(double gap) => Walk(Exact(new[]
+            { Cable(11, 1, 0, gap, 0, 5000, 0), Cable(21, 2, 3000, 80, 0, 80, 1000) }), device, Mm(80, 1000, 3000), out _, out _);
+        Check(Math.Abs(FromEdge(250) - (5000 + vertical + 1000)) < 1e-6 && double.IsPositiveInfinity(FromEdge(350)),
+            "A cable reaches the shaft marker within 300 mm");
+
+        // Обход кольца против короткого пути через зазор 280 мм; небольшая разница обходом не считается.
+        double Feet(double metres) => metres * 1000 / 304.8;
+        Check(ShaftRouteFinder.IsDetour(Feet(239.6), Feet(56)) && !ShaftRouteFinder.IsDetour(Feet(14), Feet(6)) &&
+            !ShaftRouteFinder.IsDetour(Feet(120), Feet(100)) && !ShaftRouteFinder.IsDetour(Feet(50), double.PositiveInfinity),
+            "Only a much longer exact path is a detour");
+        XYZ far = Mm(10000, 10000, 0), near = Mm(80, 5000, 3000);
+        bool TooLong(double metres) => ShaftRouteFinder.IsTooLong(Feet(metres), far, 1, near, 2, shafts);
+        Check(TooLong(200) && !TooLong(30) && !TooLong(55), "A path far longer than the way through the shaft is flagged");
+        Check(!ShaftRouteFinder.IsTooLong(Feet(200), far, 1, near, 3, shafts), "Without a shaft on the floor there is nothing to compare with");
+        Console.WriteLine("PASS: separate cables at a shaft, 3 mm joints, ring directions, gap fallback, crossings, comments, detours");
+    }
+
     static void NearestOpenJoint()
     {
         var graph = new RouteLengthCalculator.Graph();
@@ -684,6 +761,7 @@ class GraphSmoke
             Route(g,a,c,3,4);
             Console.WriteLine("PASS: shortest path installation lengths, reverse, split, alternate path, disconnected, bridge");
             TunnelRoutes();
+            SeparateCablesAtShaft();
             ApsAddresses();
             CableRounding();
             NaturalMarks();

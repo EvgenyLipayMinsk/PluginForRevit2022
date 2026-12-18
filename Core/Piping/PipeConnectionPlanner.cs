@@ -15,6 +15,11 @@ namespace PluginForRevit2022.Core.Piping
         public int MaxConnections = 100;
         /// <summary>Разрешить тройник в бок трубы большего Ду вне выделения (кнопка панели с предпросмотром). Для MCP выключено.</summary>
         public bool AllowUnselectedMain;
+        /// <summary>
+        /// Параметр экземпляра, по значению которого определяется система труб: равные непустые значения — одна система (даже при разных
+        /// типах системы Revit), разные непустые — разные; при пустом значении или пустом параметре решает тип системы и сокращение.
+        /// </summary>
+        public string MatchParameter = "Комментарии";
     }
 
     internal sealed class SprinklerConnectParams
@@ -92,6 +97,8 @@ namespace PluginForRevit2022.Core.Piping
         public bool OutsideMain;
         /// <summary>Несовпадение отбора по параметру: ороситель подключается к трубе с другим значением. null — совпадает.</summary>
         public string RuleMismatchText;
+        /// <summary>Перед соединением меньшая сторона получает тип системы большей (null — выравнивание не нужно).</summary>
+        public SystemChange SystemChange;
         public bool HasShift => ShiftBranch != 0;
         public PlannedAction Copy() => (PlannedAction)MemberwiseClone();
     }
@@ -132,6 +139,8 @@ namespace PluginForRevit2022.Core.Piping
         public PipeEnd TargetEnd;
         public double GapMm, LateralMm, SkewMm, AngleDeg, Score;
         public bool SameSystem;
+        /// <summary>true — система определена совпавшим значением параметра, false — различием значений, null — типом системы.</summary>
+        public bool? ByValue;
     }
 
     /// <summary>Ветка над или под магистралью: в плане конец ветки упирается в ось магистрали.</summary>
@@ -141,6 +150,8 @@ namespace PluginForRevit2022.Core.Piping
         /// <summary>Точка на оси магистрали под (над) продолженной осью ветки.</summary>
         public XYZ Point;
         public double PlanMm, RiseMm, Score;
+        public bool SameSystem = true;
+        public bool? ByValue;
     }
 
     internal sealed class RoutingInfo
@@ -164,7 +175,8 @@ namespace PluginForRevit2022.Core.Piping
             XYZ u = e.Out, origin = e.Origin;
             double sin = u.CrossProduct(q.Dir).GetLength();
             double angle = Math.Asin(Math.Min(1, sin)) * 180 / Math.PI;
-            bool same = SameSystem(e.Pipe.SystemType, e.Pipe.Abbreviation, q.SystemType, q.Abbreviation);
+            bool? byValue = ByValue(e.Pipe, q);
+            bool same = SameSystem(e.Pipe, q);
 
             if (sin < 1e-3)
             {
@@ -180,7 +192,7 @@ namespace PluginForRevit2022.Core.Piping
                     if (cls == null) continue;
                     double score = gMm + 2 * latMm;
                     if (best == null || score < best.Score)
-                        best = new EndMatch { Class = cls, Target = q, TargetEnd = qe, GapMm = gMm, LateralMm = latMm, AngleDeg = angle, Score = score, SameSystem = same };
+                        best = new EndMatch { Class = cls, Target = q, TargetEnd = qe, GapMm = gMm, LateralMm = latMm, AngleDeg = angle, Score = score, SameSystem = same, ByValue = byValue };
                 }
                 return best;
             }
@@ -199,13 +211,13 @@ namespace PluginForRevit2022.Core.Piping
                 if (Math.Abs(t1Mm) > cornerMaxMm || dq > cornerMaxMm) continue;
                 double score = Math.Abs(t1Mm) + dq;
                 if (corner == null || score < corner.Score)
-                    corner = new EndMatch { Class = "corner", Target = q, TargetEnd = qe, GapMm = Math.Abs(t1Mm), LateralMm = dq, SkewMm = skew, AngleDeg = angle, Score = score, SameSystem = same };
+                    corner = new EndMatch { Class = "corner", Target = q, TargetEnd = qe, GapMm = Math.Abs(t1Mm), LateralMm = dq, SkewMm = skew, AngleDeg = angle, Score = score, SameSystem = same, ByValue = byValue };
             }
             if (corner != null) return corner;
 
             double margin = Math.Max(q.Radius, e.Pipe.Radius);
             if (t1Mm >= -1 && t1Mm <= gapLimitMm && t2 >= margin && t2 <= q.Length - margin)
-                return new EndMatch { Class = "end_to_side", Target = q, GapMm = Math.Max(0, t1Mm), SkewMm = skew, AngleDeg = angle, Score = Math.Max(0, t1Mm) + skew, SameSystem = same };
+                return new EndMatch { Class = "end_to_side", Target = q, GapMm = Math.Max(0, t1Mm), SkewMm = skew, AngleDeg = angle, Score = Math.Max(0, t1Mm) + skew, SameSystem = same, ByValue = byValue };
             return null;
         }
 
@@ -238,12 +250,14 @@ namespace PluginForRevit2022.Core.Piping
         /// Проверка в плане: продолженная ось ветки пересекает ось магистрали не дальше planGapMm от её стенки.
         /// По высоте ветка выше или ниже магистрали больше чем на levelTolMm и не больше heightMaxMm.
         /// </summary>
-        internal static RiserMatch EvaluateRiser(PipeEnd e, PipeInfo q, double planGapMm, double levelTolMm, double heightMaxMm)
+        internal static RiserMatch EvaluateRiser(PipeEnd e, PipeInfo q, double planGapMm, double levelTolMm, double heightMaxMm,
+            bool anySystem = false)
         {
             PipeInfo b = e.Pipe;
             if (q == b || !q.Fire || !IsLarger(q, b)) return null;
             if (Math.Abs(b.Dir.Z) > 0.05 || Math.Abs(q.Dir.Z) > 0.05) return null;
-            if (!SameSystem(b.SystemType, b.Abbreviation, q.SystemType, q.Abbreviation)) return null;
+            bool sameSystem = SameSystem(b, q);
+            if (!sameSystem && !anySystem) return null;
             XYZ u = Horizontal(e.Out), qd = Horizontal(q.Dir);
             if (u.GetLength() < 1e-6 || qd.GetLength() < 1e-6) return null;
             u = u.Normalize();
@@ -261,12 +275,29 @@ namespace PluginForRevit2022.Core.Piping
             XYZ point = q.A + (q.B - q.A) * (t2 / horizontalLength);
             double riseMm = ToMm(e.Origin.Z - point.Z);
             if (Math.Abs(riseMm) <= levelTolMm || Math.Abs(riseMm) > heightMaxMm) return null;
-            return new RiserMatch { Main = q, Point = point, PlanMm = t1Mm, RiseMm = riseMm, Score = Math.Abs(t1Mm) + 0.25 * Math.Abs(riseMm) };
+            return new RiserMatch
+            {
+                Main = q, Point = point, PlanMm = t1Mm, RiseMm = riseMm, Score = Math.Abs(t1Mm) + 0.25 * Math.Abs(riseMm),
+                SameSystem = sameSystem, ByValue = ByValue(b, q),
+            };
         }
 
-        internal static List<RiserMatch> RiserMatches(PipeEnd e, IEnumerable<PipeInfo> pool, double planGapMm, double levelTolMm, double heightMaxMm) =>
-            pool.Select(q => EvaluateRiser(e, q, planGapMm, levelTolMm, heightMaxMm)).Where(m => m != null)
-                .OrderBy(m => m.Score).ThenBy(m => m.Main.Id).ToList();
+        /// <summary>Магистрали той же системы. Есть совпавшие по значению параметра — остаются только они (пустое значение не создаёт неоднозначность).</summary>
+        internal static List<RiserMatch> RiserMatches(PipeEnd e, IEnumerable<PipeInfo> pool, double planGapMm, double levelTolMm, double heightMaxMm)
+        {
+            var list = pool.Select(q => EvaluateRiser(e, q, planGapMm, levelTolMm, heightMaxMm)).Where(m => m != null).ToList();
+            if (list.Any(m => m.ByValue == true)) list = list.Where(m => m.ByValue == true).ToList();
+            return list.OrderBy(m => m.Score).ThenBy(m => m.Main.Id).ToList();
+        }
+
+        /// <summary>Ближайшая магистраль, подходящая по геометрии, но другой системы (для причины other_system вместо no_candidate).</summary>
+        internal static RiserMatch ForeignRiser(PipeEnd e, IEnumerable<PipeInfo> pool, double planGapMm, double levelTolMm, double heightMaxMm) =>
+            pool.Select(q => EvaluateRiser(e, q, planGapMm, levelTolMm, heightMaxMm, anySystem: true)).Where(m => m != null && !m.SameSystem)
+                .OrderBy(m => m.Score).ThenBy(m => m.Main.Id).FirstOrDefault();
+
+        /// <summary>Текст отказа по системе: различие значений параметра или общее сообщение о другой системе.</summary>
+        internal static string OtherSystemMessage(string parameter, string textA, string textB, bool? byValue, string generic) =>
+            byValue == false ? $"Параметр «{parameter}» различается: «{textA}» и «{textB}»." : generic;
 
         /// <summary>
         /// Ветка уже питается от трубы большего диаметра: обходим соединённые элементы.
@@ -364,6 +395,8 @@ namespace PluginForRevit2022.Core.Piping
                 var all = e.Open ? Matches(e, scope.Near(e.Origin, reach).TakeWhile(q => !plan.TimedOut).Where(q => scope.MatchesLevel(e.Pipe.Level, q)), p.PipeGapMm, p.CornerMaxMm, p.JogMaxMm, p.LevelToleranceMm) : new List<EndMatch>();
                 if (plan.TimedOut) break;
                 var same = all.Where(x => x.SameSystem).ToList();
+                // Есть совпавшие по значению параметра — остальные не конкурируют (труба с пустым значением не делает выбор неоднозначным).
+                if (same.Any(x => x.ByValue == true)) same = same.Where(x => x.ByValue == true).ToList();
                 if (same.Count == 0)
                 {
                     string riserSkip = TryRiser(doc, scope, e, p, plan, used, fed, Route);
@@ -372,12 +405,19 @@ namespace PluginForRevit2022.Core.Piping
                 }
                 if (same.Count == 0)
                 {
-                    plan.Skipped.Add(new PlannedSkip
+                    if (all.Count == 0)
                     {
-                        Reason = all.Count == 0 ? "no_candidate" : "other_system",
-                        Ids = all.Count == 0 ? new[] { e.Pipe.Id } : new[] { e.Pipe.Id, all[0].Target.Id },
-                        Message = all.Count == 0 ? "Рядом нет подходящей трубы." : "Ближайшая труба относится к другой системе.",
-                    });
+                        PlannedSkip foreign = ForeignRiserSkip(scope, e, p, plan, fed);
+                        plan.Skipped.Add(foreign ?? new PlannedSkip { Reason = "no_candidate", Ids = new[] { e.Pipe.Id }, Message = "Рядом нет подходящей трубы." });
+                    }
+                    else
+                        plan.Skipped.Add(new PlannedSkip
+                        {
+                            Reason = "other_system",
+                            Ids = new[] { e.Pipe.Id, all[0].Target.Id },
+                            Message = OtherSystemMessage(scope.MatchParameter, e.Pipe.SystemText, all[0].Target.SystemText, all[0].ByValue,
+                                "Ближайшая труба относится к другой системе."),
+                        });
                     continue;
                 }
                 if (IsAmbiguous(same))
@@ -427,9 +467,32 @@ namespace PluginForRevit2022.Core.Piping
                 used.Add(e.Key);
                 if (action.SecondaryEnd >= 0) used.Add(action.Secondary * 2 + action.SecondaryEnd);
             }
+            if (!plan.TimedOut) SystemTypeAlignment.PlanAll(doc, scope, plan);
             RecordTimeout(plan, ends.Where(x => !used.Contains(x.Key)).Select(x => x.Pipe.Id));
             SummarizeVariants(plan);
             return plan;
+        }
+
+        /// <summary>
+        /// Свободный открытый конец ветки, у которой подходящая по геометрии магистраль есть, но другой системы: other_system с id магистрали.
+        /// null — такой магистрали нет, ветка уже питается от большей трубы или конец не подходит.
+        /// </summary>
+        private static PlannedSkip ForeignRiserSkip(PipeNetworkScope scope, PipeEnd e, PipeConnectParams p, ConnectionPlan plan, Dictionary<long, bool> fed)
+        {
+            if (!e.Open || Math.Abs(e.Pipe.Dir.Z) > 0.05) return null;
+            double reach = FromMm(p.PipeGapMm) + 2;
+            RiserMatch foreign = ForeignRiser(e, scope.Near(e.Origin, reach).TakeWhile(q => !plan.TimedOut)
+                .Where(q => scope.MatchesLevel(e.Pipe.Level, q)), p.PipeGapMm, p.LevelToleranceMm, p.HeightMaxMm);
+            if (plan.TimedOut || foreign == null) return null;
+            if (!fed.TryGetValue(e.Pipe.Id, out bool isFed)) fed[e.Pipe.Id] = isFed = FedFromLarger(e.Pipe, budget: plan.Budget);
+            if (isFed) return null;
+            return new PlannedSkip
+            {
+                Reason = "other_system",
+                Ids = new[] { e.Pipe.Id, foreign.Main.Id },
+                Message = OtherSystemMessage(scope.MatchParameter, e.Pipe.SystemText, foreign.Main.SystemText, foreign.ByValue,
+                    "Рядом есть магистраль для подключения ветки, но она относится к другой системе."),
+            };
         }
 
         private static PlannedAction BuildPipeJoin(PipeEnd e, EndMatch m, Func<PipeInfo, RoutingInfo> route, out string skip)
@@ -621,25 +684,30 @@ namespace PluginForRevit2022.Core.Piping
                     string sAbbr = system?.get_Parameter(BuiltInParameter.RBS_SYSTEM_ABBREVIATION_PARAM)?.AsString()?.Trim();
                     ElementId level = LevelOf(spr);
                     ElementId inferred = null;
+                    var ruleValues = rules.ValuesOf(spr);
                     if (system == null && !scope.HasSystemFilter && connectedTypes.Count == 0)
                     {
                         var choices = LocalSystemChoices(scope, s, level, p, plan);
                         if (plan.TimedOut) break;
-                        if (choices.Count > 1)
+                        // Рядом есть труба ПТ нужного уровня с точным совпадением параметра: система определена значением.
+                        if (choices.Count > 1 && !HasExactPipeNearby(scope, s, level, p, plan, rules, ruleValues))
                         {
                             plan.Skipped.Add(new PlannedSkip { Reason = "needs_system", Ids = new[] { sprId },
                                 Systems = choices.Select(x => doc.GetElement(x)?.Name ?? RevitIds.IdOf(x).ToString()).ToList(),
                                 Message = "У оросителя нет системы. Укажите systems: рядом несколько типов систем ПТ." });
                             continue;
                         }
-                        inferred = choices.FirstOrDefault();
+                        // Несколько типов рядом и труба с точным совпадением: подходят только трубы с совпавшим значением.
+                        inferred = choices.Count > 1 ? null : choices.FirstOrDefault();
                     }
                     SprinklerPoint sprinklerPoint = null;
-                    var ruleValues = rules.ValuesOf(spr);
                     string mode = p.ModeOf?.Invoke(spr) ?? p.ConnectMode;
                     bool Compatible(PipeInfo q)
                     {
-                        if (!scope.MatchesLevel(level, q) || !(system != null
+                        if (!scope.MatchesLevel(level, q)) return false;
+                        // Точное совпадение значения параметра определяет систему независимо от типа системы Revit.
+                        bool exact = q.Fire && rules.ExactMatch(ruleValues, q);
+                        if (!exact && !(system != null
                             ? SameSystem(sType, sAbbr, q.SystemType, q.Abbreviation)
                             : scope.HasSystemFilter || (inferred != null ? q.SystemType == inferred : connectedTypes.Contains(q.SystemType))))
                             return false;
@@ -1183,6 +1251,26 @@ namespace PluginForRevit2022.Core.Piping
                 }
             }
             return types;
+        }
+
+        /// <summary>Рядом (в радиусе LocalSystemChoices) есть труба ПТ нужного уровня, значение параметра которой точно совпало со значением оросителя.</summary>
+        private static bool HasExactPipeNearby(PipeNetworkScope scope, XYZ point, ElementId level, SprinklerConnectParams settings,
+            ConnectionPlan plan, SprinklerTargetRules rules, string[] ruleValues)
+        {
+            if (ruleValues == null || ruleValues.All(string.IsNullOrEmpty)) return false;
+            double search = FromMm(Math.Max(settings.SearchMm, TouchMm));
+            double height = FromMm(settings.HeightMaxMm + Math.Max(settings.UprightDropMm, settings.BranchRiseMm));
+            foreach (var pipe in scope.Near(point, search))
+            {
+                if (plan.TimedOut) return false;
+                if (!pipe.Fire || !scope.MatchesLevel(level, pipe) || !rules.ExactMatch(ruleValues, pipe)) continue;
+                XYZ vector = Horizontal(pipe.B - pipe.A);
+                double denominator = vector.DotProduct(vector);
+                double t = denominator <= 1e-12 ? 0 : Horizontal(point - pipe.A).DotProduct(vector) / denominator;
+                XYZ nearest = pipe.A + (pipe.B - pipe.A) * Math.Max(0, Math.Min(1, t));
+                if (Math.Abs(nearest.Z - point.Z) <= height && Horizontal(nearest - point).GetLength() <= search) return true;
+            }
+            return false;
         }
 
         private static List<ElementId> LocalSystemChoices(PipeNetworkScope scope, XYZ point, ElementId level,

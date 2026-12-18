@@ -38,7 +38,8 @@ namespace PluginForRevit2022.Core.Piping
     {
         internal static Dictionary<string, object> Diagnose(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
             double searchMm, int maxItems, double stubMaxMm, double levelToleranceMm, double mainMinDnMm = 80,
-            double timeLimitSec = OperationBudget.DefaultTimeLimitSec, int maxElements = OperationBudget.DefaultMaxElements)
+            double timeLimitSec = OperationBudget.DefaultTimeLimitSec, int maxElements = OperationBudget.DefaultMaxElements,
+            string matchParameter = "Комментарии")
         {
             var budget = new OperationBudget(timeLimitSec);
             Document doc = uiDoc.Document;
@@ -47,7 +48,8 @@ namespace PluginForRevit2022.Core.Piping
             ValidateDistance(levelToleranceMm, nameof(levelToleranceMm));
             if (maxItems < 0) throw new ArgumentException("maxItems не может быть отрицательным.");
             View view = OpsCommon.ViewOrActive(doc, viewValue);
-            var scope = PipeNetworkScope.Build(doc, view, uiDoc.Selection.GetElementIds(), systems, budget, maxElements: maxElements);
+            var scope = PipeNetworkScope.Build(doc, view, uiDoc.Selection.GetElementIds(), systems, budget, maxElements: maxElements,
+                matchParameter: matchParameter);
             if (scope.SelectionRequest != null) return scope.SelectionRequest;
             ValidateDistance(mainMinDnMm, nameof(mainMinDnMm));
             return PipeConnectionDiagnostics.Run(doc, scope, searchMm, maxItems, stubMaxMm, levelToleranceMm, mainMinDnMm: mainMinDnMm,
@@ -139,7 +141,7 @@ namespace PluginForRevit2022.Core.Piping
 
         internal static ConnectionRun PreparePipes(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
             string pipeTypeName, PipeConnectParams p, ClashExecutionOptions clashes, double timeLimitSec, bool verbose, int maxElements,
-            ICollection<ElementId> selection = null)
+            ICollection<ElementId> selection = null, IEnumerable<string> worksets = null)
         {
             var budget = new OperationBudget(timeLimitSec);
             Document doc = uiDoc.Document;
@@ -152,11 +154,12 @@ namespace PluginForRevit2022.Core.Piping
             View view = OpsCommon.ViewOrActive(doc, viewValue);
             var run = new ConnectionRun { UiDoc = uiDoc, Doc = doc, View = view, TimeLimitSec = timeLimitSec, TransactionName = "AerBIM: соединение труб" };
             var fixedSelection = selection ?? uiDoc.Selection.GetElementIds();
-            run.Replan = () => PreparePipes(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements, fixedSelection);
+            run.Replan = () => PreparePipes(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements, fixedSelection, worksets);
             run.Stop = ResolvePipeType(doc, pipeTypeName, out PipeType pipeType);
             if (run.Stop != null) return run;
 
-            var scope = PipeNetworkScope.Build(doc, view, fixedSelection, systems, budget, connections: true, maxElements: maxElements);
+            var scope = PipeNetworkScope.Build(doc, view, fixedSelection, systems, budget, connections: true, maxElements: maxElements,
+                worksets: worksets, matchParameter: p.MatchParameter);
             run.Stop = scope.SelectionRequest ?? (scope.RequiresSelection ? NeedsSelection(view, true) : null);
             if (run.Stop != null) return run;
             clashes = clashes ?? new ClashExecutionOptions();
@@ -166,12 +169,13 @@ namespace PluginForRevit2022.Core.Piping
             run.Clashes = clashes;
             run.Obstacles = obstacles;
             run.Plan = PipeConnectionPlanner.PlanPipes(doc, scope, p, obstacles, clashes, budget, verbose, pipeType);
+            run.Plan.Warnings.AddRange(scope.Warnings);
             return run;
         }
 
         internal static ConnectionRun PrepareSprinklers(UIDocument uiDoc, string viewValue, IEnumerable<string> systems,
             string pipeTypeName, SprinklerConnectParams p, ClashExecutionOptions clashes, double timeLimitSec, bool verbose, int maxElements,
-            ICollection<ElementId> selection = null)
+            ICollection<ElementId> selection = null, IEnumerable<string> worksets = null)
         {
             var budget = new OperationBudget(timeLimitSec);
             Document doc = uiDoc.Document;
@@ -203,11 +207,12 @@ namespace PluginForRevit2022.Core.Piping
             View view = OpsCommon.ViewOrActive(doc, viewValue);
             var run = new ConnectionRun { UiDoc = uiDoc, Doc = doc, View = view, TimeLimitSec = timeLimitSec, TransactionName = "AerBIM: подключение сплинклеров" };
             var fixedSelection = selection ?? uiDoc.Selection.GetElementIds();
-            run.Replan = () => PrepareSprinklers(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements, fixedSelection);
+            run.Replan = () => PrepareSprinklers(uiDoc, viewValue, systems, pipeTypeName, p, clashes, timeLimitSec, verbose, maxElements, fixedSelection, worksets);
             run.Stop = ResolvePipeType(doc, pipeTypeName, out PipeType pipeType);
             if (run.Stop != null) return run;
 
-            var scope = PipeNetworkScope.Build(doc, view, fixedSelection, systems, budget, connections: true, maxElements: maxElements);
+            var scope = PipeNetworkScope.Build(doc, view, fixedSelection, systems, budget, connections: true, maxElements: maxElements,
+                worksets: worksets);
             run.Stop = scope.SelectionRequest ?? (scope.RequiresSelection ? NeedsSelection(view, true) : null);
             if (run.Stop != null) return run;
             p.Sizing = BranchSizing.Read(doc);
@@ -219,6 +224,7 @@ namespace PluginForRevit2022.Core.Piping
             double search = Math.Max(Math.Max(p.SearchMm, p.HeightMaxMm), Math.Max(p.OffsetMaxMm, p.OwnTapMaxMm));
             ObstacleIndex obstacles = BuildIndex(doc, scope, search + p.CapTailMm, budget);
             ConnectionPlan plan = PipeConnectionPlanner.PlanSprinklers(doc, scope, p, pipeType, obstacles, clashes, budget, verbose);
+            plan.Warnings.AddRange(scope.Warnings);
             if (missingTargets.Count != 0)
                 plan.Warnings.Add($"targetIds вне участка (другой уровень или не труба ПТ): {string.Join(", ", missingTargets)}.");
             var rules = new SprinklerTargetRules(p.TargetIds, p.MatchParameters).Describe();
@@ -335,6 +341,7 @@ namespace PluginForRevit2022.Core.Piping
             bool timedOut = plan.TimedOut;
             result["annotations"] = new List<object>();
             result["appliedHeights"] = new List<object>();
+            result["systemChanges"] = new List<object>();
 
             if (!dryRun && plan.Actions.Count > 0)
             {
@@ -348,6 +355,7 @@ namespace PluginForRevit2022.Core.Piping
                 result["annotations"] = run.Annotations;
                 result["appliedHeights"] = run.AppliedHeights;
                 result["resizes"] = run.Resizes;
+                result["systemChanges"] = run.SystemChanges;
                 timedOut |= run.TimedOut;
                 remaining += run.Remaining;
                 reportedClashes.AddRange(run.Clashes);
@@ -464,6 +472,7 @@ namespace PluginForRevit2022.Core.Piping
             if (a.DropTiltMm.HasValue) result["dropTiltMm"] = a.DropTiltMm.Value;
             if (a.OpenEnds?.Length > 0) result["openEnds"] = a.OpenEnds;
             if (a.OutsideMain) result["outsideSelection"] = true;
+            if (a.SystemChange != null) result["systemChange"] = a.SystemChange.Describe();
             if (a.RuleMismatchText != null)
             {
                 result["ruleMismatch"] = true;

@@ -25,11 +25,15 @@ namespace PluginForRevit2022.Core.Piping
     {
         // Основные
         public string PipeType { get; set; }
-        public string TapType { get; set; }
         public bool ShowPreview { get; set; } = true;
-        /// <summary>Фильтр систем: имена или сокращения через запятую; пусто — все.</summary>
-        public string Systems { get; set; } = "";
-        /// <summary>Параметр, значение которого у оросителя и трубы должно совпадать (система сравнивается всегда); пусто — не проверять.</summary>
+        /// <summary>
+        /// Рабочие наборы, трубы и оросители которых соединяются (имена); пусто — все. Коллизии проверяются со всей моделью.
+        /// </summary>
+        public List<string> Worksets { get; set; } = new List<string>();
+        /// <summary>
+        /// Параметр экземпляра, по значению которого определяется система труб (и подбирается труба для оросителя); пусто — не сравнивать.
+        /// Равные непустые значения — одна система, разные непустые — разные; при пустом значении решает тип системы.
+        /// </summary>
         public string MatchParameter { get; set; } = "Комментарии";
         public double SearchMm { get; set; } = 1500;
         public double SprinklerSearchMm { get; set; } = 1500;
@@ -73,15 +77,19 @@ namespace PluginForRevit2022.Core.Piping
         public PipeConnectionSettings Clone() =>
             PipeConnectionSettingsStore.Serializer().Deserialize<PipeConnectionSettings>(PipeConnectionSettingsStore.Serializer().Serialize(this));
 
-        public List<string> SystemList() => (Systems ?? "").Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => x.Trim()).Where(x => x.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        /// <summary>Имена рабочих наборов без пустых и повторов; пустой список — без ограничения.</summary>
+        public List<string> WorksetList() => (Worksets ?? new List<string>()).Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(x => x.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+        /// <summary>Параметр совпадения без пробелов; пустая строка — «Не сравнивать».</summary>
+        public string MatchParameterName() => (MatchParameter ?? "").Trim();
 
         public ClashExecutionOptions ClashOptions() => new ClashExecutionOptions { AvoidClashes = AvoidClashes, Highlight = Highlight };
 
         public PipeConnectParams PipeParams() => new PipeConnectParams
         {
             PipeGapMm = PipeGapMm, CornerMaxMm = CornerMaxMm, LevelToleranceMm = LevelToleranceMm, JogMaxMm = JogMaxMm,
-            HeightMaxMm = HeightMaxMm, MaxConnections = MaxConnections,
+            HeightMaxMm = HeightMaxMm, MaxConnections = MaxConnections, MatchParameter = MatchParameterName(),
             // Тройник в магистраль вне выделения разрешён, только если проектировщик увидит его в предпросмотре.
             AllowUnselectedMain = ShowPreview,
         };
@@ -94,10 +102,10 @@ namespace PluginForRevit2022.Core.Piping
                 MainMinDnMm = MainMinDnMm, BranchDnMm = BranchDnMm, CapTailMm = CapTailMm, HeightMaxMm = HeightMaxMm,
                 UprightDropMm = UprightDropMm, BranchRiseMinMm = BranchRiseMinMm, BranchLegMinMm = BranchLegMinMm,
                 OffsetMaxMm = OffsetMaxMm, SlantMaxDeg = SlantMaxDeg, OwnTapMaxMm = OwnTapMaxMm,
-                TapMode = TapMode, TapType = string.IsNullOrWhiteSpace(TapType) ? null : TapType.Trim(),
+                TapMode = TapMode,
                 ConfirmBranches = ConfirmBranches, RowToleranceMm = RowToleranceMm, RowGapMaxMm = RowGapMaxMm,
                 RowHeightMaxMm = RowHeightMaxMm, MaxConnections = MaxConnections, ConnectMode = ConnectMode ?? "auto",
-                MatchParameters = string.IsNullOrWhiteSpace(MatchParameter) ? new List<string>() : new List<string> { MatchParameter.Trim() },
+                MatchParameters = MatchParameterName().Length == 0 ? new List<string>() : new List<string> { MatchParameterName() },
                 // Несовпадение параметра показывается в предпросмотре с неотмеченной галочкой; без предпросмотра не записывается.
                 RuleMismatchInPlan = ShowPreview,
             };
@@ -151,6 +159,19 @@ namespace PluginForRevit2022.Core.Piping
 
         internal static JavaScriptSerializer Serializer() => new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 
+        /// <summary>
+        /// Разбор сохранённого JSON. Лишние ключи старых версий (Systems, TapType) игнорируются; отсутствующие списки становятся пустыми,
+        /// пустой MatchParameter означает «Не сравнивать».
+        /// </summary>
+        internal static PipeConnectionSettings Parse(string json)
+        {
+            var settings = Serializer().Deserialize<PipeConnectionSettings>(json) ?? new PipeConnectionSettings();
+            settings.CommentRules = settings.CommentRules ?? new List<SprinklerModeRule>();
+            settings.Worksets = settings.Worksets ?? new List<string>();
+            settings.MatchParameter = (settings.MatchParameter ?? "").Trim();
+            return settings;
+        }
+
         private static List<(DataStorage Storage, Entity Entity)> Entries(Document doc)
         {
             Schema schema = Schema.Lookup(SchemaId);
@@ -172,9 +193,7 @@ namespace PluginForRevit2022.Core.Piping
                 throw new InvalidOperationException($"Настройки соединения записаны более новой версией плагина (формат {version}). Обновите плагин.");
             try
             {
-                var settings = Serializer().Deserialize<PipeConnectionSettings>(entry.Entity.Get<string>("Settings")) ?? new PipeConnectionSettings();
-                settings.CommentRules = settings.CommentRules ?? new List<SprinklerModeRule>();
-                return settings;
+                return Parse(entry.Entity.Get<string>("Settings"));
             }
             catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is FormatException)
             {
@@ -256,6 +275,69 @@ namespace PluginForRevit2022.Core.Piping
                 }
             }
             return settings;
+        }
+
+        /// <summary>
+        /// Открытые пользовательские рабочие наборы, в которых есть хотя бы одна труба или ороситель, по алфавиту.
+        /// null — файл без рабочих наборов. Наличие элементов проверяется первым найденным, без полного перебора.
+        /// </summary>
+        internal static List<string> WorksetNames(Document doc)
+        {
+            if (doc == null || !doc.IsWorkshared) return null;
+            var filter = new ElementMulticategoryFilter(new List<BuiltInCategory> { BuiltInCategory.OST_PipeCurves, BuiltInCategory.OST_Sprinklers });
+            var names = new List<string>();
+            foreach (Workset workset in new FilteredWorksetCollector(doc).OfKind(WorksetKind.UserWorkset))
+            {
+                if (!workset.IsOpen) continue;
+                using (var collector = new FilteredElementCollector(doc).WherePasses(new ElementWorksetFilter(workset.Id))
+                    .WherePasses(filter).WhereElementIsNotElementType())
+                    if (collector.FirstElementId() != ElementId.InvalidElementId) names.Add(workset.Name);
+            }
+            return names.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+
+        private const int ParameterSampleLimit = 3000;
+
+        /// <summary>
+        /// Имена параметров экземпляра, общие для труб и оросителей: параметры одной трубы и объединение параметров по одному
+        /// экземпляру каждого типа оросителя (StorageType не None). Нет оросителей — параметры трубы, нет труб — оросителей,
+        /// нет ничего — «Комментарии». Сохранённое значение и «Комментарии» есть всегда.
+        /// </summary>
+        internal static List<string> MatchParameterNames(Document doc, string saved)
+        {
+            const string comments = "Комментарии";
+            HashSet<string> NamesOf(Element element)
+            {
+                var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                if (element == null) return set;
+                foreach (Parameter parameter in element.Parameters)
+                {
+                    string name = parameter.Definition?.Name;
+                    if (!string.IsNullOrWhiteSpace(name) && parameter.StorageType != StorageType.None) set.Add(name.Trim());
+                }
+                return set;
+            }
+            HashSet<string> pipe, sprinklers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool anySprinkler = false;
+            using (var pipes = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_PipeCurves).WhereElementIsNotElementType())
+                pipe = NamesOf(pipes.FirstElement());
+            var types = new HashSet<ElementId>();
+            int seen = 0;
+            using (var collector = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Sprinklers).WhereElementIsNotElementType())
+                foreach (Element sprinkler in collector)
+                {
+                    if (++seen > ParameterSampleLimit) break;
+                    if (!types.Add(sprinkler.GetTypeId())) continue;
+                    anySprinkler = true;
+                    sprinklers.UnionWith(NamesOf(sprinkler));
+                }
+            var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (pipe.Count > 0 && anySprinkler) result.UnionWith(pipe.Where(sprinklers.Contains));
+            else if (pipe.Count > 0) result.UnionWith(pipe);
+            else if (anySprinkler) result.UnionWith(sprinklers);
+            result.Add(comments);
+            if (!string.IsNullOrWhiteSpace(saved)) result.Add(saved.Trim());
+            return result.OrderBy(x => x, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
         internal static PipeType FindPipeType(Document doc, string name) =>

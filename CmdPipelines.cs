@@ -119,7 +119,7 @@ namespace PluginForRevit2022
                 }
                 catch (ArgumentException ex)
                 {
-                    // Неверное значение настройки (типоразмер врезки, система и т. п.): предложить исправить.
+                    // Неверное значение настройки (рабочий набор, тип трубы и т. п.): предложить исправить.
                     PluginLog.Warn("pipelines.prepare", ex.Message);
                     if (!SessionWindows.Confirm("pipelines", Title, ex.Message + "\n\nОткрыть настройки соединения?", true)) return Result.Cancelled;
                     if (!EditSettings(app, ref settings, "", null)) return Result.Cancelled;
@@ -218,8 +218,17 @@ namespace PluginForRevit2022
             if (rows.Count > 0)
                 text += "\n\nПропущено:\n" + string.Join("\n", rows.GroupBy(r => r.Text).Select(g => $"• {g.Key}: {g.Count()}"));
             if (result.TryGetValue("warnings", out object w) && w is System.Collections.IEnumerable warnings)
-                foreach (string warning in warnings.OfType<string>().Where(x => x.StartsWith(PipeConnectionOperations.MissingPrefix, StringComparison.Ordinal)))
+                foreach (string warning in warnings.OfType<string>().Where(x =>
+                    new[] { PipeConnectionOperations.MissingPrefix, PipeNetworkScope.OtherWorksetsPrefix, PipeNetworkScope.MissingWorksetsPrefix }
+                        .Any(prefix => x.StartsWith(prefix, StringComparison.Ordinal))))
                     text += "\n\n" + warning;
+            if (result.TryGetValue("systemChanges", out object sc) && sc is System.Collections.IEnumerable changes)
+            {
+                var lines = changes.OfType<Dictionary<string, object>>().Select(x =>
+                    $"{Convert.ToString(x["from"])} → {Convert.ToString(x["to"])}, элементов {Convert.ToString(x["count"])}" +
+                    (x.TryGetValue("outsideSelection", out object outside) && outside is bool o && o ? " (часть не выделена)" : "")).ToList();
+                if (lines.Count > 0) text += "\n\nИзменён тип системы: " + string.Join("; ", lines) + ".";
+            }
             if (created.Count > 0)
             {
                 try { ui.Selection.SetElementIds(created.Select(RevitIds.ToElementId).Where(id => ui.Document.GetElement(id) != null).ToList()); }
@@ -238,8 +247,8 @@ namespace PluginForRevit2022
             UIDocument ui = app.ActiveUIDocument;
             var selection = PipelineCommands.Selection(ui, "Выберите трубы и детали, которые нужно соединить, и нажмите «Готово»");
             return PipelineCommands.Run(app, selection, false, "AerBIM: Соединить трубы",
-                s => PipeConnectionOperations.PreparePipes(ui, null, s.SystemList(), s.PipeType, s.PipeParams(), s.ClashOptions(),
-                    s.TimeLimitSec, false, s.MaxElements, selection), ref message);
+                s => PipeConnectionOperations.PreparePipes(ui, null, null, s.PipeType, s.PipeParams(), s.ClashOptions(),
+                    s.TimeLimitSec, false, s.MaxElements, selection, s.WorksetList()), ref message);
         }
     }
 
@@ -256,8 +265,8 @@ namespace PluginForRevit2022
                 return Result.Cancelled;
             }
             return PipelineCommands.Run(app, selection, true, "AerBIM: Подключить оросители",
-                s => PipeConnectionOperations.PrepareSprinklers(ui, null, s.SystemList(), s.PipeType, s.SprinklerParams(), s.ClashOptions(),
-                    s.TimeLimitSec, false, s.MaxElements, selection), ref message);
+                s => PipeConnectionOperations.PrepareSprinklers(ui, null, null, s.PipeType, s.SprinklerParams(), s.ClashOptions(),
+                    s.TimeLimitSec, false, s.MaxElements, selection, s.WorksetList()), ref message);
         }
     }
 

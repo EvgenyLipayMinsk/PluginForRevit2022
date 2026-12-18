@@ -210,6 +210,7 @@
     <Compile Include="Core\Piping\PipeFittingGaps.cs" />
     <Compile Include="Core\Piping\SprinklerTargetRules.cs" />
     <Compile Include="Core\Piping\PipeConnectionExecutor.cs" />
+    <Compile Include="Core\Piping\SystemTypeAlignment.cs" />
     <Compile Include="Core\Piping\SystemCalculationPause.cs" />
     <Compile Include="Core\Piping\PipeConnectionDiagnostics.cs" />
     <Compile Include="Core\Piping\PipeConnectionOperations.cs" />
@@ -263,6 +264,7 @@
     <Compile Include="Core\CableJournal\Services\LoggedRouteLengthCalculator.cs" />
     <Compile Include="Core\CableJournal\Services\RouteLengthCalculator.Cancellable.cs" />
     <Compile Include="Core\CableJournal\Services\RouteLengthCalculator.cs" />
+    <Compile Include="Core\CableJournal\Services\ShaftRouteFinder.cs" />
     <Compile Include="Core\CableJournal\Services\TemplateValidationResult.cs" />
     <Compile Include="Core\CableJournal\Systems\Aps\ApsCableRecordBuilder.cs" />
     <Compile Include="Core\CableJournal\Systems\Aps\ApsDataCollector.cs" />

@@ -143,11 +143,11 @@ namespace PluginForRevit2022.Core.Piping
             {
                 SprinklerConnectParams p = settings.SprinklerParams();
                 p.ConfirmBranches = true;
-                return PipeConnectionOperations.PrepareSprinklers(uiDoc, null, settings.SystemList(), pipeTypeName, p, clashes,
-                    settings.TimeLimitSec, false, settings.MaxElements, alive);
+                return PipeConnectionOperations.PrepareSprinklers(uiDoc, null, null, pipeTypeName, p, clashes,
+                    settings.TimeLimitSec, false, settings.MaxElements, alive, settings.WorksetList());
             }
-            return PipeConnectionOperations.PreparePipes(uiDoc, null, settings.SystemList(), pipeTypeName, settings.PipeParams(), clashes,
-                settings.TimeLimitSec, false, settings.MaxElements, alive);
+            return PipeConnectionOperations.PreparePipes(uiDoc, null, null, pipeTypeName, settings.PipeParams(), clashes,
+                settings.TimeLimitSec, false, settings.MaxElements, alive, settings.WorksetList());
         }
     }
 }

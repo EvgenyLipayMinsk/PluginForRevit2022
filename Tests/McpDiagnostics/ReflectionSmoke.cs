@@ -174,6 +174,38 @@ class ReflectionSmoke
         Check(Found(onBoundary) && Chosen(onBoundary) == 2, "Arrangement must accept a valid move at maxShift.");
         Console.WriteLine("PASS: annotation arrangement priority, idempotent clean view and max shift");
     }
+    // Система труб по значению параметра и разбор настроек панели «Трубопроводы» (без Revit).
+    static void CheckPipeSystemRules()
+    {
+        bool? Same(string a, string b) => (bool?)Call("Piping.PipeConnectionMath", "SameByValue", a, b);
+        Check(Same("В21.1-5", "в21.1-5") == true, "Equal values differing only in case must be one system.");
+        Check(Same("B21.1-5", "В21.1-5") == true, "Latin look-alike letters must equal Cyrillic ones.");
+        Check(Same(" АПТ ", "апт") == true, "Surrounding spaces must not matter.");
+        Check(Same("В21.1-5", "В21.2-2") == false, "Different non-empty values must be different systems.");
+        Check(Same("", "В21.1-5") == null && Same(null, "В21.1-5") == null && Same("В21.1-5", "  ") == null && Same(null, null) == null,
+            "An empty value on either side must leave the decision to the system type.");
+
+        Type store = plugin.GetType("PluginForRevit2022.Core.Piping.PipeConnectionSettingsStore");
+        Type settingsType = plugin.GetType("PluginForRevit2022.Core.Piping.PipeConnectionSettings");
+        object Parse(string json) => store.GetMethod("Parse", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public).Invoke(null, new object[] { json });
+        object Get(object target, string name) => target.GetType().GetProperty(name).GetValue(target);
+        // Старый JSON: ключи Systems и TapType удалены из модели, Worksets ещё нет.
+        object old = Parse("{\"PipeType\":\"Тип\",\"TapType\":\"Врезка\",\"Systems\":\"В21, В2\",\"MatchParameter\":\"Комментарии\",\"SearchMm\":1200}");
+        Check((string)Get(old, "PipeType") == "Тип" && (double)Get(old, "SearchMm") == 1200, "Old settings must keep known fields.");
+        var worksets = (List<string>)Get(old, "Worksets");
+        Check(worksets != null && worksets.Count == 0, "A missing Worksets key must become an empty list.");
+        Check(settingsType.GetProperty("TapType") == null && settingsType.GetProperty("Systems") == null, "TapType and Systems must be removed from the settings.");
+        object nulls = Parse("{\"Worksets\":null,\"MatchParameter\":null,\"CommentRules\":null}");
+        Check(((List<string>)Get(nulls, "Worksets")).Count == 0 && (string)Get(nulls, "MatchParameter") == "" && Get(nulls, "CommentRules") != null,
+            "Null lists must become empty and a null MatchParameter must mean not comparing.");
+        object created = Activator.CreateInstance(settingsType);
+        Check((string)Get(created, "MatchParameter") == "Комментарии", "A new settings object must compare Комментарии by default.");
+        object saved = Parse("{\"Worksets\":[\" КР \",\"кр\",\"ОВ\",\"\"]}");
+        var cleaned = (List<string>)settingsType.GetMethod("WorksetList").Invoke(saved, null);
+        Check(cleaned.Count == 2 && cleaned[0] == "КР" && cleaned[1] == "ОВ", "WorksetList must trim and drop blanks and case-insensitive duplicates.");
+        Console.WriteLine("PASS: pipe system by parameter value rules and pipe settings parsing");
+    }
+
     static void CheckPipeConnectionMath()
     {
         double Distance(params double[] points) => (double)Call("Piping.PipeConnectionMath", "SegmentDistanceSquared",
@@ -369,6 +401,7 @@ class ReflectionSmoke
             double Limit(double seconds) => (double)Call("OperationBudget", "ConnectionLimitSec", seconds);
             Check(Limit(60) == 30 && Limit(20) == 20 && Limit(0.25) == 0.25 && Limit(0) == 0 && Limit(-1) == 0, "Connection deadline exceeds budget.");
             CheckPipeConnectionMath();
+            CheckPipeSystemRules();
             CheckClashSpatialGrid();
             var breakdown = new Dictionary<string, object>();
             Call("JournalReviewOperations", "AddLengthBreakdown", breakdown, CableLengthRule.Bridge, 10.1, 1.2, 13.0, 0.25, 13.25);

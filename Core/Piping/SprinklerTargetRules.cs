@@ -42,6 +42,13 @@ namespace PluginForRevit2022.Core.Piping
             return true;
         }
 
+        /// <summary>
+        /// Точное совпадение: у оросителя есть хотя бы одно непустое значение и все непустые совпали с трубой.
+        /// Пустое значение оросителя (MatchesParameters = true) точным совпадением не считается.
+        /// </summary>
+        public bool ExactMatch(string[] sprinklerValues, PipeInfo pipe) =>
+            sprinklerValues != null && sprinklerValues.Any(x => !string.IsNullOrEmpty(x)) && MatchesParameters(sprinklerValues, pipe);
+
         public bool Allows(string[] sprinklerValues, PipeInfo pipe) => AllowsTarget(pipe) && MatchesParameters(sprinklerValues, pipe);
 
         private string[] PipeValues(PipeInfo pipe)
@@ -83,7 +90,7 @@ namespace PluginForRevit2022.Core.Piping
             ["matchParameters"] = _parameters.ToList(),
         };
 
-        private static string Read(Element element, string name)
+        internal static string Read(Element element, string name, string source = "connect_sprinklers.rules")
         {
             try
             {
@@ -92,7 +99,7 @@ namespace PluginForRevit2022.Core.Piping
             catch (InvalidOperationException ex)
             {
                 // Конфликт общего параметра: правило по нему не применяем, причина уходит в лог.
-                PluginLog.Warn("connect_sprinklers.rules", $"Элемент {RevitIds.IdOf(element.Id)}, параметр «{name}»: {ex.Message}");
+                PluginLog.Warn(source, $"Элемент {RevitIds.IdOf(element.Id)}, параметр «{name}»: {ex.Message}");
                 return null;
             }
         }

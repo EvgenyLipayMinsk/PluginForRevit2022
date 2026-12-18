@@ -83,6 +83,13 @@ namespace PluginForRevit2022.Core.Piping
                 string.Equals(abbrA, abbrB, StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>Решение по значению параметра системы (PipeInfo.SystemValue): true — равны, false — различаются, null — решает тип.</summary>
+        public static bool? ByValue(PipeInfo a, PipeInfo b) => PipeConnectionMath.SameByValue(a.SystemValue, b.SystemValue);
+
+        /// <summary>Одна система труб: сначала значение параметра, при пустом значении — тип системы и сокращение.</summary>
+        public static bool SameSystem(PipeInfo a, PipeInfo b) =>
+            ByValue(a, b) ?? SameSystem(a.SystemType, a.Abbreviation, b.SystemType, b.Abbreviation);
+
         // ---- Уровень ----
 
         public static ElementId LevelOf(Element element)

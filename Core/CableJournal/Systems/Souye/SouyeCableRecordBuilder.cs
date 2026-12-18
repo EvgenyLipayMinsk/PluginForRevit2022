@@ -550,7 +550,8 @@ namespace ARBM.CableJournalExporter.Systems.Souye
                     result.RouteTrace = _routeCalculator.Inner.LastRouteTrace;
                     // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
                     result.LengthRule = _routeCalculator.LastRouteBridged ? CableLengthRule.Bridge : CableLengthRule.Route;
-                    if (_routeCalculator.LastRouteBridged || _routeCalculator.LastRouteFarFromTrace) result.IsFallbackForLength = true;
+                    if (_routeCalculator.LastRouteBridged || _routeCalculator.LastRouteFarFromTrace || _routeCalculator.LastRouteTooLong)
+                        result.IsFallbackForLength = true;
                 }
             }
 

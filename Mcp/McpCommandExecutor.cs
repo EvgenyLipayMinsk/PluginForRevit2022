@@ -366,13 +366,14 @@ namespace PluginForRevit2022.Mcp
             Register("diagnose_pipe_connections", (app, args) => Core.Piping.PipeConnectionOperations.Diagnose(ActiveUIDocument(app), args.String("view"),
                 args.StringList("systems"), args.Double("searchMm") ?? 1500, args.Int("maxItems") ?? 300,
                 args.Double("stubMaxMm") ?? 300, args.Double("levelToleranceMm") ?? 10, args.Double("mainMinDnMm") ?? 80,
-                args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
+                args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Int("maxElements") ?? OperationBudget.DefaultMaxElements,
+                MatchParameterArg(args)));
             Register("connect_pipes", (app, args) => Core.Piping.PipeConnectionOperations.ConnectPipes(ActiveUIDocument(app), args.String("view"),
                 args.StringList("systems"), args.String("pipeType"), new Core.Piping.PipeConnectParams
                 {
                     PipeGapMm = args.Double("pipeGapMm") ?? 300, CornerMaxMm = args.Double("cornerMaxMm") ?? 1000,
                     LevelToleranceMm = args.Double("levelToleranceMm") ?? 10, JogMaxMm = args.Double("jogMaxMm") ?? 300, HeightMaxMm = args.Double("heightMaxMm") ?? 1500,
-                    MaxConnections = args.Int("maxConnections") ?? 100,
+                    MaxConnections = args.Int("maxConnections") ?? 100, MatchParameter = MatchParameterArg(args),
                 }, args.Bool("dryRun") ?? true, args.Bool("selectSkipped") ?? false, ConnectionClashes(args),
                 args.Double("timeLimitSec") ?? OperationBudget.DefaultTimeLimitSec, args.Bool("verbose") ?? false,
                 args.Int("maxElements") ?? OperationBudget.DefaultMaxElements));
@@ -636,6 +637,10 @@ namespace PluginForRevit2022.Mcp
 
         private static Document ActiveDocument(UIApplication app) =>
             app.ActiveUIDocument?.Document ?? throw new InvalidOperationException("В Revit нет открытого документа.");
+
+        /// <summary>matchParameter: нет ключа — «Комментарии», пустая строка — не сравнивать.</summary>
+        private static string MatchParameterArg(McpArgs args) =>
+            args.HasKey("matchParameter") ? (args.String("matchParameter") ?? "").Trim() : "Комментарии";
 
         private static long ParseTargetId(string value, string name = "targetIds")
         {

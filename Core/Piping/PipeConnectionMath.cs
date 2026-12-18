@@ -18,6 +18,17 @@ namespace PluginForRevit2022.Core.Piping
             return chosen;
         }
 
+        /// <summary>
+        /// Система по значению параметра: true — значения у обоих непустые и равны (латиница и кириллица, регистр не различаются),
+        /// false — оба непустые и разные, null — значение пусто хотя бы у одной стороны, решает тип системы.
+        /// </summary>
+        internal static bool? SameByValue(string a, string b)
+        {
+            string x = SprinklerTargetRules.Normalize(a), y = SprinklerTargetRules.Normalize(b);
+            if (x == null || y == null) return null;
+            return string.Equals(x, y, StringComparison.Ordinal);
+        }
+
         // Для отвода от фиксированной точки вертикальный отрезок только удлиняется.
         internal static bool BlocksFarther(double anchor, double checkedHeight, double candidateHeight) =>
             checkedHeight > anchor && candidateHeight >= checkedHeight ||

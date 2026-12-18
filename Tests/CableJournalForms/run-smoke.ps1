@@ -37,7 +37,7 @@ $tunnelSource = Join-Path $testOutput 'ProductionTunnelPlanner.cs'
 $tunnelUnit = "using System; using System.Linq; using System.Collections.Generic;\nnamespace PluginForRevit2022.Core {\n"
 $tunnelUnit = $tunnelUnit.Replace('\n', [string][char]10) + $tunnelHints + "internal static class CableWalk {" + [char]10 + ($tunnelConstants -join [char]10) + [char]10 + $tunnelTypes + $tunnelPlan + $planDistance + ' } }'
 Set-Content -LiteralPath $tunnelSource -Value $tunnelUnit -Encoding UTF8
-& $csc /nologo /target:exe "/out:$testOutput\graph-smoke.exe" $graphSource $tunnelSource "$PSScriptRoot\GraphSmoke.cs" "$root\Core\ApsAddressBlock.cs" "$root\Core\Rounding.cs" "$root\Core\NaturalOrder.cs" "$root\Core\CableJournal\Models\CableInstallation.cs" "$root\Core\CableJournal\Models\RouteTraceSegment.cs"
+& $csc /nologo /target:exe "/out:$testOutput\graph-smoke.exe" $graphSource $tunnelSource "$PSScriptRoot\GraphSmoke.cs" "$root\Core\ApsAddressBlock.cs" "$root\Core\Rounding.cs" "$root\Core\NaturalOrder.cs" "$root\Core\CableJournal\Models\CableInstallation.cs" "$root\Core\CableJournal\Models\RouteTraceSegment.cs" "$root\Core\CableJournal\Services\ShaftRouteFinder.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Graph test compilation failed' }
 & "$testOutput\graph-smoke.exe"
 if ($LASTEXITCODE -ne 0) { throw 'Graph tests failed' }

@@ -266,6 +266,8 @@ namespace PluginForRevit2022.Core
                 var port = new ShaftPort { Id = id, Level = RevitIds.IdOf(level.Id), Point = position.Point, Comment = system };
                 if (!portGroups.TryGetValue(system, out var ports))
                     portGroups.Add(system, ports = new List<ShaftPort>());
+                // Копия перехода в той же точке того же этажа: одна шахта, а не две соседние.
+                if (ports.Any(other => other.Level == port.Level && other.Point.DistanceTo(port.Point) <= SamePort)) continue;
                 ports.Add(port);
             }
 

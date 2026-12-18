@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Interop;
 using Autodesk.Revit.DB;
@@ -22,6 +23,8 @@ using TextBox = System.Windows.Controls.TextBox;
 using CheckBox = System.Windows.Controls.CheckBox;
 using Visibility = System.Windows.Visibility;
 using Control = System.Windows.Controls.Control;
+using Button = System.Windows.Controls.Button;
+using Orientation = System.Windows.Controls.Orientation;
 
 namespace PluginForRevit2022.UI
 {
@@ -39,10 +42,9 @@ namespace PluginForRevit2022.UI
         internal static readonly List<Field> All = new List<Field>
         {
             F(nameof(PipeConnectionSettings.PipeType), "Тип трубы для новых элементов", "Один тип для вставок, опусков и веток. По умолчанию — тип с «(врезка)» в имени. Фитинги Revit подбирает по маршрутизации типа.", Basic, true),
-            F(nameof(PipeConnectionSettings.TapType), "Типоразмер врезки", "Необязательно. Пусто — первая врезка из маршрутизации типа трубы.", Basic, true),
             F(nameof(PipeConnectionSettings.ShowPreview), "Показывать предпросмотр перед записью", "Выключено — расчёт и запись сразу, итог в сообщении. По умолчанию включено.", Basic, true),
-            F(nameof(PipeConnectionSettings.MatchParameter), "Совпадение параметра оросителя и трубы", "Ороситель подключается только к трубе с тем же значением параметра (регистр и латиница/кириллица не различаются). Система сравнивается всегда. Пусто — не проверять. По умолчанию «Комментарии».", Basic, true),
-            F(nameof(PipeConnectionSettings.Systems), "Фильтр систем", "Имена или сокращения систем через запятую. Пусто — все системы ПТ. Разные системы не соединяются никогда.", Basic, true),
+            F(nameof(PipeConnectionSettings.MatchParameter), "Совпадение параметра (система)", "Система труб определяется значением этого параметра. Значения у обеих сторон непустые и равны — одна система, даже если типы систем Revit разные. Непустые и разные — разные системы, не соединяются, даже если тип одинаковый. Пусто у одной из сторон или «Не сравнивать» — по типу системы и сокращению. Признак системы пожаротушения обязателен всегда. Ороситель подключается к трубе с тем же значением; несовпадение показывается строкой без галочки. Регистр и латиница/кириллица не различаются. По умолчанию «Комментарии».", Basic, true),
+            F(nameof(PipeConnectionSettings.Worksets), "Рабочие наборы", "Ограничивает, какие трубы и оросители соединяются: элементы других наборов не участвуют, в том числе выделенные. Ничего не отмечено — все. Коллизии проверяются со всеми элементами модели.", Basic, true),
             F(nameof(PipeConnectionSettings.SprinklerSearchMm), "Радиус поиска труб у оросителя, мм", "По умолчанию 1500.", Basic, true),
             F(nameof(PipeConnectionSettings.MaxConnections), "Наибольшее число соединений за раз", "По умолчанию 100.", Basic, true),
             F(nameof(PipeConnectionSettings.MaxElements), "Наибольшее число элементов без выделения", "Защита от запуска на весь план. По умолчанию 500.", Basic, true),
@@ -85,10 +87,139 @@ namespace PluginForRevit2022.UI
         internal static Field Of(string name) => All.FirstOrDefault(x => x.Name == name);
     }
 
+    /// <summary>Пункт списка «Совпадение параметра»: подпись и сохраняемое значение (пусто — «Не сравнивать»).</summary>
+    internal sealed class ParameterChoice
+    {
+        public string Display { get; set; }
+        public string Value { get; set; }
+    }
+
+    /// <summary>
+    /// Поле «Рабочие наборы»: кнопка с текстом («Все» или имена через запятую) и выпадающий список с галочками.
+    /// Закрывается кликом вне списка, Esc и уходом фокуса; открывается Enter, пробелом или Alt+Вниз.
+    /// Сохранённое имя, которого нет среди доступных, показывается отмеченным с пометкой и сохраняется чистым именем.
+    /// </summary>
+    internal sealed class WorksetPicker : Button
+    {
+        private const string MissingNote = " (закрыт или не найден)";
+        private readonly Popup _popup;
+        private readonly StackPanel _list = new StackPanel();
+        private readonly TextBlock _text = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis, TextWrapping = TextWrapping.NoWrap };
+        private List<string> _available;
+        private List<string> _selected = new List<string>();
+        private DateTime _closedAt = DateTime.MinValue;
+
+        /// <summary>null — файл без рабочих наборов: поле неактивно, сохранённое значение не теряется.</summary>
+        internal string BaseTip { get; set; }
+
+        internal WorksetPicker()
+        {
+            // Неявный стиль кнопок окна к производному классу сам не применяется.
+            SetResourceReference(StyleProperty, typeof(Button));
+            HorizontalContentAlignment = HorizontalAlignment.Left;
+            ToolTipService.SetShowOnDisabled(this, true);
+            Content = _text;
+            var border = new Border { Child = new ScrollViewer { Content = _list, MaxHeight = 240, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
+                BorderThickness = new Thickness(1), Padding = new Thickness(6) };
+            border.SetResourceReference(Border.BackgroundProperty, SystemColors.WindowBrushKey);
+            border.SetResourceReference(Border.BorderBrushProperty, SystemColors.ActiveBorderBrushKey);
+            border.PreviewKeyDown += (s, e) =>
+            {
+                if (e.Key != System.Windows.Input.Key.Escape) return;
+                e.Handled = true;
+                _popup.IsOpen = false;
+                Focus();
+            };
+            border.LostKeyboardFocus += (s, e) =>
+            {
+                if (!(e.NewFocus is DependencyObject target) || !IsInside(target, border)) _popup.IsOpen = false;
+            };
+            _popup = new Popup { PlacementTarget = this, Placement = PlacementMode.Bottom, StaysOpen = false, Child = border };
+            _popup.Closed += (s, e) => _closedAt = DateTime.UtcNow;
+            _popup.Opened += (s, e) => (_list.Children.OfType<CheckBox>().FirstOrDefault())?.Focus();
+            Click += (s, e) =>
+            {
+                // Клик по кнопке закрывает открытый список сам (StaysOpen=false); повторно его открывать не нужно.
+                if ((DateTime.UtcNow - _closedAt).TotalMilliseconds < 250) return;
+                if (_available != null) _popup.IsOpen = true;
+            };
+            KeyDown += (s, e) =>
+            {
+                if (e.Key == System.Windows.Input.Key.Down && (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Alt) != 0 && _available != null)
+                {
+                    _popup.IsOpen = true;
+                    e.Handled = true;
+                }
+            };
+            SizeChanged += (s, e) => border.MinWidth = ActualWidth;
+        }
+
+        private static bool IsInside(DependencyObject node, DependencyObject root)
+        {
+            for (; node != null; node = System.Windows.Media.VisualTreeHelper.GetParent(node) ?? LogicalTreeHelper.GetParent(node))
+                if (ReferenceEquals(node, root)) return true;
+            return false;
+        }
+
+        /// <summary>Доступные наборы (null — в модели нет рабочих наборов).</summary>
+        internal void SetAvailable(List<string> available)
+        {
+            _available = available;
+            IsEnabled = available != null;
+            Rebuild();
+        }
+
+        internal void SetSelected(IEnumerable<string> names)
+        {
+            _selected = (names ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            Rebuild();
+        }
+
+        /// <summary>Отмеченные имена (чистые, без пометки). Без рабочих наборов — сохранённое значение как есть.</summary>
+        internal List<string> Selected => new List<string>(_selected);
+
+        private void Rebuild()
+        {
+            _list.Children.Clear();
+            if (_available != null)
+            {
+                var missing = _selected.Where(x => !_available.Contains(x, StringComparer.OrdinalIgnoreCase)).ToList();
+                foreach (string name in _available.Concat(missing))
+                {
+                    bool isMissing = missing.Contains(name);
+                    var box = new CheckBox
+                    {
+                        Content = isMissing ? name + MissingNote : name, Tag = name, Margin = new Thickness(0, 2, 0, 2),
+                        IsChecked = _selected.Contains(name, StringComparer.OrdinalIgnoreCase),
+                    };
+                    box.Click += (s, e) => Collect();
+                    _list.Children.Add(box);
+                }
+            }
+            UpdateText();
+        }
+
+        private void Collect()
+        {
+            _selected = _list.Children.OfType<CheckBox>().Where(b => b.IsChecked == true).Select(b => (string)b.Tag).ToList();
+            UpdateText();
+        }
+
+        private void UpdateText()
+        {
+            string full = string.Join(", ", _selected);
+            _text.Text = _selected.Count == 0 ? "Все" : full;
+            ToolTip = (_available == null ? "В модели нет рабочих наборов" : BaseTip) +
+                (_selected.Count == 0 ? "" : "\n\nОтмечено: " + full);
+        }
+    }
+
     /// <summary>Окно «Настройки соединения»: основные поля сверху, расширенные свёрнуты.</summary>
     internal sealed class PipeConnectionSettingsWindow : Window
     {
         private readonly Document _doc;
+        private readonly PipeConnectionSettings _initial;
         private readonly PipeConnectionSettings _defaults = new PipeConnectionSettings();
         private readonly Dictionary<string, Func<object>> _readers = new Dictionary<string, Func<object>>();
         private readonly Dictionary<string, Control> _editors = new Dictionary<string, Control>();
@@ -100,6 +231,7 @@ namespace PluginForRevit2022.UI
         internal PipeConnectionSettingsWindow(Document doc, PipeConnectionSettings settings, IntPtr owner, string focusField = null, string note = null)
         {
             _doc = doc;
+            _initial = settings;
             AerBimAppearance.Apply(this);
             Title = "Настройки соединения труб";
             Width = 640;
@@ -168,7 +300,8 @@ namespace PluginForRevit2022.UI
             {
                 grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
                 Control editor = Editor(field);
-                editor.ToolTip = field.Tip;
+                if (editor is WorksetPicker picker) picker.BaseTip = field.Tip;
+                else editor.ToolTip = field.Tip;
                 editor.Margin = new Thickness(0, 2, 0, 2);
                 _editors[field.Name] = editor;
                 if (field.Name == nameof(PipeConnectionSettings.CommentRules))
@@ -212,15 +345,24 @@ namespace PluginForRevit2022.UI
                     ItemsSource = new FilteredElementCollector(_doc).OfClass(typeof(PipeType)).Cast<PipeType>()
                         .Select(t => t.Name).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToList(),
                 };
-                box.SelectionChanged += (s, e) => RefreshTaps();
                 _readers[field.Name] = () => box.SelectedItem as string;
                 return box;
             }
-            if (field.Name == nameof(PipeConnectionSettings.TapType))
+            if (field.Name == nameof(PipeConnectionSettings.MatchParameter))
             {
-                var box = new ComboBox { IsEditable = true };
-                _readers[field.Name] = () => string.IsNullOrWhiteSpace(box.Text) ? null : box.Text.Trim();
+                var choices = new ObservableCollection<ParameterChoice> { new ParameterChoice { Display = "Не сравнивать", Value = "" } };
+                foreach (string name in PipeConnectionSettingsStore.MatchParameterNames(_doc, _initial?.MatchParameter))
+                    choices.Add(new ParameterChoice { Display = name, Value = name });
+                var box = new ComboBox { ItemsSource = choices, DisplayMemberPath = nameof(ParameterChoice.Display), IsEditable = false };
+                _readers[field.Name] = () => (box.SelectedItem as ParameterChoice)?.Value ?? "";
                 return box;
+            }
+            if (field.Name == nameof(PipeConnectionSettings.Worksets))
+            {
+                var picker = new WorksetPicker();
+                picker.SetAvailable(PipeConnectionSettingsStore.WorksetNames(_doc));
+                _readers[field.Name] = () => picker.Selected;
+                return picker;
             }
             if (field.Name == nameof(PipeConnectionSettings.ConnectMode) || field.Name == nameof(PipeConnectionSettings.TapMode))
             {
@@ -272,16 +414,6 @@ namespace PluginForRevit2022.UI
             return text;
         }
 
-        private void RefreshTaps()
-        {
-            if (!(_editors[nameof(PipeConnectionSettings.TapType)] is ComboBox taps)) return;
-            string current = taps.Text;
-            PipeType type = PipeConnectionSettingsStore.FindPipeType(_doc, _readers[nameof(PipeConnectionSettings.PipeType)]() as string);
-            taps.ItemsSource = type == null ? new List<string>() :
-                new[] { "" }.Concat(PipeConnectionPlanner.TapSymbols(_doc, type).Select(PipeConnectionPlanner.TapLabel)).ToList();
-            taps.Text = current;
-        }
-
         private void Fill(PipeConnectionSettings settings)
         {
             foreach (var field in PipeSettingFields.All)
@@ -291,8 +423,15 @@ namespace PluginForRevit2022.UI
                 Control editor = _editors[field.Name];
                 switch (editor)
                 {
-                    case ComboBox box when box.IsEditable: box.Text = value as string ?? ""; break;
+                    case ComboBox box when box.ItemsSource is ObservableCollection<ParameterChoice> choices:
+                        // Пустое значение — «Не сравнивать»; сохранённое имя, которого нет в списке, добавляется.
+                        string wanted = (value as string ?? "").Trim();
+                        ParameterChoice choice = choices.FirstOrDefault(c => string.Equals(c.Value, wanted, StringComparison.OrdinalIgnoreCase));
+                        if (choice == null) choices.Add(choice = new ParameterChoice { Display = wanted, Value = wanted });
+                        box.SelectedItem = choice;
+                        break;
                     case ComboBox box: box.SelectedItem = value; break;
+                    case WorksetPicker picker: picker.SetSelected((value as List<string>) ?? new List<string>()); break;
                     case CheckBox check: check.IsChecked = (bool)value; break;
                     case TextBox text: text.Text = Convert.ToString(value, CultureInfo.CurrentCulture); break;
                     case DataGrid _:
@@ -301,11 +440,9 @@ namespace PluginForRevit2022.UI
                         break;
                 }
                 bool changed = field.Name != nameof(PipeConnectionSettings.CommentRules) && field.Name != nameof(PipeConnectionSettings.PipeType) &&
-                    !Equals(value ?? "", fallback ?? "");
+                    field.Name != nameof(PipeConnectionSettings.Worksets) && !Equals(value ?? "", fallback ?? "");
                 editor.FontWeight = changed ? FontWeights.SemiBold : FontWeights.Normal;
             }
-            RefreshTaps();
-            if (_editors[nameof(PipeConnectionSettings.TapType)] is ComboBox tap) tap.Text = settings.TapType ?? "";
         }
 
         private PipeConnectionSettings Read()
@@ -549,9 +686,11 @@ namespace PluginForRevit2022.UI
             ["no_candidate"] = ("Не найдено, к чему подключить", "Проверьте расстояние до трубы или выделите трубу-цель вместе с элементом.", null),
             ["not_in_selection"] = ("Вторая сторона соединения не выделена", "Добавьте в выделение второй элемент и запустите снова.", null),
             ["needs_confirmation"] = ("Нужна новая ветка от магистрали", "Включите «Строить новые ветки от магистрали».", nameof(PipeConnectionSettings.ConfirmBranches)),
-            ["needs_system"] = ("У оросителя нет системы, рядом несколько систем", "Укажите систему в «Фильтре систем» или назначьте систему оросителю.", nameof(PipeConnectionSettings.Systems)),
-            ["rule_mismatch"] = ("Нет трубы с тем же значением параметра", "Проверьте «Комментарии» оросителя и трубы или параметр совпадения.", nameof(PipeConnectionSettings.MatchParameter)),
-            ["other_system"] = ("Рядом только трубы другой системы", "Разные системы не соединяются. Проверьте систему оросителя.", null),
+            ["needs_system"] = ("У оросителя нет системы, рядом несколько систем", "Заполните параметр совпадения оросителя (по нему выбирается система) или назначьте систему оросителю.", nameof(PipeConnectionSettings.MatchParameter)),
+            ["rule_mismatch"] = ("Нет трубы с тем же значением параметра", "Проверьте значение параметра оросителя и трубы или параметр совпадения.", nameof(PipeConnectionSettings.MatchParameter)),
+            ["other_system"] = ("Рядом только трубы другой системы", "Разные системы не соединяются. Проверьте параметр совпадения и тип системы.", nameof(PipeConnectionSettings.MatchParameter)),
+            ["system_conflict"] = ("Ветка уже питается от магистрали с другим типом системы", "Тип системы ветки не меняется: она подключена к большей трубе или сеть слишком велика. Исправьте тип системы вручную.", null),
+            ["system_change"] = ("Не удалось сменить тип системы", "Revit не принял смену типа системы у соединяемой ветки. Соединение не записано, модель не изменена.", null),
             ["no_routing_fitting"] = ("В маршрутизации типа трубы нет нужной детали", "Добавьте врезку или отвод в настройки маршрутизации типа или выберите другой тип трубы.", nameof(PipeConnectionSettings.PipeType)),
             ["size_not_in_segment"] = ("Нужного Ду нет в сегменте типа трубы", "Выберите другой тип трубы или дополните сегмент.", nameof(PipeConnectionSettings.PipeType)),
             ["no_vertical_room"] = ("Нет места для стояка между веткой и магистралью", "Магистраль слишком близко по высоте. Проверьте отметку или зазор над оросителем.", nameof(PipeConnectionSettings.BranchRiseMinMm)),
@@ -603,6 +742,10 @@ namespace PluginForRevit2022.UI
                 string mismatch = a.TryGetValue("ruleMismatch", out object rm) && rm is bool rmb && rmb && a.TryGetValue("ruleMismatchText", out object rmt)
                     ? rmt as string : null;
                 bool outside = a.TryGetValue("outsideSelection", out object os) && os is bool osb && osb;
+                string systemNote = a.TryGetValue("systemChange", out object scObj) && scObj is Dictionary<string, object> sc
+                    ? $"Тип системы: {sc["from"]} → {sc["to"]}, элементов {sc["count"]}" +
+                      (sc.TryGetValue("outsideSelection", out object so) && so is bool sob && sob ? ", часть не выделена" : "") + ". "
+                    : "";
                 string dn = a.TryGetValue("dnMm", out object d) ? $"Ду{Convert.ToDouble(d, CultureInfo.InvariantCulture):0}" : "";
                 string comment = a.TryGetValue("comments", out object cm) && cm is string s && s.Length > 0 ? $"«{s}»" : "без комментария";
                 rows.Add(new PipePreviewRow
@@ -610,7 +753,7 @@ namespace PluginForRevit2022.UI
                     Group = (mismatch != null ? "Нужно подтвердить: " : "Будет создано: ") + (Actions.TryGetValue(type, out string label) ? label : type),
                     Text = (Actions.TryGetValue(type, out label) ? label : type) + " " + dn,
                     Elements = Ids(ids),
-                    Note = (clash ? "Коллизия: обхода нет, будет подсвечено красным. " : "") +
+                    Note = systemNote + (clash ? "Коллизия: обхода нет, будет подсвечено красным. " : "") +
                         (outside ? $"Будет изменена магистраль {a["targetId"]}, она не выделена. " : "") +
                         (mismatch != null ? mismatch + ". " : "") + comment,
                     CanToggle = true, Include = mismatch == null, ActionIndex = index++, Key = PipeConnectionOperations.ActionKey(type, Long(a["elementId"]), Long(a["targetId"]), memberIds), Ids = ids.Where(x => x > 0).Distinct().ToArray(),

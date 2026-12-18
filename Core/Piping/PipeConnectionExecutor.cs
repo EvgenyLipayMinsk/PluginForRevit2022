@@ -19,6 +19,8 @@ namespace PluginForRevit2022.Core.Piping
         public List<object> Annotations = new List<object>();
         public List<object> AppliedHeights = new List<object>();
         public List<object> Resizes = new List<object>();
+        /// <summary>Смены типа системы соединяемых сторон (после фиксации).</summary>
+        public List<object> SystemChanges = new List<object>();
         public bool TimedOut;
         public int Remaining;
         public int Highlighted;
@@ -123,6 +125,7 @@ namespace PluginForRevit2022.Core.Piping
             public WarningCollector Warnings;
             public PlannedAction Actual;
             public PipeBranchResize.Change Resize;
+            public SystemChange SystemChange;
             public string Reason, Message;
             public readonly List<object> BlockedWalls = new List<object>();
             public List<(long source, ObstacleIndex.Hit hit)> Clashes = new List<(long, ObstacleIndex.Hit)>();
@@ -212,6 +215,7 @@ namespace PluginForRevit2022.Core.Piping
                     attempt.Resize.OutsideSelection = selection != null && attempt.Resize.OldDiameters.Keys.Any(id => !selection.Contains(id));
                     result.Resizes.Add(attempt.Resize.Describe());
                 }
+                if (attempt.SystemChange != null) result.SystemChanges.Add(attempt.SystemChange.Describe(selection));
                 result.Created.TryGetValue(actual.Type, out int count);
                 result.Created[actual.Type] = count + 1;
                 result.NewElements.AddRange(attempt.Context.NewIds);
@@ -373,6 +377,7 @@ namespace PluginForRevit2022.Core.Piping
                 result.Annotations.Clear();
                 result.AppliedHeights.Clear();
                 result.Resizes.Clear();
+                result.SystemChanges.Clear();
             }
             return result;
         }
@@ -417,6 +422,8 @@ namespace PluginForRevit2022.Core.Piping
                 attempt.HadResize = access?.OldDiameters.Count > 0;
                 PipeBranchResize.RequireAccess(doc, access);
                 PlanFailure.CheckTime(budget, "доступ к ветке", action.Primary);
+                // Тип системы меньшей стороны по живой модели; доступ к её сети проверяется до изменений.
+                SystemChange alignment = SystemTypeAlignment.Prepare(doc, action, attempt.Context.Splits, budget);
                 timing.Mark("доступ к ветке");
                 if (obstacles != null || branchIndexes.Count > 0 || access?.OldDiameters.Count > 0)
                 {
@@ -442,6 +449,12 @@ namespace PluginForRevit2022.Core.Piping
                     PlanFailure.CheckTime(budget, "коллизии увеличенной ветки", action.Primary);
                     string comments = ResolveComments(doc, action, out string warning);
                     if (warning != null) attempt.Context.Warnings.Add(warning);
+                    if (alignment != null)
+                    {
+                        alignment.Apply(doc);
+                        attempt.SystemChange = alignment;
+                        timing.Mark("тип системы");
+                    }
                     Perform(attempt.Context, action);
                     PlanFailure.CheckTime(budget, "создание соединения", action.Primary);
                     timing.Mark("построение");
@@ -483,6 +496,7 @@ namespace PluginForRevit2022.Core.Piping
                     attempt.ChangedIds.UnionWith(attempt.Resize.OldDiameters.Keys);
                     attempt.ChangedIds.UnionWith(attempt.Resize.Branch.FittingIds);
                 }
+                if (attempt.SystemChange != null) attempt.ChangedIds.UnionWith(attempt.SystemChange.NetworkIds);
                 attempt.ChangedIds.UnionWith(attempt.Context.NewIds);
                 attempt.ChangedIds.UnionWith(new[] { action.Primary, action.Secondary, action.Cap,
                     action.ShiftBranch, action.ShiftFitting, action.ShiftCap }.Where(id => id != 0));

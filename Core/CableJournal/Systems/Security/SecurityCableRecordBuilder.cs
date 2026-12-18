@@ -46,7 +46,7 @@ namespace ARBM.CableJournalExporter.Services
             var result = new List<CableRecord>();
 
             // 🔥 Строим графы по уровням один раз
-            _routeCalc.BuildGraphsByLevel(_doc, controllers, param);
+            _routeCalc.BuildGraphsByLevel(_doc, controllers, param, journal: true);
 
             // Граф не построен (ошибка уровней, переходов или трасс — окно показано): журнал не строится.
             if (_routeCalc.TunnelError != null) throw new CableWalk.TunnelException(_routeCalc.TunnelError);
@@ -352,7 +352,7 @@ namespace ARBM.CableJournalExporter.Services
 
                 // Путь найден только через «мост» между разрывами трасс — длина не по трассе.
                 if (_routeCalc.LastRouteBridged) _lastLengthRule = CableLengthRule.Bridge;
-                if (_routeCalc.LastRouteBridged || _routeCalc.LastRouteFarFromTrace) isFallbackForLength = true;
+                if (_routeCalc.LastRouteBridged || _routeCalc.LastRouteFarFromTrace || _routeCalc.LastRouteTooLong) isFallbackForLength = true;
                 // Возвращаем длину в метрах
                 return _lastRawLengthM = feet * 0.3048;
             }

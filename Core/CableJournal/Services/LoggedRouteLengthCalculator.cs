@@ -237,6 +237,9 @@ namespace ARBM.CableJournalExporter.Services
         /// <summary>Начало или конец пути дальше предела от трассы: длина приблизительная.</summary>
         public bool LastRouteFarFromTrace => _inner.LastRouteFarFromTrace;
 
+        /// <summary>Путь между этажами намного длиннее ожидаемого: длину нужно проверить.</summary>
+        public bool LastRouteTooLong => _inner.LastRouteTooLong;
+
         /// <summary>Ошибка построения графа (null — построен).</summary>
         public string BuildError => _inner.BuildError;
 

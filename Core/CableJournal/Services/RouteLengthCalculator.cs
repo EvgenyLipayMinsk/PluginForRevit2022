@@ -633,6 +633,9 @@ namespace ARBM.CableJournalExporter.Services
             _tunnelSpans = null;
             _isSouyeGraph = false;
             _shaftLanes = null;
+            _journalRoutes = null;
+            _exactShaftRoutes = null;
+            _looseShaftRoutes = null;
             _tunnelFailures.Clear();
             _activeSouyeTopology = null;
         }
@@ -761,6 +764,76 @@ namespace ARBM.CableJournalExporter.Services
                 edge.Length = lower.Point.DistanceTo(upper.Point);
                 edge.IsShaftTransit = true;
             }
+        }
+
+        private const double ExactJointMm = 3;
+        private const double LooseJointMm = 500;
+
+        // Заполняется только для КЖ (АПС, СОТС, СОУЭ): маркировка ищет ход прежним способом.
+        private List<ShaftRouteFinder.Route> _journalRoutes;
+        private ShaftRouteFinder _exactShaftRoutes;
+        private ShaftRouteFinder _looseShaftRoutes;
+
+        private void AddJournalRoute(Element route, long level, Graph.Edge edge) => _journalRoutes?.Add(new ShaftRouteFinder.Route
+        {
+            Id = edge.RouteElementId, Level = level, A = edge.A.Point, B = edge.B.Point,
+            Comment = DeviceMarkingOperations.CommentOf(route), Installation = edge.Installation,
+        });
+
+        private sealed class ShaftRoute
+        {
+            public double Length;
+            public bool Approximate;
+            public CableInstallationLengths Installation;
+            public List<RouteTraceSegment> Trace;
+            public bool FromReachesShaft;
+            public bool ToReachesShaft;
+        }
+
+        /// <summary>
+        /// Ход по линиям через переходы, когда подводы шахты не удалось однозначно сопоставить: сначала по стыкам до 3 мм,
+        /// затем с прежним допуском сшивки 500 мм, такая длина приблизительная. Если точный путь — обход, а через зазоры
+        /// есть намного более короткий, берётся короткий. null — граф строится не для КЖ.
+        /// </summary>
+        private ShaftRoute FindShaftRoute(Graph.Node start, long fromLevel, Graph.Node end, long toLevel)
+        {
+            if (_journalRoutes == null || _tunnelPlan == null) return null;
+
+            ShaftRoute Try(ShaftRouteFinder finder, bool approximate)
+            {
+                double length = finder.Find(start.Point, fromLevel, end.Point, toLevel, out bool fromReaches, out bool toReaches);
+                return new ShaftRoute
+                {
+                    Length = length, Approximate = approximate,
+                    Installation = finder.Graph.LastPathInstallation, Trace = finder.Graph.LastPathTrace,
+                    FromReachesShaft = fromReaches, ToReachesShaft = toReaches,
+                };
+            }
+
+            _exactShaftRoutes = _exactShaftRoutes ??
+                new ShaftRouteFinder(_journalRoutes, _tunnelPlan.Shafts, ExactJointMm, DeviceAttachmentLimit * 304.8, joinCrossings: false);
+            var exact = Try(_exactShaftRoutes, approximate: false);
+
+            _looseShaftRoutes = _looseShaftRoutes ??
+                new ShaftRouteFinder(_journalRoutes, _tunnelPlan.Shafts, LooseJointMm, 700, joinCrossings: true);
+            var loose = Try(_looseShaftRoutes, approximate: true);
+            return double.IsPositiveInfinity(exact.Length) || ShaftRouteFinder.IsDetour(exact.Length, loose.Length) ? loose : exact;
+        }
+
+        private string ShaftRouteError(ShaftRoute route, Element from, long fromLevel, Element to, long toLevel)
+        {
+            var reasons = new List<string>();
+            if (!route.FromReachesShaft)
+                reasons.Add($"От устройства ID {from.Id} на этаже «{LevelName(fromLevel)}» трасса не доходит до межэтажного перехода.");
+            if (!route.ToReachesShaft)
+                reasons.Add($"От устройства ID {to.Id} на этаже «{LevelName(toLevel)}» трасса не доходит до межэтажного перехода.");
+            if (reasons.Count == 0)
+                reasons.Add("Трассы обоих устройств доходят до переходов, но эти переходы не связаны между собой.");
+            reasons.AddRange(_tunnelPlan.Issues.Where(issue => issue.Kind == TunnelHintKind.InvalidMarker ||
+                issue.Kind == TunnelHintKind.AmbiguousShafts || issue.Kind == TunnelHintKind.FloorSkipped).Select(issue => issue.Message).Take(5));
+            if (_tunnelPlan.MarkerIds.Count == 0) reasons.Add("Переходов с такими «Комментариями» в модели нет.");
+            return $"Нет межэтажного хода между устройствами ID {from.Id} и {to.Id} " +
+                $"(«{LevelName(fromLevel)}» → «{LevelName(toLevel)}»). {string.Join(" ", reasons)}";
         }
 
         internal static HashSet<Graph.Node> Reachable(Graph.Node start, bool floorOnly = false)
@@ -1160,6 +1233,18 @@ namespace ARBM.CableJournalExporter.Services
                 if (fromNodes.Contains(end)) return true;
                 if (FindCommonTunnel(_shaftLanes, fromLevel, toLevel, Reachable(start, floorOnly: true), Reachable(end, floorOnly: true),
                     forwardProof: ForwardProof(from.Document, start, end)) != null) return true;
+
+                var route = FindShaftRoute(start, fromLevel, end, toLevel);
+                if (route != null)
+                {
+                    if (!double.IsPositiveInfinity(route.Length)) return true;
+                    // СОУЭ записывает отказ по паре ниже: со своими причинами и частичным КЖ.
+                    if (!_isSouyeGraph)
+                    {
+                        BuildError = TunnelError = ShaftRouteError(route, from, fromLevel, to, toLevel);
+                        return false;
+                    }
+                }
             }
 
             if (_isSouyeGraph)
@@ -1625,7 +1710,8 @@ namespace ARBM.CableJournalExporter.Services
         /// </para>
         /// </param>
 
-        public void BuildGraphsByLevel(Document doc, List<ControllerWithLoops> controllers, string filterParam = "", Func<Element, bool> routeFilter = null)
+        public void BuildGraphsByLevel(Document doc, List<ControllerWithLoops> controllers, string filterParam = "", Func<Element, bool> routeFilter = null,
+            bool journal = false)
         {
             ResetTunnelDiagnostics();
             // Кэшируем уровни Revit в локальную структуру.
@@ -1676,6 +1762,7 @@ namespace ARBM.CableJournalExporter.Services
 
             // --- Шаг 1: Собрать все трассы (кроме переходов)
             var allRoutes = new List<Element>();
+            if (journal) _journalRoutes = new List<ShaftRouteFinder.Route>();
             foreach (var el in filteredElements)
             {
                 // Пробуем привести элемент к FamilyInstance.
@@ -1726,7 +1813,8 @@ namespace ARBM.CableJournalExporter.Services
 
                     // Добавляем ребро между узлами.
                     // EN: Add edge between nodes.
-                    graph.AddEdge(n1, n2, ReadInstallation(el), PluginForRevit2022.Core.RevitIds.IdOf(el.Id));
+                    var edge = graph.AddEdge(n1, n2, ReadInstallation(el), PluginForRevit2022.Core.RevitIds.IdOf(el.Id));
+                    AddJournalRoute(el, levelId, edge);
                 }
             }
             // ✅ ВАЛИДАЦИЯ: трассы
@@ -2008,6 +2096,7 @@ namespace ARBM.CableJournalExporter.Services
 
 
             var allRoutes = new List<Element>();
+            _journalRoutes = new List<ShaftRouteFinder.Route>();
 
             foreach (var el in filteredElements)
             {
@@ -2038,7 +2127,8 @@ namespace ARBM.CableJournalExporter.Services
                     var n1 = graph.AddNode(new XYZ(p1.X, p1.Y, z));
                     var n2 = graph.AddNode(new XYZ(p2.X, p2.Y, z));
 
-                    graph.AddEdge(n1, n2, ReadInstallation(el), PluginForRevit2022.Core.RevitIds.IdOf(el.Id));
+                    var edge = graph.AddEdge(n1, n2, ReadInstallation(el), PluginForRevit2022.Core.RevitIds.IdOf(el.Id));
+                    AddJournalRoute(el, levelId, edge);
                 }
             }
 
@@ -2181,6 +2271,7 @@ namespace ARBM.CableJournalExporter.Services
             public readonly Dictionary<(long From, long To), TunnelFailure> TunnelFailures =
                 new Dictionary<(long From, long To), TunnelFailure>();
             public List<List<ShaftFloor>> ShaftLanes;
+            public List<ShaftRouteFinder.Route> JournalRoutes;
 
             public SouyeTopology Copy()
             {
@@ -2211,6 +2302,7 @@ namespace ARBM.CableJournalExporter.Services
                     DeviceNodes = DeviceNodes.ToDictionary(pair => pair.Key, pair => nodes[pair.Value]),
                     TunnelPlan = TunnelPlan,
                     TunnelSpans = TunnelSpans,
+                    JournalRoutes = JournalRoutes,
                     ShaftLanes = ShaftLanes?.Select(shaft => shaft.Select(floor => new ShaftFloor
                     {
                         MarkerId = floor.MarkerId,
@@ -2291,6 +2383,7 @@ namespace ARBM.CableJournalExporter.Services
                 _tunnelPlan = topology.TunnelPlan;
                 _tunnelSpans = topology.TunnelSpans;
                 _shaftLanes = topology.ShaftLanes;
+                _journalRoutes = topology.JournalRoutes;
                 _activeSouyeTopology = saved;
             }
             else if (!BuildSouyeTopology(doc, filterParam, routeFilter)) return;
@@ -2298,7 +2391,7 @@ namespace ARBM.CableJournalExporter.Services
                 _activeSouyeTopology = _souyeTopology[routeFilter] = new SouyeTopology
                 {
                     Graphs = _graphsByLevel, DeviceNodes = _deviceNodes, TunnelPlan = _tunnelPlan,
-                    TunnelSpans = _tunnelSpans, ShaftLanes = _shaftLanes,
+                    TunnelSpans = _tunnelSpans, ShaftLanes = _shaftLanes, JournalRoutes = _journalRoutes,
                 }.Copy();
 
             AttachSouyeDevices(doc, data, routeFilter != null, validateConnections);
@@ -2323,6 +2416,7 @@ namespace ARBM.CableJournalExporter.Services
                 });
             }
 
+            _journalRoutes = new List<ShaftRouteFinder.Route>();
             foreach (var el in filteredElements)
             {
                 var fi = el as FamilyInstance;
@@ -2350,7 +2444,8 @@ namespace ARBM.CableJournalExporter.Services
                     var n1 = graph.AddNode(new XYZ(p1.X, p1.Y, z));
                     var n2 = graph.AddNode(new XYZ(p2.X, p2.Y, z));
 
-                    graph.AddEdge(n1, n2, ReadInstallation(el), PluginForRevit2022.Core.RevitIds.IdOf(el.Id));
+                    var edge = graph.AddEdge(n1, n2, ReadInstallation(el), PluginForRevit2022.Core.RevitIds.IdOf(el.Id));
+                    AddJournalRoute(el, levelId, edge);
                 }
             }
 
@@ -2942,6 +3037,9 @@ namespace ARBM.CableJournalExporter.Services
         /// <summary>Последний путь начинается или заканчивается у устройства, удалённого от трассы дальше предела: длина не по трассе.</summary>
         public bool LastRouteFarFromTrace { get; private set; }
 
+        /// <summary>КЖ: путь между этажами намного длиннее, чем через ближайший переход, — вероятен обход по кольцу.</summary>
+        public bool LastRouteTooLong { get; private set; }
+
         /// <summary>
         /// Граф не построен до конца (ошибка структуры уровней, переходов или трасс) — окно уже показано.
         /// Журнал по такому графу не строится: длины пошли бы по прямой без предупреждения.
@@ -2953,6 +3051,7 @@ namespace ARBM.CableJournalExporter.Services
         {
             LastRouteBridged = false;
             LastRouteFarFromTrace = false;
+            LastRouteTooLong = false;
             LastRouteFailure = null;
             LastRouteInstallation = null;
             LastRouteTrace = null;
@@ -3131,6 +3230,7 @@ namespace ARBM.CableJournalExporter.Services
                     // Запускаем поиск кратчайшего пути.
                     // EN: Run Dijkstra shortest path.
                     double result = graph.FindShortestPath(startNode, endNode);
+                    ShaftRoute shaftRoute = null;
                     if (double.IsPositiveInfinity(result))
                     {
                         long endLevel = GetLevelIdForDevice(end.Document, end as FamilyInstance);
@@ -3139,6 +3239,11 @@ namespace ARBM.CableJournalExporter.Services
                             var tunnel = FindCommonTunnel(_shaftLanes, levelId, endLevel, Reachable(startNode, floorOnly: true), Reachable(endNode, floorOnly: true),
                                 forwardProof: ForwardProof(start.Document, startNode, endNode));
                             if (tunnel != null) result = MeasureCommonTunnel(graph, startNode, endNode, tunnel);
+                            else
+                            {
+                                shaftRoute = FindShaftRoute(startNode, levelId, endNode, endLevel);
+                                if (shaftRoute != null) result = shaftRoute.Length;
+                            }
                         }
                     }
 
@@ -3204,6 +3309,8 @@ namespace ARBM.CableJournalExporter.Services
                                 LastRouteFailure = RecordTunnelFailure(levelId, endLevel, start, end, startNode, endNode);
                                 if (!ContinueOnTunnelFailure) BuildError = TunnelError = LastRouteFailure.Message;
                             }
+                            else if (shaftRoute != null)
+                                BuildError = TunnelError = ShaftRouteError(shaftRoute, start, levelId, end, endLevel);
                             else
                                 BuildError = TunnelError = $"Нет подтверждённого межэтажного хода между устройствами ID {startKey} и {endKey}. {_tunnelPlan?.Details}";
                             return result;
@@ -3281,10 +3388,18 @@ namespace ARBM.CableJournalExporter.Services
                     }
                     // Возвращаем результат.
                     // EN: Return computed distance.
-                    LastRouteInstallation = graph.LastPathInstallation;
-                    LastRouteTrace = graph.LastPathTrace;
+                    LastRouteInstallation = shaftRoute?.Installation ?? graph.LastPathInstallation;
+                    LastRouteTrace = shaftRoute?.Trace ?? graph.LastPathTrace;
+                    // Зазоры больше 3 мм пройдены по прямой: журнал помечает такую длину жёлтым.
+                    if (shaftRoute != null && shaftRoute.Approximate) LastRouteBridged = true;
                     LastRouteFarFromTrace = !double.IsPositiveInfinity(result) &&
                         (startNode.CableAttachDistance > DeviceAttachmentLimit || endNode.CableAttachDistance > DeviceAttachmentLimit);
+                    if (_journalRoutes != null && _tunnelPlan != null && !double.IsPositiveInfinity(result))
+                    {
+                        long finishLevel = GetLevelIdForDevice(end.Document, end as FamilyInstance);
+                        LastRouteTooLong = levelId != finishLevel &&
+                            ShaftRouteFinder.IsTooLong(result, startNode.Point, levelId, endNode.Point, finishLevel, _tunnelPlan.Shafts);
+                    }
                     return result;
                 }
                 catch (Exception ex)
